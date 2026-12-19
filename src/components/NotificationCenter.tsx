@@ -109,29 +109,29 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-xs animate-fadeIn">
       <div 
-        className="w-full max-w-md bg-[#FFFBF8] h-full shadow-2xl flex flex-col border-l border-[#C8A49F]/30 animate-slideInRight"
+        className="w-full max-w-md bg-[#FFFBF8] dark:bg-[#1E1215] h-full shadow-2xl flex flex-col border-l border-[#C8A49F]/30 animate-slideInRight transition-colors"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-[#C8A49F]/30 bg-[#EEE4DA]/80">
+        <div className="p-4 sm:p-5 border-b border-[#C8A49F]/30 bg-[#EEE4DA]/80 dark:bg-[#241418]">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-full bg-[#4D0E13] text-[#EEE4DA] flex items-center justify-center shadow-xs">
+              <div className="w-9 h-9 rounded-full bg-[#4D0E13] dark:bg-[#6A1A21] text-[#EEE4DA] flex items-center justify-center shadow-xs">
                 <NotificationIcon gender={currentUser?.gender} className="w-4 h-4" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h3 className="font-serif text-lg font-bold text-[#4D0E13]">
+                  <h3 className="font-serif text-lg font-bold text-[#4D0E13] dark:text-[#F5ECE4]">
                     Notifications
                   </h3>
                   {unreadCount > 0 && (
-                    <span className="bg-[#4D0E13] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                    <span className="bg-[#4D0E13] dark:bg-[#6A1A21] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
                       {unreadCount} new
                     </span>
                   )}
                 </div>
                 {/* WebSocket Real-time live status indicator */}
-                <div className="flex items-center gap-1.5 text-[11px] text-[#5e5460] mt-0.5">
+                <div className="flex items-center gap-1.5 text-[11px] text-[#5e5460] dark:text-[#C8B5B2] mt-0.5">
                   <span className="relative flex h-2 w-2">
                     {connectionStatus === 'connected' ? (
                       <>
@@ -145,14 +145,14 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
                   <span className="font-medium">
                     {connectionStatus === 'connected' ? (
                       <>
-                        <span className="text-emerald-700 font-semibold">
+                        <span className="text-emerald-700 dark:text-emerald-400 font-semibold">
                           {currentUser ? `Personalized for ${currentUser.fullName.split(' ')[0]}` : 'Live WS Connected'}
                         </span>
                         <span className="mx-1">•</span>
                         <span>{activeConnections} {activeConnections === 1 ? 'client' : 'clients'} active</span>
                       </>
                     ) : (
-                      <span className="text-amber-700">Connecting to live feed...</span>
+                      <span className="text-amber-700 dark:text-amber-400">Connecting to live feed...</span>
                     )}
                   </span>
                 </div>
@@ -164,16 +164,16 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
               <button
                 onClick={() => setSoundEnabled(!soundEnabled)}
                 title={soundEnabled ? 'Chime sound enabled (click to mute)' : 'Chime sound muted (click to enable)'}
-                className="p-2 rounded-full hover:bg-[#C8A49F]/20 text-[#4D0E13] transition-colors cursor-pointer"
+                className="p-2 rounded-full hover:bg-[#C8A49F]/20 text-[#4D0E13] dark:text-[#E8C5C0] transition-colors cursor-pointer"
                 aria-label="Toggle notification sound"
               >
-                {soundEnabled ? <Volume2 className="w-4 h-4 text-[#4D0E13]" /> : <VolumeX className="w-4 h-4 text-gray-400" />}
+                {soundEnabled ? <Volume2 className="w-4 h-4 text-[#4D0E13] dark:text-[#E8C5C0]" /> : <VolumeX className="w-4 h-4 text-gray-400" />}
               </button>
 
               <button
                 onClick={markAllAsRead}
                 title="Mark all as read"
-                className="p-2 rounded-full hover:bg-[#C8A49F]/20 text-[#4D0E13] transition-colors cursor-pointer"
+                className="p-2 rounded-full hover:bg-[#C8A49F]/20 text-[#4D0E13] dark:text-[#E8C5C0] transition-colors cursor-pointer"
                 aria-label="Mark all as read"
               >
                 <CheckCheck className="w-4 h-4" />
@@ -181,7 +181,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
 
               <button
                 onClick={onClose}
-                className="p-2 rounded-full hover:bg-[#C8A49F]/20 text-[#4D0E13] transition-colors cursor-pointer ml-1"
+                className="p-2 rounded-full hover:bg-[#C8A49F]/20 text-[#4D0E13] dark:text-[#E8C5C0] transition-colors cursor-pointer ml-1"
                 aria-label="Close notification panel"
               >
                 <X className="w-5 h-5" />
@@ -205,15 +205,15 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
                   onClick={() => setActiveCategory(cat.id)}
                   className={`px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
                     isActive
-                      ? 'bg-[#4D0E13] text-white shadow-xs'
-                      : 'bg-white/80 text-[#5e5460] hover:bg-white hover:text-[#4D0E13] border border-[#C8A49F]/30'
+                      ? 'bg-[#4D0E13] dark:bg-[#6A1A21] text-white shadow-xs'
+                      : 'bg-white/80 dark:bg-[#1E1215] text-[#5e5460] dark:text-[#C8B5B2] hover:bg-white dark:hover:bg-[#2D1A1E] hover:text-[#4D0E13] dark:hover:text-[#F5ECE4] border border-[#C8A49F]/30'
                   }`}
                 >
                   <span>{cat.label}</span>
                   {cat.count > 0 && (
                     <span
                       className={`text-[10px] px-1 rounded-full ${
-                        isActive ? 'bg-white/30 text-white' : 'bg-gray-200 text-gray-700'
+                        isActive ? 'bg-white/30 text-white' : 'bg-gray-200 dark:bg-[#2E1A20] text-gray-700 dark:text-[#E8C5C0]'
                       }`}
                     >
                       {cat.count}
@@ -226,27 +226,27 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
         </div>
 
         {/* Real-Time Live Testing / Simulation Bar */}
-        <div className="bg-[#EEE4DA]/40 border-b border-[#C8A49F]/25 px-4 py-2 flex items-center justify-between text-xs">
+        <div className="bg-[#EEE4DA]/40 dark:bg-[#1A0F12] border-b border-[#C8A49F]/25 px-4 py-2 flex items-center justify-between text-xs">
           <button
             onClick={() => setShowSimulator(!showSimulator)}
-            className="flex items-center gap-1.5 font-bold text-[#4D0E13] hover:underline cursor-pointer"
+            className="flex items-center gap-1.5 font-bold text-[#4D0E13] dark:text-[#E8C5C0] hover:underline cursor-pointer"
           >
-            <PlayCircle className="w-3.5 h-3.5 text-[#4D0E13]" />
+            <PlayCircle className="w-3.5 h-3.5 text-[#4D0E13] dark:text-[#E8C5C0]" />
             <span>{showSimulator ? 'Hide Live Event Tester ▲' : 'Simulate Live WebSocket Events ▼'}</span>
           </button>
-          <span className="text-[10px] text-gray-500 font-mono">Real-time bi-directional WS</span>
+          <span className="text-[10px] text-gray-500 dark:text-[#C8B5B2] font-mono">Real-time bi-directional WS</span>
         </div>
 
         {showSimulator && (
-          <div className="bg-white p-3.5 border-b border-[#C8A49F]/30 animate-fadeIn text-xs flex flex-col gap-2">
-            <p className="text-[11px] text-[#5e5460]">
+          <div className="bg-white dark:bg-[#241418] p-3.5 border-b border-[#C8A49F]/30 animate-fadeIn text-xs flex flex-col gap-2">
+            <p className="text-[11px] text-[#5e5460] dark:text-[#C8B5B2]">
               Click any event below to broadcast from the server over WebSockets instantly with sound chime & live toast:
             </p>
             <div className="grid grid-cols-2 gap-2">
               <button
                 disabled={isSimulating}
                 onClick={() => handleSimulate('order_dispatched')}
-                className="flex items-center gap-1.5 p-2 rounded-xl bg-[#4D0E13]/5 border border-[#4D0E13]/20 hover:bg-[#4D0E13]/10 text-[#4D0E13] font-semibold text-[11px] transition-all cursor-pointer text-left"
+                className="flex items-center gap-1.5 p-2 rounded-xl bg-[#4D0E13]/5 dark:bg-[#2E1A20] border border-[#4D0E13]/20 dark:border-[#C8A49F]/30 hover:bg-[#4D0E13]/10 dark:hover:bg-[#3A2027] text-[#4D0E13] dark:text-[#E8C5C0] font-semibold text-[11px] transition-all cursor-pointer text-left"
               >
                 <Truck className="w-3.5 h-3.5 shrink-0" />
                 <span>🚚 Order Out for Delivery</span>
@@ -255,7 +255,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
               <button
                 disabled={isSimulating}
                 onClick={() => handleSimulate('flash_drop')}
-                className="flex items-center gap-1.5 p-2 rounded-xl bg-amber-50 border border-amber-200 hover:bg-amber-100 text-amber-800 font-semibold text-[11px] transition-all cursor-pointer text-left"
+                className="flex items-center gap-1.5 p-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-700/40 hover:bg-amber-100 dark:hover:bg-amber-950/80 text-amber-800 dark:text-amber-300 font-semibold text-[11px] transition-all cursor-pointer text-left"
               >
                 <Zap className="w-3.5 h-3.5 shrink-0" />
                 <span>⚡ VIP Flash Drop</span>
@@ -264,7 +264,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
               <button
                 disabled={isSimulating}
                 onClick={() => handleSimulate('stylist_tip')}
-                className="flex items-center gap-1.5 p-2 rounded-xl bg-pink-50 border border-pink-200 hover:bg-pink-100 text-pink-800 font-semibold text-[11px] transition-all cursor-pointer text-left"
+                className="flex items-center gap-1.5 p-2 rounded-xl bg-pink-50 dark:bg-pink-950/50 border border-pink-200 dark:border-pink-700/40 hover:bg-pink-100 dark:hover:bg-pink-950/80 text-pink-800 dark:text-pink-300 font-semibold text-[11px] transition-all cursor-pointer text-left"
               >
                 <Sparkles className="w-3.5 h-3.5 shrink-0" />
                 <span>🎀 RÉNÉ Stylist Alert</span>
@@ -273,7 +273,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
               <button
                 disabled={isSimulating}
                 onClick={() => handleSimulate('order_placed')}
-                className="flex items-center gap-1.5 p-2 rounded-xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-emerald-800 font-semibold text-[11px] transition-all cursor-pointer text-left"
+                className="flex items-center gap-1.5 p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-700/40 hover:bg-emerald-100 dark:hover:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 font-semibold text-[11px] transition-all cursor-pointer text-left"
               >
                 <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
                 <span>🛍️ Booking Confirmation</span>
@@ -285,14 +285,14 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
         {/* Notifications List */}
         <div className="flex-1 overflow-y-auto p-4 space-y-3">
           {!currentUser ? (
-            <div className="h-full flex flex-col items-center justify-center text-center p-8 text-[#5e5460]">
-              <div className="w-16 h-16 rounded-full bg-[#EEE4DA] flex items-center justify-center mb-3 text-[#4D0E13]">
+            <div className="h-full flex flex-col items-center justify-center text-center p-8 text-[#5e5460] dark:text-[#C8B5B2]">
+              <div className="w-16 h-16 rounded-full bg-[#EEE4DA] dark:bg-[#241418] flex items-center justify-center mb-3 text-[#4D0E13] dark:text-[#E8C5C0]">
                 <NotificationIcon gender={null} className="w-7 h-7" />
               </div>
-              <h4 className="font-serif text-lg font-bold text-[#4D0E13]">
+              <h4 className="font-serif text-lg font-bold text-[#4D0E13] dark:text-[#F5ECE4]">
                 Personalized Notifications
               </h4>
-              <p className="text-xs text-gray-500 mt-1 max-w-xs leading-relaxed">
+              <p className="text-xs text-gray-500 dark:text-[#C8B5B2] mt-1 max-w-xs leading-relaxed">
                 Log in or create your RENTORA account to receive individual notifications for your fitting bag, private wishlist, RÉNÉ recommendations, and doorstep delivery updates.
               </p>
               <button
@@ -300,25 +300,25 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
                   onClose();
                   onNavigateTo('#auth');
                 }}
-                className="mt-4 px-4 py-2 rounded-full bg-[#4D0E13] text-white text-xs font-semibold hover:bg-[#6A1A21] transition-all cursor-pointer shadow-xs"
+                className="mt-4 px-4 py-2 rounded-full bg-[#4D0E13] dark:bg-[#6A1A21] text-white text-xs font-semibold hover:bg-[#6A1A21] dark:hover:bg-[#7D2129] transition-all cursor-pointer shadow-xs"
               >
                 Sign In to View Notifications ✨
               </button>
             </div>
           ) : filteredNotifications.length === 0 ? (
-            <div className="h-full flex flex-col items-center justify-center text-center p-8 text-[#5e5460]">
-              <div className="w-16 h-16 rounded-full bg-[#EEE4DA] flex items-center justify-center mb-3 text-[#4D0E13]/60">
+            <div className="h-full flex flex-col items-center justify-center text-center p-8 text-[#5e5460] dark:text-[#C8B5B2]">
+              <div className="w-16 h-16 rounded-full bg-[#EEE4DA] dark:bg-[#241418] flex items-center justify-center mb-3 text-[#4D0E13]/60 dark:text-[#E8C5C0]/70">
                 <NotificationIcon gender={currentUser.gender} className="w-7 h-7" />
               </div>
-              <h4 className="font-serif text-lg font-bold text-[#4D0E13]">
+              <h4 className="font-serif text-lg font-bold text-[#4D0E13] dark:text-[#F5ECE4]">
                 All Caught Up!
               </h4>
-              <p className="text-xs text-gray-500 mt-1 max-w-xs leading-relaxed">
+              <p className="text-xs text-gray-500 dark:text-[#C8B5B2] mt-1 max-w-xs leading-relaxed">
                 No active notifications in this category. Real-time notifications for order tracking, drop alerts, and style advice will appear here live.
               </p>
               <button
                 onClick={() => handleSimulate('stylist_tip')}
-                className="mt-4 px-4 py-2 rounded-full bg-[#4D0E13] text-white text-xs font-semibold hover:bg-[#6A1A21] transition-all cursor-pointer shadow-xs"
+                className="mt-4 px-4 py-2 rounded-full bg-[#4D0E13] dark:bg-[#6A1A21] text-white text-xs font-semibold hover:bg-[#6A1A21] dark:hover:bg-[#7D2129] transition-all cursor-pointer shadow-xs"
               >
                 Send Test Notification ✨
               </button>
@@ -329,31 +329,31 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
                 key={notif.id}
                 className={`relative rounded-2xl p-4 transition-all border ${
                   !notif.read
-                    ? 'bg-white border-[#4D0E13]/30 shadow-md shadow-[#4D0E13]/5'
-                    : 'bg-white/60 border-[#C8A49F]/30 hover:bg-white'
+                    ? 'bg-white dark:bg-[#241418] border-[#4D0E13]/30 dark:border-[#C8A49F]/40 shadow-md shadow-[#4D0E13]/5'
+                    : 'bg-white/60 dark:bg-[#241418]/70 border-[#C8A49F]/30 dark:border-[#C8A49F]/20 hover:bg-white dark:hover:bg-[#241418]'
                 }`}
               >
                 {/* Header row: category badge + timestamp + dismiss */}
                 <div className="flex items-center justify-between gap-2 mb-1.5">
                   <div className="flex items-center gap-1.5">
-                    <span className="w-6 h-6 rounded-full bg-[#EEE4DA] flex items-center justify-center shrink-0">
+                    <span className="w-6 h-6 rounded-full bg-[#EEE4DA] dark:bg-[#1E1215] flex items-center justify-center shrink-0">
                       {getCategoryIcon(notif.category)}
                     </span>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#4D0E13]">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#4D0E13] dark:text-[#E8C5C0]">
                       {notif.category}
                     </span>
                     {!notif.read && (
-                      <span className="w-2 h-2 rounded-full bg-[#4D0E13] inline-block ml-1 animate-pulse" title="Unread" />
+                      <span className="w-2 h-2 rounded-full bg-[#4D0E13] dark:bg-[#E8C5C0] inline-block ml-1 animate-pulse" title="Unread" />
                     )}
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] text-gray-400 font-medium">
+                    <span className="text-[11px] text-gray-400 dark:text-[#C8B5B2] font-medium">
                       {formatTimestamp(notif.timestamp)}
                     </span>
                     <button
                       onClick={() => deleteNotification(notif.id)}
-                      className="text-gray-300 hover:text-red-600 p-1 rounded-full hover:bg-gray-100 transition-colors cursor-pointer"
+                      className="text-gray-300 dark:text-[#C8B5B2]/60 hover:text-red-600 dark:hover:text-rose-400 p-1 rounded-full hover:bg-gray-100 dark:hover:bg-[#1E1215] transition-colors cursor-pointer"
                       title="Delete notification"
                       aria-label="Delete notification"
                     >
@@ -364,10 +364,10 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
 
                 {/* Notification Title & Message */}
                 <div className="pl-7">
-                  <h4 className="text-sm font-bold text-[#2D1517] leading-tight">
+                  <h4 className="text-sm font-bold text-[#2D1517] dark:text-[#F5ECE4] leading-tight">
                     {notif.title}
                   </h4>
-                  <p className="text-xs text-[#5e5460] mt-1 leading-relaxed">
+                  <p className="text-xs text-[#5e5460] dark:text-[#C8B5B2] mt-1 leading-relaxed">
                     {notif.message}
                   </p>
 
@@ -376,7 +376,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
                     {notif.actionUrl ? (
                       <button
                         onClick={() => handleActionClick(notif)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#4D0E13] text-white text-xs font-semibold hover:bg-[#6A1A21] transition-all cursor-pointer group shadow-xs"
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#4D0E13] dark:bg-[#6A1A21] text-white text-xs font-semibold hover:bg-[#6A1A21] dark:hover:bg-[#7D2129] transition-all cursor-pointer group shadow-xs"
                       >
                         <span>{notif.actionLabel || 'View'}</span>
                         <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
@@ -388,7 +388,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
                     {!notif.read && (
                       <button
                         onClick={() => markAsRead(notif.id)}
-                        className="text-[11px] text-[#4D0E13] hover:underline cursor-pointer font-medium"
+                        className="text-[11px] text-[#4D0E13] dark:text-[#E8C5C0] hover:underline cursor-pointer font-medium"
                       >
                         Mark as read
                       </button>
@@ -401,11 +401,11 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-[#C8A49F]/30 bg-[#EEE4DA]/60 flex items-center justify-between text-xs text-[#5e5460]">
+        <div className="p-4 border-t border-[#C8A49F]/30 bg-[#EEE4DA]/60 dark:bg-[#1A0F12] flex items-center justify-between text-xs text-[#5e5460] dark:text-[#C8B5B2]">
           <span>RENTORA Real-Time Notification Stream</span>
           <button
             onClick={onClose}
-            className="text-xs font-bold text-[#4D0E13] hover:underline cursor-pointer"
+            className="text-xs font-bold text-[#4D0E13] dark:text-[#E8C5C0] hover:underline cursor-pointer"
           >
             Close
           </button>

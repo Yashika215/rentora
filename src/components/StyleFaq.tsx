@@ -69,26 +69,26 @@ export const StyleFaq: React.FC = () => {
   };
 
   return (
-    <section id="style-faq" className="py-20 bg-gradient-to-b from-[#EEE4DA] via-[#FAF5F0] to-[#EEE4DA] border-t border-b border-[#C8A49F]/30 relative overflow-hidden">
+    <section id="style-faq" className="py-20 bg-gradient-to-b from-[#EEE4DA] via-[#FAF5F0] to-[#EEE4DA] dark:from-[#140B0D] dark:via-[#1A0F12] dark:to-[#140B0D] border-t border-b border-[#C8A49F]/30 dark:border-[#C8A49F]/15 relative overflow-hidden transition-colors duration-300">
       
       {/* Decorative ambient background blur */}
-      <div className="absolute top-10 left-10 w-80 h-80 bg-[#C8A49F]/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-96 h-96 bg-[#C7B7D4]/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-10 left-10 w-80 h-80 bg-[#C8A49F]/15 dark:bg-[#4D0E13]/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-10 right-10 w-96 h-96 bg-[#C7B7D4]/15 dark:bg-[#C8A49F]/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C8A49F]/20 text-[#4D0E13] text-xs font-semibold uppercase tracking-wider mb-3 border border-[#C8A49F]/40 shadow-2xs">
-            <HelpCircle className="w-3.5 h-3.5 text-[#4D0E13]" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C8A49F]/20 dark:bg-[#241418] text-[#4D0E13] dark:text-[#E8C5C0] text-xs font-semibold uppercase tracking-wider mb-3 border border-[#C8A49F]/40 dark:border-[#C8A49F]/30 shadow-2xs">
+            <HelpCircle className="w-3.5 h-3.5 text-[#4D0E13] dark:text-[#C8A49F]" />
             <span>RENTORA Confidence Guide</span>
           </div>
           
-          <h2 className="font-serif text-3xl sm:text-4xl text-[#2D1517] tracking-tight mb-3">
+          <h2 className="font-serif text-3xl sm:text-4xl text-[#2D1517] dark:text-[#F5ECE4] tracking-tight mb-3">
             Style FAQ & Rental Guide <span className="text-[#C8A49F]">✨</span>
           </h2>
           
-          <p className="text-sm text-[#5e5460] leading-relaxed">
+          <p className="text-sm text-[#5e5460] dark:text-[#C8B5B2] leading-relaxed">
             Everything you need to know about our luxury rental periods, eco-cleaning, size fitting, and doorstep delivery across Gujarat.
           </p>
         </div>
@@ -103,8 +103,8 @@ export const StyleFaq: React.FC = () => {
                 onClick={() => setActiveTab(cat)}
                 className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-[#4D0E13] text-white shadow-md'
-                    : 'bg-white text-[#5e5460] hover:text-[#4D0E13] border border-[#C8A49F]/40 hover:border-[#4D0E13]'
+                    ? 'bg-[#4D0E13] dark:bg-[#6A1A21] text-white shadow-md'
+                    : 'bg-white dark:bg-[#1E1215] text-[#5e5460] dark:text-[#C8B5B2] hover:text-[#4D0E13] dark:hover:text-[#F5ECE4] border border-[#C8A49F]/40 dark:border-[#C8A49F]/25 hover:border-[#4D0E13] dark:hover:border-[#C8A49F]'
                 }`}
               >
                 {cat === 'all' ? 'All Questions ✨' : cat}
@@ -120,10 +120,10 @@ export const StyleFaq: React.FC = () => {
             return (
               <div
                 key={faq.id}
-                className={`rounded-2xl transition-all duration-300 border bg-white overflow-hidden shadow-xs ${
+                className={`rounded-2xl transition-all duration-300 border bg-white dark:bg-[#1E1215] overflow-hidden shadow-xs ${
                   isOpen 
-                    ? 'border-[#4D0E13] ring-1 ring-[#4D0E13]/20 shadow-md' 
-                    : 'border-[#C8A49F]/35 hover:border-[#4D0E13]/50 hover:shadow-sm'
+                    ? 'border-[#4D0E13] dark:border-[#C8A49F] ring-1 ring-[#4D0E13]/20 dark:ring-[#C8A49F]/25 shadow-md' 
+                    : 'border-[#C8A49F]/35 dark:border-[#C8A49F]/20 hover:border-[#4D0E13]/50 dark:hover:border-[#C8A49F]/45 hover:shadow-sm'
                 }`}
               >
                 <button
@@ -133,7 +133,7 @@ export const StyleFaq: React.FC = () => {
                 >
                   <div className="flex items-center gap-3.5 pr-4">
                     <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
-                      isOpen ? 'bg-[#4D0E13] text-white' : 'bg-[#EEE4DA] text-[#4D0E13]'
+                      isOpen ? 'bg-[#4D0E13] dark:bg-[#6A1A21] text-white' : 'bg-[#EEE4DA] dark:bg-[#28171B] text-[#4D0E13] dark:text-[#E8C5C0]'
                     }`}>
                       {faq.icon}
                     </div>
@@ -141,29 +141,29 @@ export const StyleFaq: React.FC = () => {
                       <span className="text-[10px] font-bold uppercase tracking-wider text-[#C8A49F] block mb-0.5">
                         {faq.category}
                       </span>
-                      <h3 className="font-serif text-sm sm:text-base font-bold text-[#2D1517]">
+                      <h3 className="font-serif text-sm sm:text-base font-bold text-[#2D1517] dark:text-[#F5ECE4]">
                         {faq.question}
                       </h3>
                     </div>
                   </div>
 
                   <div className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-transform ${
-                    isOpen ? 'bg-[#4D0E13] text-white rotate-180' : 'bg-[#EEE4DA] text-[#4D0E13]'
+                    isOpen ? 'bg-[#4D0E13] dark:bg-[#6A1A21] text-white rotate-180' : 'bg-[#EEE4DA] dark:bg-[#28171B] text-[#4D0E13] dark:text-[#E8C5C0]'
                   }`}>
                     <ChevronDown className="w-4 h-4" />
                   </div>
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 sm:px-6 pb-5 pt-1 text-xs sm:text-sm text-[#5e5460] leading-relaxed border-t border-[#EEE4DA] animate-fadeIn bg-gradient-to-b from-[#FAF5F0]/50 to-white">
+                  <div className="px-5 sm:px-6 pb-5 pt-1 text-xs sm:text-sm text-[#5e5460] dark:text-[#C8B5B2] leading-relaxed border-t border-[#EEE4DA] dark:border-[#C8A49F]/15 animate-fadeIn bg-gradient-to-b from-[#FAF5F0]/50 to-white dark:from-[#241418]/70 dark:to-[#1E1215]">
                     <p>{faq.answer}</p>
                     
-                    <div className="mt-3.5 pt-3 border-t border-[#C8A49F]/20 flex items-center justify-between text-[11px] text-[#4D0E13] font-semibold">
+                    <div className="mt-3.5 pt-3 border-t border-[#C8A49F]/20 dark:border-[#C8A49F]/15 flex items-center justify-between text-[11px] text-[#4D0E13] dark:text-[#E8C5C0] font-semibold">
                       <span className="inline-flex items-center gap-1">
                         <Sparkles className="w-3 h-3 text-[#C8A49F]" />
                         <span>Guaranteed by RÉNÉ Concierge</span>
                       </span>
-                      <span className="text-[#5e5460] font-normal">Need assistance? Chat with RÉNÉ 24/7</span>
+                      <span className="text-[#5e5460] dark:text-[#C8B5B2] font-normal">Need assistance? Chat with RÉNÉ 24/7</span>
                     </div>
                   </div>
                 )}
@@ -173,10 +173,10 @@ export const StyleFaq: React.FC = () => {
         </div>
 
         {/* Bottom Support Callout */}
-        <div className="mt-12 p-6 rounded-3xl bg-white border border-[#C8A49F]/40 shadow-md text-center max-w-2xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-12 p-6 rounded-3xl bg-white dark:bg-[#1E1215] border border-[#C8A49F]/40 dark:border-[#C8A49F]/25 shadow-md text-center max-w-2xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-left">
-            <h3 className="font-serif font-bold text-base text-[#2D1517]">Still have questions about your outfit?</h3>
-            <p className="text-xs text-[#5e5460] mt-0.5">RÉNÉ is online right now to help you pick the right size and color.</p>
+            <h3 className="font-serif font-bold text-base text-[#2D1517] dark:text-[#F5ECE4]">Still have questions about your outfit?</h3>
+            <p className="text-xs text-[#5e5460] dark:text-[#C8B5B2] mt-0.5">RÉNÉ is online right now to help you pick the right size and color.</p>
           </div>
           
           <button
@@ -184,7 +184,7 @@ export const StyleFaq: React.FC = () => {
               const chatBtn = document.querySelector('[aria-label="Open RÉNÉ Personal Stylist Chat"]') as HTMLButtonElement;
               if (chatBtn) chatBtn.click();
             }}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#4D0E13] text-white font-bold text-xs hover:bg-[#38090D] shadow-md hover:shadow-lg transition-all cursor-pointer shrink-0"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#4D0E13] dark:bg-[#6A1A21] text-white font-bold text-xs hover:bg-[#38090D] dark:hover:bg-[#7D2129] shadow-md hover:shadow-lg transition-all cursor-pointer shrink-0"
           >
             <Sparkles className="w-3.5 h-3.5 text-[#C8A49F]" />
             <span>Ask RÉNÉ Now ✨</span>

@@ -41,20 +41,20 @@ export const AestheticSection: React.FC<AestheticSectionProps> = ({
   });
 
   return (
-    <section id="aesthetics" className="py-16 bg-[#EEE4DA] border-b border-[#C8A49F]/20">
+    <section id="aesthetics" className="py-16 bg-[#EEE4DA] dark:bg-[#140B0D] border-b border-[#C8A49F]/20 dark:border-[#C8A49F]/15 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-[#4D0E13] mb-2">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-[#4D0E13] dark:text-[#E8C5C0] mb-2">
               <span>✨</span>
               <span>Style Discovery</span>
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#2D1517] tracking-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl text-[#2D1517] dark:text-[#F5ECE4] tracking-tight">
               What’s Your Aesthetic? <span className="text-[#C8A49F]">✨</span>
             </h2>
-            <p className="text-sm text-[#5e5460] mt-2 max-w-2xl">
+            <p className="text-sm text-[#5e5460] dark:text-[#C8B5B2] mt-2 max-w-2xl">
               Select one or more styles below to filter the collection to your aesthetic.
             </p>
           </div>
@@ -64,7 +64,7 @@ export const AestheticSection: React.FC<AestheticSectionProps> = ({
             {onTakeQuiz && (
               <button
                 onClick={onTakeQuiz}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white text-[#4D0E13] border border-[#C8A49F] hover:bg-[#EEE4DA] hover:border-[#4D0E13] text-xs font-semibold shadow-xs transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white dark:bg-[#1E1215] text-[#4D0E13] dark:text-[#E8C5C0] border border-[#C8A49F] dark:border-[#C8A49F]/40 hover:bg-[#EEE4DA] dark:hover:bg-[#28171B] hover:border-[#4D0E13] dark:hover:border-[#C8A49F] text-xs font-semibold shadow-xs transition-all cursor-pointer"
               >
                 <Sparkles className="w-3.5 h-3.5 text-[#C8A49F]" />
                 <span>Style Persona Quiz 🎀</span>
@@ -73,7 +73,7 @@ export const AestheticSection: React.FC<AestheticSectionProps> = ({
             {selectedAesthetics.length > 0 && (
               <button
                 onClick={onClearAesthetics}
-                className="text-xs text-[#5e5460] hover:text-[#4D0E13] underline font-medium cursor-pointer"
+                className="text-xs text-[#5e5460] dark:text-[#C8B5B2] hover:text-[#4D0E13] dark:hover:text-[#F5ECE4] underline font-medium cursor-pointer"
               >
                 Clear all ({selectedAesthetics.length})
               </button>
@@ -81,7 +81,7 @@ export const AestheticSection: React.FC<AestheticSectionProps> = ({
             {selectedAesthetics.length > 0 && onExploreMatchingOutfits && (
               <button
                 onClick={onExploreMatchingOutfits}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#4D0E13] text-white text-xs font-semibold hover:bg-[#3b172b] transition-all cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#4D0E13] dark:bg-[#6A1A21] text-white text-xs font-semibold hover:bg-[#3b172b] dark:hover:bg-[#7D2129] transition-all cursor-pointer shadow-xs"
               >
                 <span>Explore Full Catalog ({matchingProducts.length})</span>
                 <ArrowRight className="w-3.5 h-3.5 text-[#C8A49F]" />
@@ -100,8 +100,8 @@ export const AestheticSection: React.FC<AestheticSectionProps> = ({
                 onClick={() => onToggleAesthetic(item.id)}
                 className={`relative group rounded-xl p-3.5 text-center cursor-pointer transition-all duration-200 border flex flex-col justify-between select-none ${
                   isSelected
-                    ? 'bg-[#4D0E13] text-white border-[#4D0E13] shadow-md transform -translate-y-1'
-                    : 'bg-white hover:bg-[#EEE4DA] text-[#2D1517] border-[#C8A49F]/40 hover:border-[#4D0E13]/50 hover:shadow-sm'
+                    ? 'bg-[#4D0E13] dark:bg-[#6A1A21] text-white border-[#4D0E13] dark:border-[#C8A49F] shadow-md transform -translate-y-1'
+                    : 'bg-white dark:bg-[#1E1215] hover:bg-[#EEE4DA] dark:hover:bg-[#28171B] text-[#2D1517] dark:text-[#F5ECE4] border-[#C8A49F]/40 dark:border-[#C8A49F]/25 hover:border-[#4D0E13]/50 dark:hover:border-[#C8A49F]/50 hover:shadow-sm'
                 }`}
               >
                 {/* Checkbox indicator */}
@@ -110,7 +110,7 @@ export const AestheticSection: React.FC<AestheticSectionProps> = ({
                     className={`w-4 h-4 rounded-full flex items-center justify-center transition-colors ${
                       isSelected
                         ? 'bg-[#C8A49F] text-[#4D0E13]'
-                        : 'border border-gray-300 group-hover:border-[#C8A49F]'
+                        : 'border border-gray-300 dark:border-[#C8A49F]/40 group-hover:border-[#C8A49F]'
                     }`}
                   >
                     {isSelected && <Check className="w-2.5 h-2.5 stroke-[3]" />}
@@ -125,7 +125,7 @@ export const AestheticSection: React.FC<AestheticSectionProps> = ({
                 {/* Name */}
                 <h3
                   className={`font-serif text-xs sm:text-sm font-bold transition-colors ${
-                    isSelected ? 'text-white' : 'text-[#2D1517] group-hover:text-[#4D0E13]'
+                    isSelected ? 'text-white' : 'text-[#2D1517] dark:text-[#F5ECE4] group-hover:text-[#4D0E13] dark:group-hover:text-[#E8C5C0]'
                   }`}
                 >
                   {item.name}
@@ -134,7 +134,7 @@ export const AestheticSection: React.FC<AestheticSectionProps> = ({
                 {/* Tagline */}
                 <p
                   className={`text-[10px] leading-tight mt-1 line-clamp-2 ${
-                    isSelected ? 'text-[#C8A49F]' : 'text-[#5e5460]'
+                    isSelected ? 'text-[#C8A49F]' : 'text-[#5e5460] dark:text-[#C8B5B2]'
                   }`}
                 >
                   {item.tagline}
@@ -145,16 +145,16 @@ export const AestheticSection: React.FC<AestheticSectionProps> = ({
         </div>
 
         {/* Selected Aesthetics Header & Category Filter Tabs */}
-        <div className="p-5 rounded-2xl bg-white border border-[#C8A49F]/40 shadow-sm mb-8">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#EEE4DA]">
+        <div className="p-5 rounded-2xl bg-white dark:bg-[#1E1215] border border-[#C8A49F]/40 dark:border-[#C8A49F]/25 shadow-sm mb-8">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#EEE4DA] dark:border-[#C8A49F]/15">
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-serif font-bold text-base text-[#2D1517]">
+                <span className="font-serif font-bold text-base text-[#2D1517] dark:text-[#F5ECE4]">
                   {selectedAesthetics.length > 0
                     ? `Curated Outfits for Active Vibes (${selectedAesthetics.length})`
                     : 'Curated Outfits Across All Aesthetics'}
                 </span>
-                <span className="text-xs bg-[#4D0E13] text-white px-2 py-0.5 rounded-full font-bold">
+                <span className="text-xs bg-[#4D0E13] dark:bg-[#6A1A21] text-white px-2 py-0.5 rounded-full font-bold">
                   {matchingProducts.length} Items
                 </span>
               </div>
@@ -168,7 +168,7 @@ export const AestheticSection: React.FC<AestheticSectionProps> = ({
                     return (
                       <span
                         key={id}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#C8A49F]/20 text-[#4D0E13] text-xs font-semibold border border-[#C8A49F]/40"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#C8A49F]/20 dark:bg-[#28171B] text-[#4D0E13] dark:text-[#E8C5C0] text-xs font-semibold border border-[#C8A49F]/40 dark:border-[#C8A49F]/30"
                       >
                         <span>{aes.emoji}</span>
                         <span>{aes.name}</span>
@@ -177,7 +177,7 @@ export const AestheticSection: React.FC<AestheticSectionProps> = ({
                             e.stopPropagation();
                             onToggleAesthetic(id);
                           }}
-                          className="hover:text-red-600 ml-1 font-bold cursor-pointer"
+                          className="hover:text-red-600 dark:hover:text-red-400 ml-1 font-bold cursor-pointer"
                           aria-label={`Remove ${aes.name} filter`}
                         >
                           ×
@@ -187,20 +187,20 @@ export const AestheticSection: React.FC<AestheticSectionProps> = ({
                   })}
                 </div>
               ) : (
-                <p className="text-xs text-[#5e5460] mt-1">
+                <p className="text-xs text-[#5e5460] dark:text-[#C8B5B2] mt-1">
                   Tap any aesthetic badge above to filter specific looks tailored to your mood!
                 </p>
               )}
             </div>
 
             {/* Category Filter Tabs inside Aesthetic Tray */}
-            <div className="flex items-center gap-1.5 bg-[#EEE4DA] p-1 rounded-full text-xs font-semibold overflow-x-auto scrollbar-none max-w-full">
+            <div className="flex items-center gap-1.5 bg-[#EEE4DA] dark:bg-[#241418] p-1 rounded-full text-xs font-semibold overflow-x-auto scrollbar-none max-w-full">
               <button
                 onClick={() => setActiveCategoryFilter('all')}
                 className={`px-3 py-1.5 rounded-full transition-all cursor-pointer shrink-0 whitespace-nowrap ${
                   activeCategoryFilter === 'all'
-                    ? 'bg-[#4D0E13] text-white shadow-xs'
-                    : 'text-[#2D1517] hover:text-[#4D0E13]'
+                    ? 'bg-[#4D0E13] dark:bg-[#6A1A21] text-white shadow-xs'
+                    : 'text-[#2D1517] dark:text-[#F5ECE4] hover:text-[#4D0E13] dark:hover:text-[#E8C5C0]'
                 }`}
               >
                 All Categories ✨
@@ -209,8 +209,8 @@ export const AestheticSection: React.FC<AestheticSectionProps> = ({
                 onClick={() => setActiveCategoryFilter('her')}
                 className={`px-3 py-1.5 rounded-full transition-all cursor-pointer shrink-0 whitespace-nowrap ${
                   activeCategoryFilter === 'her'
-                    ? 'bg-[#4D0E13] text-white shadow-xs'
-                    : 'text-[#2D1517] hover:text-[#4D0E13]'
+                    ? 'bg-[#4D0E13] dark:bg-[#6A1A21] text-white shadow-xs'
+                    : 'text-[#2D1517] dark:text-[#F5ECE4] hover:text-[#4D0E13] dark:hover:text-[#E8C5C0]'
                 }`}
               >
                 For Her 🎀
@@ -219,8 +219,8 @@ export const AestheticSection: React.FC<AestheticSectionProps> = ({
                 onClick={() => setActiveCategoryFilter('him')}
                 className={`px-3 py-1.5 rounded-full transition-all cursor-pointer shrink-0 whitespace-nowrap ${
                   activeCategoryFilter === 'him'
-                    ? 'bg-[#4D0E13] text-white shadow-xs'
-                    : 'text-[#2D1517] hover:text-[#4D0E13]'
+                    ? 'bg-[#4D0E13] dark:bg-[#6A1A21] text-white shadow-xs'
+                    : 'text-[#2D1517] dark:text-[#F5ECE4] hover:text-[#4D0E13] dark:hover:text-[#E8C5C0]'
                 }`}
               >
                 For Him 🍸
@@ -229,8 +229,8 @@ export const AestheticSection: React.FC<AestheticSectionProps> = ({
                 onClick={() => setActiveCategoryFilter('accessory')}
                 className={`px-3 py-1.5 rounded-full transition-all cursor-pointer shrink-0 whitespace-nowrap ${
                   activeCategoryFilter === 'accessory'
-                    ? 'bg-[#4D0E13] text-white shadow-xs'
-                    : 'text-[#2D1517] hover:text-[#4D0E13]'
+                    ? 'bg-[#4D0E13] dark:bg-[#6A1A21] text-white shadow-xs'
+                    : 'text-[#2D1517] dark:text-[#F5ECE4] hover:text-[#4D0E13] dark:hover:text-[#E8C5C0]'
                 }`}
               >
                 Accessories 💎
@@ -252,11 +252,11 @@ export const AestheticSection: React.FC<AestheticSectionProps> = ({
                 return (
                   <div
                     key={product.id}
-                    className="group relative bg-white rounded-xl border border-[#C8A49F]/30 overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col"
+                    className="group relative bg-white dark:bg-[#241418] rounded-xl border border-[#C8A49F]/30 dark:border-[#C8A49F]/20 overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col"
                   >
                     {/* Image Area */}
                     <div
-                      className="relative aspect-[3/4] bg-[#FAF5F0] overflow-hidden cursor-pointer flex items-center justify-center p-2"
+                      className="relative aspect-[3/4] bg-[#FAF5F0] dark:bg-[#28171B] overflow-hidden cursor-pointer flex items-center justify-center p-2"
                       onClick={() => onOpenProductDetail && onOpenProductDetail(product)}
                     >
                       <img
@@ -270,7 +270,7 @@ export const AestheticSection: React.FC<AestheticSectionProps> = ({
                       {/* Aesthetic Pill Badge */}
                       {aestheticObj && (
                         <div className="absolute top-2 left-2 z-10">
-                          <span className="inline-flex items-center gap-1 bg-white/90 backdrop-blur-md text-[#4D0E13] px-2 py-0.5 rounded-full text-[10px] font-bold shadow-xs">
+                          <span className="inline-flex items-center gap-1 bg-white/90 dark:bg-[#1E1215]/90 backdrop-blur-md text-[#4D0E13] dark:text-[#E8C5C0] px-2 py-0.5 rounded-full text-[10px] font-bold shadow-xs">
                             <span>{aestheticObj.emoji}</span>
                             <span>{aestheticObj.name}</span>
                           </span>
@@ -279,7 +279,7 @@ export const AestheticSection: React.FC<AestheticSectionProps> = ({
 
                       {/* Category Badge */}
                       <div className="absolute top-2 right-2 z-10">
-                        <span className="bg-[#4D0E13]/80 text-white text-[9px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full">
+                        <span className="bg-[#4D0E13]/80 dark:bg-[#6A1A21]/90 text-white text-[9px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full">
                           {product.category === 'her'
                             ? 'Her'
                             : product.category === 'him'
@@ -297,8 +297,8 @@ export const AestheticSection: React.FC<AestheticSectionProps> = ({
                           }}
                           className={`absolute bottom-2 right-2 z-10 p-2 rounded-full backdrop-blur-md transition-all cursor-pointer ${
                             isFavorited
-                              ? 'bg-[#4D0E13] text-[#C8A49F]'
-                              : 'bg-white/80 text-gray-700 hover:bg-white hover:text-red-500'
+                              ? 'bg-[#4D0E13] dark:bg-[#6A1A21] text-[#C8A49F]'
+                              : 'bg-white/80 dark:bg-[#1E1215]/85 text-gray-700 dark:text-[#F5ECE4] hover:bg-white dark:hover:bg-[#1E1215] hover:text-red-500'
                           }`}
                           aria-label="Wishlist"
                         >
@@ -315,21 +315,21 @@ export const AestheticSection: React.FC<AestheticSectionProps> = ({
                         </div>
                         <h4
                           onClick={() => onOpenProductDetail && onOpenProductDetail(product)}
-                          className="font-serif text-xs font-bold text-[#2D1517] hover:text-[#4D0E13] transition-colors cursor-pointer line-clamp-1"
+                          className="font-serif text-xs font-bold text-[#2D1517] dark:text-[#F5ECE4] hover:text-[#4D0E13] dark:hover:text-[#E8C5C0] transition-colors cursor-pointer line-clamp-1"
                         >
                           {product.name}
                         </h4>
-                        <div className="flex items-center gap-1.5 mt-1 text-[10px] text-[#5e5460]">
-                          <span className="font-semibold text-[#4D0E13]">Curated</span>
+                        <div className="flex items-center gap-1.5 mt-1 text-[10px] text-[#5e5460] dark:text-[#C8B5B2]">
+                          <span className="font-semibold text-[#4D0E13] dark:text-[#E8C5C0]">Curated</span>
                           <span aria-hidden="true">•</span>
                           <span className="capitalize">{product.category === 'her' ? 'For Her' : product.category === 'him' ? 'For Him' : 'Accessory'}</span>
                         </div>
                       </div>
 
-                      <div className="mt-3 pt-2 border-t border-[#EEE4DA] flex items-center justify-between">
+                      <div className="mt-3 pt-2 border-t border-[#EEE4DA] dark:border-[#C8A49F]/15 flex items-center justify-between">
                         <div>
-                          <div className="text-[9px] text-[#5e5460] uppercase">4-Day Rental</div>
-                          <div className="text-xs font-bold text-[#4D0E13]">
+                          <div className="text-[9px] text-[#5e5460] dark:text-[#C8B5B2] uppercase">4-Day Rental</div>
+                          <div className="text-xs font-bold text-[#4D0E13] dark:text-[#E8C5C0]">
                             ₹{product.rentalPrice4Days.toLocaleString('en-IN')}
                           </div>
                         </div>
@@ -338,7 +338,7 @@ export const AestheticSection: React.FC<AestheticSectionProps> = ({
                           {onOpenProductDetail && (
                             <button
                               onClick={() => onOpenProductDetail(product)}
-                              className="p-1.5 rounded-lg text-[#5e5460] hover:text-[#4D0E13] hover:bg-[#EEE4DA] transition-colors cursor-pointer"
+                              className="p-1.5 rounded-lg text-[#5e5460] dark:text-[#C8B5B2] hover:text-[#4D0E13] dark:hover:text-[#F5ECE4] hover:bg-[#EEE4DA] dark:hover:bg-[#28171B] transition-colors cursor-pointer"
                               title="Quick View"
                             >
                               <Eye className="w-3.5 h-3.5" />
@@ -356,7 +356,7 @@ export const AestheticSection: React.FC<AestheticSectionProps> = ({
                                   itemTotal: product.rentalPrice4Days,
                                 })
                               }
-                              className="px-2.5 py-1.5 bg-[#4D0E13] text-white rounded-lg text-[11px] font-semibold hover:bg-[#3b172b] transition-colors flex items-center gap-1 cursor-pointer"
+                              className="px-2.5 py-1.5 bg-[#4D0E13] dark:bg-[#6A1A21] text-white rounded-lg text-[11px] font-semibold hover:bg-[#3b172b] dark:hover:bg-[#7D2129] transition-colors flex items-center gap-1 cursor-pointer"
                             >
                               <ShoppingBag className="w-3 h-3 text-[#C8A49F]" />
                               <span>Rent</span>
@@ -370,7 +370,7 @@ export const AestheticSection: React.FC<AestheticSectionProps> = ({
               })}
             </div>
           ) : (
-            <div className="py-12 text-center text-[#5e5460]">
+            <div className="py-12 text-center text-[#5e5460] dark:text-[#C8B5B2]">
               <p className="text-sm font-semibold">
                 {activeCategoryFilter === 'him'
                   ? "No matching men's styles available yet."
@@ -378,7 +378,7 @@ export const AestheticSection: React.FC<AestheticSectionProps> = ({
               </p>
               <button
                 onClick={onClearAesthetics}
-                className="mt-2 text-xs font-semibold text-[#4D0E13] underline cursor-pointer"
+                className="mt-2 text-xs font-semibold text-[#4D0E13] dark:text-[#E8C5C0] underline cursor-pointer"
               >
                 Clear all filters
               </button>

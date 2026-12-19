@@ -51,5 +51,25 @@
     ],
     "joinedDate": "Oct 2026",
     "rentalCredits": 200
+  },
+  {
+    "id": "usr-1794584176551-118",
+    "fullName": "Test Renter",
+    "email": "verify_1794584175851@rentora.test",
+    "passwordHash": "7259644df59041315dd3f325fbb0e92d589b373330a8a03f334226efd0c806558cbe892c9ac0a2defab654328560f292ae5c31908f8ed38eefcccc56a389c777",
+    "salt": "06b9077df516bd35d09ad435e0686f54",
+    "memberTier": "Member",
+    "preferredLocation": {
+      "country": "India",
+      "state": "Gujarat",
+      "city": "Ahmedabad",
+      "isServiceable": true
+    },
+    "preferredAesthetics": [
+      "coquette",
+      "desi-glam"
+    ],
+    "joinedDate": "Nov 2026",
+    "rentalCredits": 200
   }
 ]

@@ -23,7 +23,7 @@ const ROTATING_PHRASES = [
 
 const HERO_SLIDES = [
   {
-    image: '/src/assets/images/hero_fashion_editorial_lehenga_1793298948653.jpg',
+    image: '/assets/aistudio/hero_fashion_editorial_lehenga_1793298948653.jpg',
     collection: 'Navratri & Garba Couture',
     title: 'Gulabi Zardozi Heritage Lehenga',
     price: 'Rent from ₹1,899 / 4 days',
@@ -39,7 +39,7 @@ const HERO_SLIDES = [
     category: 'him',
   },
   {
-    image: '/src/assets/images/hero_fashion_editorial_1792952792888.jpg',
+    image: '/assets/aistudio/hero_fashion_editorial_1792952792888.jpg',
     collection: 'The Velvet & Silk Collection',
     title: 'Aria Pleated Plum Satin Evening Gown',
     price: 'Rent from ₹1,499 / 4 days',
@@ -47,7 +47,7 @@ const HERO_SLIDES = [
     category: 'her',
   },
   {
-    image: '/src/assets/images/coquette_accessories_gift_1792952794547.jpg',
+    image: '/assets/aistudio/coquette_accessories_gift_1792952794547.jpg',
     collection: 'Complimentary Keepsake Jewels',
     title: 'Baroque Pearl & Gold Choker Set',
     price: 'FREE Gift on Orders ₹3,000+',
@@ -92,6 +92,7 @@ export const Hero: React.FC<HeroProps> = ({
       const subCatMatch = item.subCategory.toLowerCase().includes(q);
       const catMatch = item.category.toLowerCase().includes(q);
       const brandMatch = item.brand.toLowerCase().includes(q);
+      const fabricMatch = item.fabric.toLowerCase().includes(q);
       const colorMatch = item.colors.some(c => c.name.toLowerCase().includes(q));
       const genderMatch = (item.category === 'her' && (q.includes('women') || q.includes('her') || q.includes('female') || q.includes('girls'))) ||
                           (item.category === 'him' && (q.includes('men') || q.includes('him') || q.includes('male') || q.includes('groom') || q.includes('boys')));
@@ -99,7 +100,7 @@ export const Hero: React.FC<HeroProps> = ({
       const aestheticMatch = item.aesthetic.some(aes => aes.toLowerCase().includes(q));
       const descMatch = item.description.toLowerCase().includes(q);
 
-      return nameMatch || subCatMatch || catMatch || brandMatch || colorMatch || genderMatch || occasionMatch || aestheticMatch || descMatch;
+      return nameMatch || subCatMatch || catMatch || brandMatch || fabricMatch || colorMatch || genderMatch || occasionMatch || aestheticMatch || descMatch;
     });
   }, [localSearch]);
 
@@ -152,7 +153,7 @@ export const Hero: React.FC<HeroProps> = ({
   const currentSlide = HERO_SLIDES[activeSlide];
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#EEE4DA] via-[#fbf0e8] to-[#EEE4DA] pt-6 pb-14 border-b border-[#C8A49F]/20">
+    <section className="relative overflow-hidden bg-gradient-to-b from-[#EEE4DA] via-[#fbf0e8] to-[#EEE4DA] dark:from-[#140B0D] dark:via-[#1A0F12] dark:to-[#140B0D] pt-6 pb-14 border-b border-[#C8A49F]/20">
       
       {/* Subtle Editorial Background Image Layer */}
       <div
@@ -160,18 +161,18 @@ export const Hero: React.FC<HeroProps> = ({
         aria-hidden="true"
       >
         <img
-          src={getImage('banner-hero-bg', '/src/assets/images/hero_fashion_editorial_1792952792888.jpg')}
+          src={getImage('banner-hero-bg', '/assets/aistudio/hero_fashion_editorial_1792952792888.jpg')}
           alt=""
-          className="w-full h-full object-cover object-center opacity-[0.05] filter blur-[0.6px] scale-105"
+          className="w-full h-full object-cover object-center opacity-[0.05] dark:opacity-[0.08] filter blur-[0.6px] scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#EEE4DA]/90 via-[#fbf0e8]/40 to-[#EEE4DA]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(200,164,159,0.25),transparent_70%)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#EEE4DA]/90 via-[#fbf0e8]/40 to-[#EEE4DA] dark:from-[#140B0D]/90 dark:via-[#1A0F12]/70 dark:to-[#140B0D]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(200,164,159,0.25),transparent_70%)] dark:bg-[radial-gradient(ellipse_at_top_right,rgba(200,164,159,0.12),transparent_70%)]" />
       </div>
 
       {/* Decorative ambient subtle background glows */}
       <div className="pointer-events-none -z-10">
-        <div className="absolute top-10 left-1/4 w-96 h-96 bg-[#C8A49F]/15 rounded-full blur-3xl" />
-        <div className="absolute top-20 right-10 w-80 h-80 bg-[#C7B7D4]/20 rounded-full blur-3xl" />
+        <div className="absolute top-10 left-1/4 w-96 h-96 bg-[#C8A49F]/15 dark:bg-[#C8A49F]/10 rounded-full blur-3xl" />
+        <div className="absolute top-20 right-10 w-80 h-80 bg-[#C7B7D4]/20 dark:bg-[#6A1A21]/20 rounded-full blur-3xl" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 animate-fadeIn">
@@ -183,24 +184,24 @@ export const Hero: React.FC<HeroProps> = ({
           <div className="lg:col-span-7 flex flex-col justify-center text-left">
             
             {/* Aesthetic Top Tag */}
-            <div className="inline-flex items-center gap-2 mb-4 text-xs font-semibold tracking-wider uppercase text-[#4D0E13]">
+            <div className="inline-flex items-center gap-2 mb-4 text-xs font-semibold tracking-wider uppercase text-[#4D0E13] dark:text-[#E8C5C0]">
               <span className="text-[#C8A49F]">✨</span>
               <span>Luxury Fashion Rental</span>
               <span className="text-[#C8A49F]">·</span>
-              <span className="text-[#5e5460] font-normal">From ₹299/day</span>
+              <span className="text-[#5e5460] dark:text-[#C8B5B2] font-normal">From ₹299/day</span>
             </div>
 
             {/* Dynamic Typewriter Headline */}
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#2D1517] leading-[1.15] tracking-tight mb-4 min-h-[2.3em] sm:min-h-[2.2em]">
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#2D1517] dark:text-[#F5ECE4] leading-[1.15] tracking-tight mb-4 min-h-[2.3em] sm:min-h-[2.2em]">
               <span className="block sm:inline">Your Perfect Look.</span>{' '}
-              <span className="italic font-normal text-[#4D0E13] block sm:inline">
+              <span className="italic font-normal text-[#4D0E13] dark:text-[#E8C5C0] block sm:inline">
                 {currentText}
-                <span className="inline-block w-[3px] h-[0.82em] bg-[#4D0E13] ml-1.5 align-middle animate-pulse" />
+                <span className="inline-block w-[3px] h-[0.82em] bg-[#4D0E13] dark:bg-[#E8C5C0] ml-1.5 align-middle animate-pulse" />
               </span>
             </h1>
 
             {/* Supporting prompt copy */}
-            <p className="text-base sm:text-lg text-[#5e5460] max-w-xl leading-relaxed mb-6">
+            <p className="text-base sm:text-lg text-[#5e5460] dark:text-[#C8B5B2] max-w-xl leading-relaxed mb-6">
               Discover your vibe, rent your dream outfit, and make every moment unforgettable. From regal Garba lehengas to sleek evening gowns and tailored suits — curated for you.
             </p>
 
@@ -208,8 +209,8 @@ export const Hero: React.FC<HeroProps> = ({
             <ScrollReveal delay={150} className="w-full max-w-lg mb-6">
               {/* Hero Search Bar with Instant Dropdown Results */}
               <div className="relative mb-3.5 w-full">
-                <form onSubmit={handleSearchSubmit} className="flex items-center bg-white rounded-full border border-[#C8A49F]/70 shadow-md p-1.5 focus-within:ring-2 focus-within:ring-[#4D0E13] transition-all">
-                  <div className="pl-3.5 pr-2 text-[#4D0E13]">
+                <form onSubmit={handleSearchSubmit} className="flex items-center bg-white dark:bg-[#1E1215] rounded-full border border-[#C8A49F]/70 dark:border-[#C8A49F]/35 shadow-md p-1.5 focus-within:ring-2 focus-within:ring-[#4D0E13] dark:focus-within:ring-[#E8C5C0] transition-all">
+                  <div className="pl-3.5 pr-2 text-[#4D0E13] dark:text-[#E8C5C0]">
                     <Search className="w-4 h-4" />
                   </div>
                   <input
@@ -221,14 +222,14 @@ export const Hero: React.FC<HeroProps> = ({
                       setIsDropdownOpen(true);
                     }}
                     onFocus={() => setIsDropdownOpen(true)}
-                    placeholder="Search lehengas, sherwanis, gowns, sarees, colors, occasions..."
-                    className="w-full text-xs sm:text-sm bg-transparent text-[#2D1517] placeholder-[#5e5460]/70 focus:outline-none py-2"
-                  />
+                      placeholder="Search lehengas, silk, velvet, designers, colors, occasions..."
+                      className="w-full text-xs sm:text-sm bg-transparent text-[#2D1517] dark:text-[#F5ECE4] placeholder-[#5e5460]/70 dark:placeholder-[#C8B5B2]/70 focus:outline-none py-2"
+                    />
                   {localSearch && (
                     <button
                       type="button"
                       onClick={handleClearSearch}
-                      className="p-1.5 text-gray-400 hover:text-gray-600 rounded-full mr-1 cursor-pointer"
+                      className="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 rounded-full mr-1 cursor-pointer"
                       title="Clear search"
                     >
                       <X className="w-4 h-4" />
@@ -236,7 +237,7 @@ export const Hero: React.FC<HeroProps> = ({
                   )}
                   <button
                     type="submit"
-                    className="px-5 py-2.5 rounded-full bg-[#4D0E13] text-white text-xs font-bold hover:bg-[#38090D] shadow-xs transition-all cursor-pointer shrink-0"
+                    className="px-5 py-2.5 rounded-full bg-[#4D0E13] dark:bg-[#6A1A21] text-white text-xs font-bold hover:bg-[#38090D] dark:hover:bg-[#7D2129] shadow-xs transition-all cursor-pointer shrink-0"
                   >
                     Search
                   </button>
@@ -244,52 +245,69 @@ export const Hero: React.FC<HeroProps> = ({
 
                 {/* Instant Search Results Dropdown with improved scroller */}
                 {isDropdownOpen && localSearch.trim() !== '' && (
-                  <div className="absolute left-0 right-0 top-full mt-2 bg-white rounded-2xl shadow-2xl border border-[#C8A49F]/50 p-4 z-50 max-h-[500px] overflow-y-auto animate-fadeIn overscroll-contain scrollbar-thin scrollbar-thumb-[#C8A49F] scrollbar-track-[#EEE4DA]">
-                    <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[#EEE4DA]">
-                      <span className="text-xs font-bold text-[#4D0E13]">
+                  <div className="absolute left-0 right-0 top-full mt-2 bg-white dark:bg-[#1E1215] rounded-2xl shadow-2xl border border-[#C8A49F]/50 dark:border-[#C8A49F]/30 p-4 z-50 max-h-[500px] overflow-y-auto animate-fadeIn overscroll-contain scrollbar-thin scrollbar-thumb-[#C8A49F] scrollbar-track-[#EEE4DA]">
+                    <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[#EEE4DA] dark:border-[#C8A49F]/20">
+                      <span className="text-xs font-bold text-[#4D0E13] dark:text-[#E8C5C0]">
                         Search Results for "{localSearch}" ({searchResults.length})
                       </span>
                       <button
                         type="button"
                         onClick={() => setIsDropdownOpen(false)}
-                        className="text-xs text-gray-400 hover:text-gray-600 cursor-pointer"
+                        className="text-xs text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 cursor-pointer"
                       >
                         Close ✕
                       </button>
                     </div>
 
                     {searchResults.length > 0 ? (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        {searchResults.map((prod) => {
-                          const img = getImage(`product-${prod.id}`, prod.images[0]);
-                          return (
-                            <div
-                              key={prod.id}
-                              onClick={() => {
-                                if (onOpenProductDetail) {
-                                  onOpenProductDetail(prod);
-                                }
-                                setIsDropdownOpen(false);
-                              }}
-                              className="p-2.5 rounded-xl bg-[#FAF5F0] border border-[#C8A49F]/30 hover:border-[#4D0E13] transition-all cursor-pointer flex items-center gap-3 group shadow-2xs"
-                            >
-                              <div className="w-12 h-14 rounded-lg overflow-hidden bg-white shrink-0 border border-gray-200">
-                                <img src={img} alt={prod.name} className="w-full h-full object-contain p-0.5 group-hover:scale-105 transition-transform" />
+                      <>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                          {searchResults.map((prod) => {
+                            const img = getImage(`product-${prod.id}`, prod.images[0]);
+                            return (
+                              <div
+                                key={prod.id}
+                                onClick={() => {
+                                  if (onOpenProductDetail) {
+                                    onOpenProductDetail(prod);
+                                  }
+                                  setIsDropdownOpen(false);
+                                }}
+                                className="p-2.5 rounded-xl bg-[#FAF5F0] dark:bg-[#241418] border border-[#C8A49F]/30 hover:border-[#4D0E13] dark:hover:border-[#E8C5C0] transition-all cursor-pointer flex items-center gap-3 group shadow-2xs"
+                              >
+                                <div className="w-12 h-14 rounded-lg overflow-hidden bg-white dark:bg-[#140B0D] shrink-0 border border-gray-200 dark:border-[#C8A49F]/20">
+                                  <img src={img} alt={prod.name} className="w-full h-full object-contain p-0.5 group-hover:scale-105 transition-transform" />
+                                </div>
+                                <div className="flex-1 min-w-0">
+                                  <span className="text-[9px] uppercase font-bold text-[#4D0E13] dark:text-[#E8C5C0] block truncate">
+                                    {prod.brand} · {prod.subCategory}
+                                  </span>
+                                  <h4 className="font-serif text-xs font-bold text-[#2D1517] dark:text-[#F5ECE4] truncate">{prod.name}</h4>
+                                  <p className="text-[10px] font-mono font-bold text-[#4D0E13] dark:text-[#E8C5C0] mt-0.5">₹{prod.rentalPrice4Days} / 4 days</p>
+                                </div>
+                                <Eye className="w-3.5 h-3.5 text-[#4D0E13] dark:text-[#E8C5C0] opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
                               </div>
-                              <div className="flex-1 min-w-0">
-                                <span className="text-[9px] uppercase font-bold text-[#4D0E13]">{prod.subCategory}</span>
-                                <h4 className="font-serif text-xs font-bold text-[#2D1517] truncate">{prod.name}</h4>
-                                <p className="text-[10px] font-mono font-bold text-[#4D0E13] mt-0.5">₹{prod.rentalPrice4Days} / 4 days</p>
-                              </div>
-                              <Eye className="w-3.5 h-3.5 text-[#4D0E13] opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
-                            </div>
-                          );
-                        })}
-                      </div>
+                            );
+                          })}
+                        </div>
+                        <div className="mt-3 pt-2.5 border-t border-[#EEE4DA] dark:border-[#C8A49F]/20 flex justify-end">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setIsDropdownOpen(false);
+                              const elem = document.getElementById('collections');
+                              if (elem) elem.scrollIntoView({ behavior: 'smooth' });
+                            }}
+                            className="text-xs font-semibold text-[#4D0E13] dark:text-[#E8C5C0] hover:underline cursor-pointer"
+                          >
+                            Filter {searchResults.length} results by price, material &amp; designer →
+                          </button>
+                        </div>
+                      </>
                     ) : (
                       <div className="py-8 text-center px-4">
-                        <p className="text-sm font-serif font-bold text-[#2D1517]">No matching outfits found. Try another search.</p>
-                        <p className="text-xs text-[#5e5460] mt-1">Search for lehengas, sherwanis, velvet, black, wedding, or ghagras.</p>
+                        <p className="text-sm font-serif font-bold text-[#2D1517] dark:text-[#F5ECE4]">No matching outfits found. Try another search.</p>
+                        <p className="text-xs text-[#5e5460] dark:text-[#C8B5B2] mt-1">Search for lehengas, silk, velvet, Maison RENTORA, black, or wedding.</p>
                       </div>
                     )}
                   </div>
@@ -300,7 +318,7 @@ export const Hero: React.FC<HeroProps> = ({
               <div className="flex flex-col sm:flex-row items-stretch gap-3.5 w-full">
                 <button
                   onClick={onExploreCollections}
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-[#4D0E13] text-white font-medium text-sm hover:bg-[#3b172b] hover:shadow-lg transition-all duration-200 cursor-pointer group shadow-md text-center"
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-[#4D0E13] dark:bg-[#6A1A21] text-white font-medium text-sm hover:bg-[#3b172b] dark:hover:bg-[#7D2129] hover:shadow-lg transition-all duration-200 cursor-pointer group shadow-md text-center"
                 >
                   <span>Explore Collections</span>
                   <ArrowRight className="w-4 h-4 text-[#C8A49F] transition-transform group-hover:translate-x-1 shrink-0" />
@@ -308,7 +326,7 @@ export const Hero: React.FC<HeroProps> = ({
 
                 <button
                   onClick={onTakeQuiz || onMeetReni}
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-full bg-white text-[#4D0E13] font-medium text-sm border border-[#C8A49F]/60 hover:bg-[#EEE4DA] hover:border-[#4D0E13] hover:shadow-md transition-all duration-200 cursor-pointer shadow-xs text-center"
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-full bg-white dark:bg-[#1E1215] text-[#4D0E13] dark:text-[#E8C5C0] font-medium text-sm border border-[#C8A49F]/60 dark:border-[#C8A49F]/35 hover:bg-[#EEE4DA] dark:hover:bg-[#28171B] hover:border-[#4D0E13] dark:hover:border-[#E8C5C0] hover:shadow-md transition-all duration-200 cursor-pointer shadow-xs text-center"
                 >
                   <Sparkles className="w-4 h-4 text-[#C8A49F] shrink-0" />
                   <span>Style Persona Quiz ✨</span>
@@ -398,29 +416,29 @@ export const Hero: React.FC<HeroProps> = ({
               {/* Floating aesthetic accent tag */}
               <div
                 onClick={onOpenGiftPromo}
-                className="absolute -bottom-4 left-2 sm:-left-4 lg:-left-6 max-w-[85%] sm:max-w-xs bg-white/95 backdrop-blur-md border border-[#C8A49F]/60 rounded-xl p-2.5 sm:p-3 shadow-lg flex items-center gap-2.5 sm:gap-3 cursor-pointer hover:scale-105 transition-transform z-30"
+                className="absolute -bottom-4 left-2 sm:-left-4 lg:-left-6 max-w-[85%] sm:max-w-xs bg-white/95 dark:bg-[#1E1215]/95 backdrop-blur-md border border-[#C8A49F]/60 dark:border-[#C8A49F]/35 rounded-xl p-2.5 sm:p-3 shadow-lg flex items-center gap-2.5 sm:gap-3 cursor-pointer hover:scale-105 transition-transform z-30"
               >
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#4D0E13] text-[#C8A49F] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#4D0E13] dark:bg-[#6A1A21] text-[#C8A49F] flex items-center justify-center shrink-0">
                   <Gift className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
                 <div className="min-w-0">
-                  <div className="flex items-center gap-1 text-[11px] font-semibold text-[#4D0E13] truncate">
+                  <div className="flex items-center gap-1 text-[11px] font-semibold text-[#4D0E13] dark:text-[#E8C5C0] truncate">
                     <span>FREE Gift on ₹3,000+</span>
                     <span>🎀</span>
                   </div>
-                  <p className="text-[10px] text-[#5e5460] truncate sm:whitespace-normal">Luxury jewelry keepsake added at ₹0</p>
+                  <p className="text-[10px] text-[#5e5460] dark:text-[#C8B5B2] truncate sm:whitespace-normal">Luxury jewelry keepsake added at ₹0</p>
                 </div>
               </div>
 
               {/* Floating RÉNÉ Style badge top right */}
               <div
                 onClick={onMeetReni}
-                className="absolute -top-3 right-2 sm:-right-3 lg:-right-5 max-w-[85%] sm:max-w-none bg-white/95 backdrop-blur-md border border-[#C8A49F]/60 rounded-full px-3 py-1.5 shadow-md flex items-center gap-2 cursor-pointer hover:scale-105 transition-transform z-30"
+                className="absolute -top-3 right-2 sm:-right-3 lg:-right-5 max-w-[85%] sm:max-w-none bg-white/95 dark:bg-[#1E1215]/95 backdrop-blur-md border border-[#C8A49F]/60 dark:border-[#C8A49F]/35 rounded-full px-3 py-1.5 shadow-md flex items-center gap-2 cursor-pointer hover:scale-105 transition-transform z-30"
               >
                 <div className="w-5 h-5 rounded-full bg-[#C8A49F] flex items-center justify-center text-[10px] shrink-0">
                   ✨
                 </div>
-                <span className="text-xs font-semibold text-[#4D0E13] truncate">Ask RÉNÉ to style you</span>
+                <span className="text-xs font-semibold text-[#4D0E13] dark:text-[#E8C5C0] truncate">Ask RÉNÉ to style you</span>
               </div>
 
             </div>
@@ -431,42 +449,42 @@ export const Hero: React.FC<HeroProps> = ({
         {/* Full-width 4-Column Trust & Value Strip below hero */}
         <div className="mt-14 pt-8 border-t border-[#C8A49F]/30 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           <div className="flex items-start gap-3">
-            <div className="p-2 rounded-lg bg-[#C8A49F]/20 text-[#4D0E13] shrink-0">
+            <div className="p-2 rounded-lg bg-[#C8A49F]/20 dark:bg-[#241418] text-[#4D0E13] dark:text-[#E8C5C0] shrink-0">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-xs font-semibold text-[#2D1517]">UV-Sanitized & Clean</h4>
-              <p className="text-[11px] text-[#5e5460]">Eco dry-cleaning included with every piece</p>
+              <h4 className="text-xs font-semibold text-[#2D1517] dark:text-[#F5ECE4]">UV-Sanitized & Clean</h4>
+              <p className="text-[11px] text-[#5e5460] dark:text-[#C8B5B2]">Eco dry-cleaning included with every piece</p>
             </div>
           </div>
 
           <div className="flex items-start gap-3">
-            <div className="p-2 rounded-lg bg-[#C8A49F]/20 text-[#4D0E13] shrink-0">
+            <div className="p-2 rounded-lg bg-[#C8A49F]/20 dark:bg-[#241418] text-[#4D0E13] dark:text-[#E8C5C0] shrink-0">
               <RefreshCw className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-xs font-semibold text-[#2D1517]">Easy Doorstep Returns</h4>
-              <p className="text-[11px] text-[#5e5460]">Free home pickup after your event</p>
+              <h4 className="text-xs font-semibold text-[#2D1517] dark:text-[#F5ECE4]">Easy Doorstep Returns</h4>
+              <p className="text-[11px] text-[#5e5460] dark:text-[#C8B5B2]">Free home pickup after your event</p>
             </div>
           </div>
 
           <div className="flex items-start gap-3">
-            <div className="p-2 rounded-lg bg-[#C8A49F]/20 text-[#4D0E13] shrink-0">
+            <div className="p-2 rounded-lg bg-[#C8A49F]/20 dark:bg-[#241418] text-[#4D0E13] dark:text-[#E8C5C0] shrink-0">
               <Sparkle className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-xs font-semibold text-[#2D1517]">Flexible 2, 4 & 7 Days</h4>
-              <p className="text-[11px] text-[#5e5460]">Rentals starting from ₹299 per day</p>
+              <h4 className="text-xs font-semibold text-[#2D1517] dark:text-[#F5ECE4]">Flexible 2, 4 & 7 Days</h4>
+              <p className="text-[11px] text-[#5e5460] dark:text-[#C8B5B2]">Rentals starting from ₹299 per day</p>
             </div>
           </div>
 
           <div className="flex items-start gap-3">
-            <div className="p-2 rounded-lg bg-[#C8A49F]/20 text-[#4D0E13] shrink-0">
+            <div className="p-2 rounded-lg bg-[#C8A49F]/20 dark:bg-[#241418] text-[#4D0E13] dark:text-[#E8C5C0] shrink-0">
               <Gift className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-xs font-semibold text-[#2D1517]">Free Keepsake Jewelry</h4>
-              <p className="text-[11px] text-[#5e5460]">Yours to keep on orders above ₹3,000</p>
+              <h4 className="text-xs font-semibold text-[#2D1517] dark:text-[#F5ECE4]">Free Keepsake Jewelry</h4>
+              <p className="text-[11px] text-[#5e5460] dark:text-[#C8B5B2]">Yours to keep on orders above ₹3,000</p>
             </div>
           </div>
         </div>

@@ -48,11 +48,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   return (
     <div
       onClick={() => onOpenDetail(product)}
-      className="group relative bg-white rounded-2xl overflow-hidden border border-[#C8A49F]/30 shadow-xs hover:shadow-xl hover:border-[#4D0E13]/40 transition-all duration-300 flex flex-col justify-between cursor-pointer"
+      className="group relative bg-white dark:bg-[#1E1215] rounded-2xl overflow-hidden border border-[#C8A49F]/30 dark:border-[#C8A49F]/25 shadow-xs hover:shadow-xl hover:border-[#4D0E13]/40 dark:hover:border-[#E8C5C0]/50 transition-all duration-300 flex flex-col justify-between cursor-pointer"
     >
       
       {/* Top Image Container - Portrait ratio to display full outfit */}
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#FAF5F0] flex items-center justify-center p-2">
+      <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#FAF5F0] dark:bg-[#28171B] flex items-center justify-center p-2">
         <img
           src={displayImg}
           alt={product.name}
@@ -71,11 +71,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             onToggleWishlist(product);
           }}
           aria-label="Save to Wishlist"
-          className="absolute top-3 right-3 p-2 rounded-full bg-white/90 text-[#4D0E13] hover:bg-white hover:scale-110 shadow-sm transition-all z-10 cursor-pointer"
+          className="absolute top-3 right-3 p-2 rounded-full bg-white/90 dark:bg-[#140B0D]/85 text-[#4D0E13] dark:text-[#E8C5C0] hover:bg-white dark:hover:bg-[#140B0D] hover:scale-110 shadow-sm transition-all z-10 cursor-pointer"
         >
           <Heart
             className={`w-4 h-4 transition-colors ${
-              isWishlisted ? 'fill-[#4D0E13] text-[#4D0E13]' : 'text-[#5e5460]'
+              isWishlisted ? 'fill-[#4D0E13] dark:fill-[#E8C5C0] text-[#4D0E13] dark:text-[#E8C5C0]' : 'text-[#5e5460] dark:text-[#C8B5B2]'
             }`}
           />
         </button>
@@ -94,7 +94,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             </span>
           ) : null}
 
-          <span className="text-[10px] font-semibold uppercase tracking-wider text-[#2D1517] bg-white/90 backdrop-blur-xs px-2.5 py-1 rounded-full shadow-2xs border border-[#C8A49F]/30">
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-[#2D1517] dark:text-[#F5ECE4] bg-white/90 dark:bg-[#140B0D]/90 backdrop-blur-xs px-2.5 py-1 rounded-full shadow-2xs border border-[#C8A49F]/30">
             {product.category === 'her' ? 'For Her' : product.category === 'him' ? 'For Him' : 'Accessory'}
           </span>
         </div>
@@ -106,7 +106,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               e.stopPropagation();
               onOpenDetail(product);
             }}
-            className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-white/95 text-[#4D0E13] text-xs font-semibold shadow-md hover:bg-white transition-colors cursor-pointer"
+            className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-white/95 dark:bg-[#1E1215]/95 text-[#4D0E13] dark:text-[#F5ECE4] text-xs font-semibold shadow-md hover:bg-white dark:hover:bg-[#28171B] transition-colors cursor-pointer"
           >
             <Eye className="w-3.5 h-3.5" />
             <span>View Details</span>
@@ -117,7 +117,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               e.stopPropagation();
               onCompleteMyLook(product);
             }}
-            className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#4D0E13]/95 text-white text-xs font-semibold shadow-md hover:bg-[#4D0E13] transition-colors cursor-pointer"
+            className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#4D0E13]/95 dark:bg-[#6A1A21]/95 text-white text-xs font-semibold shadow-md hover:bg-[#4D0E13] dark:hover:bg-[#7D2129] transition-colors cursor-pointer"
           >
             <Wand2 className="w-3.5 h-3.5 text-[#C8A49F]" />
             <span>Style Look</span>
@@ -131,30 +131,30 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         
         <div>
           {/* Aesthetic metadata line (unboxed typography per guidelines) */}
-          <div className="text-[11px] text-[#5e5460] flex items-center gap-1.5 mb-1">
-            <span className="font-semibold text-[#4D0E13]">{product.brand}</span>
+          <div className="text-[11px] text-[#5e5460] dark:text-[#C8B5B2] flex items-center gap-1.5 mb-1">
+            <span className="font-semibold text-[#4D0E13] dark:text-[#E8C5C0]">{product.brand}</span>
             <span aria-hidden="true">·</span>
             <span className="capitalize">{product.aesthetic[0] || 'Luxury'}</span>
           </div>
 
           {/* Product Name */}
-          <h3 className="font-serif text-base font-bold text-[#2D1517] group-hover:text-[#4D0E13] transition-colors line-clamp-1 mb-1.5">
+          <h3 className="font-serif text-base font-bold text-[#2D1517] dark:text-[#F5ECE4] group-hover:text-[#4D0E13] dark:group-hover:text-[#E8C5C0] transition-colors line-clamp-1 mb-1.5">
             {product.name}
           </h3>
 
           {/* Verified Rental Badge (Rating star removed) */}
           <div className="flex items-center gap-1.5 mb-2 text-xs">
-            <span className="text-[11px] font-semibold text-[#4D0E13]">
+            <span className="text-[11px] font-semibold text-[#4D0E13] dark:text-[#E8C5C0]">
               Verified Designer Rental
             </span>
             <span className="text-[#C8A49F]" aria-hidden="true">•</span>
-            <span className="text-[11px] text-[#5e5460]">
+            <span className="text-[11px] text-[#5e5460] dark:text-[#C8B5B2]">
               Sanitized & Ready to Wear
             </span>
           </div>
 
           {/* Color Harmony Indicators */}
-          <div className="flex items-center gap-2 mb-3 px-2 py-1 rounded-lg bg-[#EEE4DA]/50 border border-[#C8A49F]/20">
+          <div className="flex items-center gap-2 mb-3 px-2 py-1 rounded-lg bg-[#EEE4DA]/50 dark:bg-[#241418] border border-[#C8A49F]/20">
             <div className="flex items-center -space-x-1 shrink-0">
               {colorHarmony.isMulticolor && colorHarmony.multicolorGradient ? (
                 <span
@@ -172,7 +172,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 />
               ))}
             </div>
-            <span className="text-[10px] font-medium text-[#4D0E13] truncate" title={colorHarmony.harmonyName}>
+            <span className="text-[10px] font-medium text-[#4D0E13] dark:text-[#E8C5C0] truncate" title={colorHarmony.harmonyName}>
               {colorHarmony.harmonyName}
             </span>
           </div>
@@ -181,38 +181,38 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           <div className="flex items-baseline justify-between mb-3">
             <div>
               <div className="flex items-baseline gap-1.5">
-                <span className="font-serif text-lg font-bold text-[#4D0E13] font-mono tabular-nums">
+                <span className="font-serif text-lg font-bold text-[#4D0E13] dark:text-[#E8C5C0] font-mono tabular-nums">
                   ₹{product.rentalPrice4Days.toLocaleString()}
                 </span>
-                <span className="text-xs text-[#5e5460]">/ 4 days</span>
+                <span className="text-xs text-[#5e5460] dark:text-[#C8B5B2]">/ 4 days</span>
               </div>
-              <p className="text-[10px] text-[#5e5460] line-through">
+              <p className="text-[10px] text-[#5e5460] dark:text-[#C8B5B2] line-through">
                 Retail ₹{product.retailPrice.toLocaleString()}
               </p>
             </div>
 
             {/* Refundable deposit badge */}
             <div className="text-right">
-              <span className="text-[10px] text-[#5e5460] block">Refundable Dep.</span>
-              <span className="text-xs font-mono font-medium text-[#2D1517] tabular-nums">
+              <span className="text-[10px] text-[#5e5460] dark:text-[#C8B5B2] block">Refundable Dep.</span>
+              <span className="text-xs font-mono font-medium text-[#2D1517] dark:text-[#F5ECE4] tabular-nums">
                 ₹{product.deposit}
               </span>
             </div>
           </div>
 
           {/* Local City Delivery Speed Indicator */}
-          <div className="mb-2.5 px-2 py-1 rounded-lg bg-[#EEE4DA]/60 border border-[#C8A49F]/30 flex items-center justify-between text-[10px]">
-            <span className="flex items-center gap-1 text-[#4D0E13] font-semibold truncate">
-              <Truck className="w-3 h-3 text-emerald-700 shrink-0" />
+          <div className="mb-2.5 px-2 py-1 rounded-lg bg-[#EEE4DA]/60 dark:bg-[#241418] border border-[#C8A49F]/30 dark:border-[#C8A49F]/20 flex items-center justify-between text-[10px]">
+            <span className="flex items-center gap-1 text-[#4D0E13] dark:text-[#E8C5C0] font-semibold truncate">
+              <Truck className="w-3 h-3 text-emerald-700 dark:text-emerald-400 shrink-0" />
               <span>{location.city}: {cityAvailability.deliverySpeed.split('(')[0]}</span>
             </span>
-            <span className="text-emerald-800 font-bold shrink-0">In Stock</span>
+            <span className="text-emerald-800 dark:text-emerald-400 font-bold shrink-0">In Stock</span>
           </div>
 
           {/* Sizes quick bar */}
           {product.sizes.length > 1 && (
             <div className="flex items-center gap-1 mb-3 overflow-x-auto pb-1 scrollbar-none" onClick={(e) => e.stopPropagation()}>
-              <span className="text-[10px] text-[#5e5460] mr-1">Size:</span>
+              <span className="text-[10px] text-[#5e5460] dark:text-[#C8B5B2] mr-1">Size:</span>
               {product.sizes.slice(0, 4).map((size) => (
                 <button
                   key={size}
@@ -222,8 +222,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                   }}
                   className={`px-2 py-0.5 text-[10px] rounded-md font-medium border transition-colors cursor-pointer ${
                     selectedSize === size
-                      ? 'bg-[#4D0E13] text-white border-[#4D0E13]'
-                      : 'bg-white text-[#5e5460] border-gray-200 hover:border-[#C8A49F]'
+                      ? 'bg-[#4D0E13] dark:bg-[#6A1A21] text-white border-[#4D0E13] dark:border-[#E8C5C0]/60'
+                      : 'bg-white dark:bg-[#241418] text-[#5e5460] dark:text-[#C8B5B2] border-gray-200 dark:border-[#C8A49F]/25 hover:border-[#C8A49F]'
                   }`}
                 >
                   {size}
@@ -242,7 +242,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             className={`flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-semibold transition-all duration-200 cursor-pointer ${
               isAdded
                 ? 'bg-emerald-700 text-white shadow-xs'
-                : 'bg-[#4D0E13] text-white hover:bg-[#3b172b] shadow-xs hover:shadow-md'
+                : 'bg-[#4D0E13] dark:bg-[#6A1A21] text-white hover:bg-[#3b172b] dark:hover:bg-[#7D2129] shadow-xs hover:shadow-md'
             }`}
           >
             {isAdded ? (
@@ -264,7 +264,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               onCompleteMyLook(product);
             }}
             title="Complete My Look with Accessories"
-            className="p-2.5 rounded-xl border border-[#C8A49F]/50 text-[#4D0E13] bg-[#EEE4DA] hover:bg-[#C8A49F]/20 transition-colors cursor-pointer"
+            className="p-2.5 rounded-xl border border-[#C8A49F]/50 dark:border-[#C8A49F]/30 text-[#4D0E13] dark:text-[#E8C5C0] bg-[#EEE4DA] dark:bg-[#241418] hover:bg-[#C8A49F]/20 dark:hover:bg-[#321B21] transition-colors cursor-pointer"
           >
             <Sparkles className="w-4 h-4" />
           </button>

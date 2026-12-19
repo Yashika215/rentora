@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   X, 
   Eye, 
@@ -39,6 +39,14 @@ export const AuthPage: React.FC<AuthPageProps> = ({
 
   // Mode: 'signin' (Log In) or 'signup' (Sign Up)
   const [mode, setMode] = useState<'signin' | 'signup'>(initialMode);
+
+  useEffect(() => {
+    if (isOpen) {
+      setMode(initialMode);
+      setErrorMessage(null);
+      setSuccessMessage(null);
+    }
+  }, [isOpen, initialMode]);
   
   // Returning session check
   const [isReturning] = useState<boolean>(() => {
@@ -235,21 +243,21 @@ export const AuthPage: React.FC<AuthPageProps> = ({
 
   // Core Authentication Container
   const containerContent = (
-    <div className="w-full max-w-5xl mx-auto flex flex-col items-center p-1 sm:p-2">
+    <div className="w-full max-w-4xl mx-auto flex flex-col items-center">
       
       {/* Outer Card Container featuring Sheer Flowing Burgundy Silk Fabric */}
       <div 
-        className="w-full bg-[#F5EFE7] rounded-[32px] sm:rounded-[44px] overflow-hidden shadow-[0_25px_65px_-10px_rgba(74,13,25,0.22)] border border-[#F2DCD5] grid grid-cols-1 lg:grid-cols-12 relative min-h-[580px] lg:min-h-[640px] bg-cover bg-no-repeat bg-center"
+        className="w-full bg-[#F5EFE7] dark:bg-[#1A0F12] rounded-[24px] sm:rounded-[36px] overflow-hidden shadow-[0_20px_50px_-10px_rgba(74,13,25,0.22)] dark:shadow-[0_20px_50px_-10px_rgba(0,0,0,0.65)] border border-[#F2DCD5] dark:border-[#C8A49F]/25 grid grid-cols-1 lg:grid-cols-12 relative bg-cover bg-no-repeat bg-center transition-colors my-auto"
         style={{ backgroundImage: `url('/assets/aistudio/rentora_auth_fabric.jpg')` }}
       >
         {/* Subtle warm gradient scrim for flawless contrast */}
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#F5EFE7]/25 to-[#F5EFE7]/90 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#F5EFE7]/25 to-[#F5EFE7]/90 dark:from-[#140B0D]/45 dark:via-[#140B0D]/75 dark:to-[#140B0D]/95 pointer-events-none" />
 
         {/* Close Button if opened inside Modal */}
         {isModal && onClose && (
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 sm:top-5 sm:right-5 z-30 p-2.5 rounded-full bg-white/90 hover:bg-white text-[#4A0D19] border border-[#C6A77D]/40 shadow-sm cursor-pointer transition-all hover:scale-105"
+            className="absolute top-3 right-3 sm:top-4 sm:right-4 z-30 p-2 rounded-full bg-white/90 dark:bg-[#241418]/90 hover:bg-white dark:hover:bg-[#2D1A1E] text-[#4A0D19] dark:text-[#E8C5C0] border border-[#C6A77D]/40 dark:border-[#C8A49F]/35 shadow-sm cursor-pointer transition-all hover:scale-105"
             aria-label="Close"
           >
             <X className="w-4 h-4" />
@@ -257,19 +265,23 @@ export const AuthPage: React.FC<AuthPageProps> = ({
         )}
 
         {/* ================= LEFT SECTION: RENTORA BRANDING & FLOWING SILK ================= */}
-        <div className="lg:col-span-6 relative flex flex-col justify-center items-center p-6 sm:p-10 lg:p-12 text-center z-10">
+        <div className="lg:col-span-5 relative flex flex-col justify-center items-center p-2.5 sm:p-4 lg:p-6 text-center z-10">
           
-          {/* Mobile / Tablet Branding Header */}
-          <div className="lg:hidden relative w-full flex flex-col items-center pt-2 pb-2">
-            <div className="relative z-10 w-full max-w-[180px] sm:max-w-[220px] mb-2">
+          {/* Mobile / Tablet Branding Header - Horizontal inline & compact */}
+          <div className="lg:hidden relative w-full flex items-center justify-center gap-3 py-1">
+            <div className="relative z-10 inline-flex items-center justify-center bg-transparent shrink-0">
               <img
                 src="/assets/aistudio/rentora-logo_359e5dd0.png"
                 alt="RENTORA"
-                className="w-full h-auto object-contain max-h-16 sm:max-h-20 mx-auto drop-shadow-sm"
+                width={1087}
+                height={1085}
+                draggable={false}
+                decoding="async"
+                className="block h-8 sm:h-9 w-auto aspect-[1087/1085] max-w-full object-contain object-center bg-transparent select-none pointer-events-none"
               />
             </div>
-            <div className="relative z-10 w-12 sm:w-16 h-[1px] bg-[#4A0D19]/35 my-2" />
-            <p className="relative z-10 font-serif italic text-xs sm:text-sm text-[#4A0D19] font-medium leading-snug">
+            <div className="relative z-10 w-[1px] h-6 bg-[#4A0D19]/30 dark:bg-[#E8C5C0]/35 shrink-0" />
+            <p className="relative z-10 font-serif italic text-[11px] sm:text-xs text-[#4A0D19] dark:text-[#F5ECE4] font-medium leading-tight text-left">
               Wear the Moment.<br />Return the Outfit.
             </p>
           </div>
@@ -277,17 +289,21 @@ export const AuthPage: React.FC<AuthPageProps> = ({
           {/* Desktop Left Branding Section */}
           <div className="hidden lg:flex flex-col items-center justify-center relative z-10 my-auto">
             {/* Official RENTORA Emblem Logo */}
-            <div className="w-full max-w-[240px] xl:max-w-[290px] mb-1">
+            <div className="w-full max-w-[140px] xl:max-w-[165px] mb-1 inline-flex items-center justify-center bg-transparent">
               <img
                 src="/assets/aistudio/rentora-logo_359e5dd0.png"
                 alt="RENTORA — Rent Wear Repeat"
-                className="w-full h-auto object-contain drop-shadow-md mx-auto"
+                width={1087}
+                height={1085}
+                draggable={false}
+                decoding="async"
+                className="block w-full h-auto aspect-[1087/1085] object-contain object-center mx-auto bg-transparent select-none pointer-events-none"
               />
             </div>
 
-            <div className="w-16 h-[1px] bg-[#4A0D19]/40 my-3" />
+            <div className="w-14 h-[1px] bg-[#4A0D19]/40 dark:bg-[#E8C5C0]/40 my-2" />
 
-            <p className="font-serif italic text-base sm:text-xl text-[#4A0D19] font-medium max-w-xs leading-snug">
+            <p className="font-serif italic text-sm xl:text-base text-[#4A0D19] dark:text-[#F5ECE4] font-medium max-w-xs leading-snug">
               Wear the Moment.<br />Return the Outfit.
             </p>
           </div>
@@ -295,31 +311,33 @@ export const AuthPage: React.FC<AuthPageProps> = ({
         </div>
 
         {/* ================= RIGHT SECTION: GLASSMORPHISM AUTH CARD ================= */}
-        <div className="lg:col-span-6 p-4 sm:p-6 lg:p-8 flex flex-col justify-center items-center lg:items-end z-20">
+        <div className="lg:col-span-7 p-2 sm:p-3 lg:p-4 xl:p-5 flex flex-col justify-center items-center lg:items-end z-20 w-full">
           
           {/* Floating Glass-Style Card */}
-          <div className="w-full max-w-[440px] sm:max-w-[460px] bg-[#FDFBF9]/90 backdrop-blur-xl rounded-[28px] sm:rounded-[36px] p-5 sm:p-8 lg:p-9 border border-white/80 shadow-[0_15px_45px_rgba(74,13,25,0.08)] relative box-border">
+          <div className="w-full max-w-[420px] sm:max-w-[430px] bg-[#FDFBF9]/95 dark:bg-[#1E1215]/95 backdrop-blur-xl rounded-[20px] sm:rounded-[26px] p-3.5 sm:p-4.5 lg:p-5 border border-white/80 dark:border-[#C8A49F]/25 shadow-[0_12px_40px_rgba(74,13,25,0.08)] dark:shadow-[0_12px_40px_rgba(0,0,0,0.5)] relative box-border transition-colors my-auto">
             
             {/* Heading & Subtitle */}
-            <div className="text-center mb-5 sm:mb-6">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#4A0D19] tracking-tight">
+            <div className="text-center mb-2 sm:mb-2.5">
+              <h2 className="font-serif text-lg sm:text-xl lg:text-2xl font-bold text-[#4A0D19] dark:text-[#F5ECE4] tracking-tight leading-tight">
                 {mode === 'signin' 
                   ? (isReturning ? 'Welcome Back to RENTORA' : 'Welcome to RENTORA')
                   : 'Welcome to RENTORA'}
               </h2>
-              <p className="text-xs sm:text-[13px] text-[#4A0D19]/80 mt-1.5 leading-relaxed font-sans max-w-xs mx-auto">
-                Create your account or log in to continue your rental fashion journey.
+              <p className="text-[11px] sm:text-xs text-[#4A0D19]/80 dark:text-[#C8B5B2] mt-0.5 leading-tight font-sans max-w-xs mx-auto">
+                {mode === 'signin'
+                  ? 'Sign in to access your luxury wardrobe and bookings.'
+                  : 'Create your account to unlock designer rentals.'}
               </p>
             </div>
 
             {/* Flash Sign-Out Notice */}
             {signOutNotice && (
-              <div className="mb-4 bg-[#F2DCD5]/80 border border-[#6D3546]/30 text-[#4A0D19] text-xs px-3.5 py-2 rounded-full flex items-center justify-between gap-2 animate-fadeIn">
+              <div className="mb-2 bg-[#F2DCD5]/80 dark:bg-[#2A171C]/90 border border-[#6D3546]/30 dark:border-[#C8A49F]/35 text-[#4A0D19] dark:text-[#F5ECE4] text-[11px] sm:text-xs px-3 py-1.5 rounded-full flex items-center justify-between gap-2 animate-fadeIn">
                 <span className="font-medium truncate">{signOutNotice}</span>
                 {onClearSignOutNotice && (
                   <button
                     onClick={onClearSignOutNotice}
-                    className="text-[#4A0D19]/60 hover:text-[#4A0D19] p-0.5 cursor-pointer shrink-0"
+                    className="text-[#4A0D19]/60 dark:text-[#C8B5B2] hover:text-[#4A0D19] dark:hover:text-[#F5ECE4] p-0.5 cursor-pointer shrink-0"
                     aria-label="Dismiss notice"
                   >
                     <X className="w-3.5 h-3.5" />
@@ -330,73 +348,73 @@ export const AuthPage: React.FC<AuthPageProps> = ({
 
             {/* Error Message Alert */}
             {errorMessage && (
-              <div className="mb-4 bg-rose-50 border border-rose-200 text-rose-800 text-xs px-3.5 py-2 rounded-2xl flex items-center gap-2 animate-fadeIn">
-                <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+              <div className="mb-2 bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-700/50 text-rose-800 dark:text-rose-200 text-[11px] sm:text-xs px-3 py-1.5 rounded-xl flex items-center gap-2 animate-fadeIn">
+                <AlertCircle className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 shrink-0" />
                 <span className="leading-tight">{errorMessage}</span>
               </div>
             )}
 
             {/* Success Message Alert */}
             {successMessage && (
-              <div className="mb-4 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs px-3.5 py-2 rounded-2xl flex items-center gap-2 animate-fadeIn">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+              <div className="mb-2 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-700/50 text-emerald-800 dark:text-emerald-200 text-[11px] sm:text-xs px-3 py-1.5 rounded-xl flex items-center gap-2 animate-fadeIn">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                 <span className="leading-tight">{successMessage}</span>
               </div>
             )}
 
             {/* ================= LOG IN FORM ================= */}
             {mode === 'signin' && (
-              <form onSubmit={handleLoginSubmit} className="space-y-3 sm:space-y-3.5">
+              <form onSubmit={handleLoginSubmit} className="space-y-2 sm:space-y-2.5">
                 
                 {/* Email Address */}
                 <div className="relative w-full">
-                  <Mail className="w-4 h-4 text-[#7A5B63] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none stroke-[1.75]" />
+                  <Mail className="w-3.5 h-3.5 text-[#7A5B63] dark:text-[#C8B5B2] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none stroke-[1.75]" />
                   <input
                     type="email"
                     value={loginEmail}
                     onChange={(e) => setLoginEmail(e.target.value)}
                     placeholder="Email"
                     required
-                    className="w-full pl-10 pr-4 py-2.5 sm:py-3 rounded-full border border-[#EBDCD0] bg-white text-xs sm:text-sm text-[#4A0D19] placeholder:text-[#8F757D] focus:outline-none focus:border-[#4A0D19] focus:ring-1 focus:ring-[#4A0D19]/30 transition-all font-sans shadow-2xs box-border"
+                    className="w-full pl-8.5 pr-3.5 py-1.5 sm:py-2 rounded-full border border-[#EBDCD0] dark:border-[#C8A49F]/30 bg-white dark:bg-[#241418] text-xs sm:text-[13px] text-[#4A0D19] dark:text-[#F5ECE4] placeholder:text-[#8F757D] dark:placeholder:text-[#C8B5B2]/70 focus:outline-none focus:border-[#4A0D19] dark:focus:border-[#E8C5C0] focus:ring-1 focus:ring-[#4A0D19]/30 dark:focus:ring-[#E8C5C0]/30 transition-all font-sans shadow-2xs box-border"
                   />
                 </div>
 
                 {/* Password with Visibility Toggle */}
                 <div className="relative w-full">
-                  <Lock className="w-4 h-4 text-[#7A5B63] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none stroke-[1.75]" />
+                  <Lock className="w-3.5 h-3.5 text-[#7A5B63] dark:text-[#C8B5B2] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none stroke-[1.75]" />
                   <input
                     type={showLoginPassword ? 'text' : 'password'}
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
                     placeholder="Password"
                     required
-                    className="w-full pl-10 pr-10 py-2.5 sm:py-3 rounded-full border border-[#EBDCD0] bg-white text-xs sm:text-sm text-[#4A0D19] placeholder:text-[#8F757D] focus:outline-none focus:border-[#4A0D19] focus:ring-1 focus:ring-[#4A0D19]/30 transition-all font-sans shadow-2xs box-border"
+                    className="w-full pl-8.5 pr-8.5 py-1.5 sm:py-2 rounded-full border border-[#EBDCD0] dark:border-[#C8A49F]/30 bg-white dark:bg-[#241418] text-xs sm:text-[13px] text-[#4A0D19] dark:text-[#F5ECE4] placeholder:text-[#8F757D] dark:placeholder:text-[#C8B5B2]/70 focus:outline-none focus:border-[#4A0D19] dark:focus:border-[#E8C5C0] focus:ring-1 focus:ring-[#4A0D19]/30 dark:focus:ring-[#E8C5C0]/30 transition-all font-sans shadow-2xs box-border"
                   />
                   <button
                     type="button"
                     onClick={() => setShowLoginPassword(!showLoginPassword)}
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#7A5B63] hover:text-[#4A0D19] cursor-pointer p-1 shrink-0 z-10"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#7A5B63] dark:text-[#C8B5B2] hover:text-[#4A0D19] dark:hover:text-[#E8C5C0] cursor-pointer p-0.5 shrink-0 z-10"
                     aria-label={showLoginPassword ? 'Hide password' : 'Show password'}
                   >
-                    {showLoginPassword ? <Eye className="w-4 h-4 stroke-[1.75]" /> : <EyeOff className="w-4 h-4 stroke-[1.75]" />}
+                    {showLoginPassword ? <Eye className="w-3.5 h-3.5 stroke-[1.75]" /> : <EyeOff className="w-3.5 h-3.5 stroke-[1.75]" />}
                   </button>
                 </div>
 
                 {/* Row: Remember me & Forgot Password */}
-                <div className="flex items-center justify-between pt-1 px-1 text-[11px] sm:text-xs text-[#4A0D19]">
+                <div className="flex items-center justify-between pt-0.5 px-0.5 text-[11px] sm:text-xs text-[#4A0D19] dark:text-[#F5ECE4]">
                   <label className="flex items-center gap-1.5 cursor-pointer font-sans select-none">
                     <input
                       type="checkbox"
                       checked={loginRememberMe}
                       onChange={(e) => setLoginRememberMe(e.target.checked)}
-                      className="w-3.5 h-3.5 rounded border-[#C6A77D] text-[#4A0D19] focus:ring-[#4A0D19] accent-[#4A0D19] cursor-pointer"
+                      className="w-3.5 h-3.5 rounded border-[#C6A77D] text-[#4A0D19] focus:ring-[#4A0D19] accent-[#4A0D19] dark:accent-[#C8A49F] cursor-pointer"
                     />
                     <span>Remember me</span>
                   </label>
                   <button
                     type="button"
                     onClick={() => setIsForgotOpen(!isForgotOpen)}
-                    className="text-[#4A0D19] hover:underline font-medium cursor-pointer"
+                    className="text-[#4A0D19] dark:text-[#E8C5C0] hover:underline font-medium cursor-pointer"
                   >
                     Forgot Password?
                   </button>
@@ -404,44 +422,44 @@ export const AuthPage: React.FC<AuthPageProps> = ({
 
                 {/* Forgot Password Accordion Drawer */}
                 {isForgotOpen && (
-                  <div className="p-3 rounded-2xl bg-[#F5EFE7] border border-[#C6A77D]/60 space-y-2 animate-fadeIn">
+                  <div className="p-2.5 rounded-xl bg-[#F5EFE7] dark:bg-[#241418] border border-[#C6A77D]/60 dark:border-[#C8A49F]/35 space-y-1.5 animate-fadeIn">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-[#4A0D19]">Reset Your Password</span>
+                      <span className="text-xs font-bold text-[#4A0D19] dark:text-[#E8C5C0]">Reset Your Password</span>
                       <button
                         type="button"
                         onClick={() => setIsForgotOpen(false)}
-                        className="text-gray-400 hover:text-gray-600 p-0.5 cursor-pointer"
+                        className="text-gray-400 hover:text-gray-600 dark:hover:text-[#F5ECE4] p-0.5 cursor-pointer"
                       >
                         <X className="w-3.5 h-3.5" />
                       </button>
                     </div>
 
                     {!forgotSuccess ? (
-                      <div className="space-y-2">
-                        <p className="text-[11px] text-[#4A0D19]/80 font-sans leading-normal">
+                      <div className="space-y-1.5">
+                        <p className="text-[11px] text-[#4A0D19]/80 dark:text-[#C8B5B2] font-sans leading-tight">
                           Enter your account email to receive an instant verification reset code.
                         </p>
-                        <div className="flex gap-2">
+                        <div className="flex gap-1.5">
                           <input
                             type="email"
                             value={forgotEmail}
                             onChange={(e) => setForgotEmail(e.target.value)}
                             placeholder="your.email@example.com"
-                            className="flex-1 px-3 py-1.5 text-xs bg-white border border-[#C6A77D]/50 rounded-full text-[#4A0D19] focus:outline-none focus:border-[#4A0D19]"
+                            className="flex-1 px-3 py-1.5 text-xs bg-white dark:bg-[#1E1215] border border-[#C6A77D]/50 dark:border-[#C8A49F]/30 rounded-full text-[#4A0D19] dark:text-[#F5ECE4] focus:outline-none focus:border-[#4A0D19] dark:focus:border-[#E8C5C0]"
                           />
                           <button
                             type="button"
                             onClick={handleSendResetEmail}
                             disabled={isLoading}
-                            className="px-3 py-1.5 bg-[#4A0D19] text-[#F5EFE7] rounded-full text-xs font-semibold hover:bg-[#380913] cursor-pointer disabled:opacity-50 transition-colors shrink-0"
+                            className="px-3 py-1.5 bg-[#4A0D19] dark:bg-[#6A1A21] text-[#F5EFE7] rounded-full text-xs font-semibold hover:bg-[#380913] dark:hover:bg-[#7D2129] cursor-pointer disabled:opacity-50 transition-colors shrink-0"
                           >
                             Send
                           </button>
                         </div>
                       </div>
                     ) : (
-                      <div className="space-y-2">
-                        <p className="text-[11px] text-emerald-800 bg-emerald-50 p-2 rounded-lg border border-emerald-200">
+                      <div className="space-y-1.5">
+                        <p className="text-[11px] text-emerald-800 dark:text-emerald-200 bg-emerald-50 dark:bg-emerald-950/60 p-1.5 rounded-lg border border-emerald-200 dark:border-emerald-700/50">
                           {forgotSuccess}
                         </p>
                         <input
@@ -449,20 +467,20 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                           value={resetCodeInput}
                           onChange={(e) => setResetCodeInput(e.target.value)}
                           placeholder="6-Digit Reset Code"
-                          className="w-full px-3 py-1.5 text-xs bg-white border border-[#C6A77D]/50 rounded-full text-[#4A0D19]"
+                          className="w-full px-3 py-1 text-xs bg-white dark:bg-[#1E1215] border border-[#C6A77D]/50 dark:border-[#C8A49F]/30 rounded-full text-[#4A0D19] dark:text-[#F5ECE4]"
                         />
                         <input
                           type="password"
                           value={newPasswordInput}
                           onChange={(e) => setNewPasswordInput(e.target.value)}
                           placeholder="New password (min 6 chars)"
-                          className="w-full px-3 py-1.5 text-xs bg-white border border-[#C6A77D]/50 rounded-full text-[#4A0D19]"
+                          className="w-full px-3 py-1 text-xs bg-white dark:bg-[#1E1215] border border-[#C6A77D]/50 dark:border-[#C8A49F]/30 rounded-full text-[#4A0D19] dark:text-[#F5ECE4]"
                         />
                         <button
                           type="button"
                           onClick={handleCompleteReset}
                           disabled={isLoading}
-                          className="w-full py-2 bg-[#4A0D19] text-white rounded-full text-xs font-bold hover:bg-[#380913] cursor-pointer disabled:opacity-50 transition-colors"
+                          className="w-full py-1.5 bg-[#4A0D19] dark:bg-[#6A1A21] text-white rounded-full text-xs font-bold hover:bg-[#380913] dark:hover:bg-[#7D2129] cursor-pointer disabled:opacity-50 transition-colors"
                         >
                           Update Password & Log In
                         </button>
@@ -475,11 +493,11 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full py-3 px-5 rounded-full bg-[#4A0D19] hover:bg-[#380913] text-white font-bold text-xs sm:text-sm tracking-wide shadow-[0_4px_14px_rgba(74,13,25,0.30)] transition-all active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 mt-2"
+                  className="w-full py-2 sm:py-2.5 px-4 rounded-full bg-[#4A0D19] dark:bg-[#6A1A21] hover:bg-[#380913] dark:hover:bg-[#7D2129] text-white font-bold text-xs sm:text-sm tracking-wide shadow-[0_4px_12px_rgba(74,13,25,0.25)] transition-all active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 mt-1 sm:mt-1.5"
                 >
                   {isLoading ? (
                     <>
-                      <Loader2 className="w-4 h-4 animate-spin text-[#F2DCD5]" />
+                      <Loader2 className="w-3.5 h-3.5 animate-spin text-[#F2DCD5]" />
                       <span>Signing In...</span>
                     </>
                   ) : (
@@ -488,19 +506,19 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                 </button>
 
                 {/* Divider: "—— Or log in with ——" */}
-                <div className="flex items-center justify-center gap-3 pt-1">
-                  <div className="flex-1 h-[1px] bg-[#4A0D19]/20" />
-                  <span className="text-[11px] text-[#4A0D19]/70 font-sans">Or log in with</span>
-                  <div className="flex-1 h-[1px] bg-[#4A0D19]/20" />
+                <div className="flex items-center justify-center gap-2.5 pt-0.5">
+                  <div className="flex-1 h-[1px] bg-[#4A0D19]/20 dark:bg-[#C8A49F]/25" />
+                  <span className="text-[10px] sm:text-[11px] text-[#4A0D19]/70 dark:text-[#C8B5B2] font-sans">Or log in with</span>
+                  <div className="flex-1 h-[1px] bg-[#4A0D19]/20 dark:bg-[#C8A49F]/25" />
                 </div>
 
                 {/* Social Login Buttons: Facebook, Google, LinkedIn */}
-                <div className="flex items-center justify-center gap-3.5 pt-0.5">
+                <div className="flex items-center justify-center gap-2.5 pt-0.5">
                   <button
                     type="button"
                     onClick={() => handleSocialAuth('Facebook')}
                     disabled={isLoading}
-                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#1877F2] hover:opacity-90 flex items-center justify-center shadow-xs cursor-pointer transition-transform hover:scale-105 active:scale-95"
+                    className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#1877F2] hover:opacity-90 flex items-center justify-center shadow-xs cursor-pointer transition-transform hover:scale-105 active:scale-95"
                     aria-label="Log in with Facebook"
                   >
                     <svg className="w-3.5 h-3.5 fill-white" viewBox="0 0 24 24">
@@ -512,7 +530,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                     type="button"
                     onClick={() => handleSocialAuth('Google')}
                     disabled={isLoading}
-                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white hover:bg-stone-50 border border-stone-200 flex items-center justify-center shadow-xs cursor-pointer transition-transform hover:scale-105 active:scale-95"
+                    className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white hover:bg-stone-50 border border-stone-200 flex items-center justify-center shadow-xs cursor-pointer transition-transform hover:scale-105 active:scale-95"
                     aria-label="Log in with Google"
                   >
                     <svg className="w-3.5 h-3.5" viewBox="0 0 24 24">
@@ -527,7 +545,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                     type="button"
                     onClick={() => handleSocialAuth('LinkedIn')}
                     disabled={isLoading}
-                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#0A66C2] hover:opacity-90 flex items-center justify-center shadow-xs cursor-pointer transition-transform hover:scale-105 active:scale-95"
+                    className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#0A66C2] hover:opacity-90 flex items-center justify-center shadow-xs cursor-pointer transition-transform hover:scale-105 active:scale-95"
                     aria-label="Log in with LinkedIn"
                   >
                     <svg className="w-3.5 h-3.5 fill-white" viewBox="0 0 24 24">
@@ -537,13 +555,13 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                 </div>
 
                 {/* Bottom Text: New to RENTORA? Create an Account */}
-                <div className="text-center pt-2">
-                  <p className="text-xs text-[#4A0D19]/80 font-sans">
+                <div className="text-center pt-1 sm:pt-1.5">
+                  <p className="text-[11px] sm:text-xs text-[#4A0D19]/80 dark:text-[#C8B5B2] font-sans">
                     New to RENTORA?{' '}
                     <button
                       type="button"
                       onClick={() => switchMode('signup')}
-                      className="font-bold text-[#4A0D19] underline hover:text-[#6D3546] cursor-pointer"
+                      className="font-bold text-[#4A0D19] dark:text-[#E8C5C0] underline hover:text-[#6D3546] dark:hover:text-[#F5ECE4] cursor-pointer"
                     >
                       Create an Account
                     </button>
@@ -554,132 +572,130 @@ export const AuthPage: React.FC<AuthPageProps> = ({
 
             {/* ================= SIGN UP FORM ================= */}
             {mode === 'signup' && (
-              <form onSubmit={handleSignUpSubmit} className="space-y-3 sm:space-y-3.5">
+              <form onSubmit={handleSignUpSubmit} className="space-y-1.5 sm:space-y-2">
                 
                 {/* Full Name */}
                 <div className="relative w-full">
-                  <User className="w-4 h-4 text-[#7A5B63] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none stroke-[1.75]" />
+                  <User className="w-3.5 h-3.5 text-[#7A5B63] dark:text-[#C8B5B2] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none stroke-[1.75]" />
                   <input
                     type="text"
                     value={signUpName}
                     onChange={(e) => setSignUpName(e.target.value)}
                     placeholder="Full Name"
                     required
-                    className="w-full pl-10 pr-4 py-2.5 sm:py-3 rounded-full border border-[#EBDCD0] bg-white text-xs sm:text-sm text-[#4A0D19] placeholder:text-[#8F757D] focus:outline-none focus:border-[#4A0D19] focus:ring-1 focus:ring-[#4A0D19]/30 transition-all font-sans shadow-2xs box-border"
+                    className="w-full pl-8 sm:pl-8.5 pr-3.5 py-1.5 sm:py-2 rounded-full border border-[#EBDCD0] dark:border-[#C8A49F]/30 bg-white dark:bg-[#241418] text-xs sm:text-[13px] text-[#4A0D19] dark:text-[#F5ECE4] placeholder:text-[#8F757D] dark:placeholder:text-[#C8B5B2]/70 focus:outline-none focus:border-[#4A0D19] dark:focus:border-[#E8C5C0] focus:ring-1 focus:ring-[#4A0D19]/30 dark:focus:ring-[#E8C5C0]/30 transition-all font-sans shadow-2xs box-border"
                   />
                 </div>
 
                 {/* Email Address */}
                 <div className="relative w-full">
-                  <Mail className="w-4 h-4 text-[#7A5B63] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none stroke-[1.75]" />
+                  <Mail className="w-3.5 h-3.5 text-[#7A5B63] dark:text-[#C8B5B2] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none stroke-[1.75]" />
                   <input
                     type="email"
                     value={signUpEmail}
                     onChange={(e) => setSignUpEmail(e.target.value)}
                     placeholder="Email"
                     required
-                    className="w-full pl-10 pr-4 py-2.5 sm:py-3 rounded-full border border-[#EBDCD0] bg-white text-xs sm:text-sm text-[#4A0D19] placeholder:text-[#8F757D] focus:outline-none focus:border-[#4A0D19] focus:ring-1 focus:ring-[#4A0D19]/30 transition-all font-sans shadow-2xs box-border"
+                    className="w-full pl-8 sm:pl-8.5 pr-3.5 py-1.5 sm:py-2 rounded-full border border-[#EBDCD0] dark:border-[#C8A49F]/30 bg-white dark:bg-[#241418] text-xs sm:text-[13px] text-[#4A0D19] dark:text-[#F5ECE4] placeholder:text-[#8F757D] dark:placeholder:text-[#C8B5B2]/70 focus:outline-none focus:border-[#4A0D19] dark:focus:border-[#E8C5C0] focus:ring-1 focus:ring-[#4A0D19]/30 dark:focus:ring-[#E8C5C0]/30 transition-all font-sans shadow-2xs box-border"
                   />
                 </div>
 
                 {/* Password with Visibility Toggle */}
                 <div className="relative w-full">
-                  <Lock className="w-4 h-4 text-[#7A5B63] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none stroke-[1.75]" />
+                  <Lock className="w-3.5 h-3.5 text-[#7A5B63] dark:text-[#C8B5B2] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none stroke-[1.75]" />
                   <input
                     type={showSignUpPassword ? 'text' : 'password'}
                     value={signUpPassword}
                     onChange={(e) => setSignUpPassword(e.target.value)}
                     placeholder="Password"
                     required
-                    className="w-full pl-10 pr-10 py-2.5 sm:py-3 rounded-full border border-[#EBDCD0] bg-white text-xs sm:text-sm text-[#4A0D19] placeholder:text-[#8F757D] focus:outline-none focus:border-[#4A0D19] focus:ring-1 focus:ring-[#4A0D19]/30 transition-all font-sans shadow-2xs box-border"
+                    className="w-full pl-8 sm:pl-8.5 pr-8 sm:pr-8.5 py-1.5 sm:py-2 rounded-full border border-[#EBDCD0] dark:border-[#C8A49F]/30 bg-white dark:bg-[#241418] text-xs sm:text-[13px] text-[#4A0D19] dark:text-[#F5ECE4] placeholder:text-[#8F757D] dark:placeholder:text-[#C8B5B2]/70 focus:outline-none focus:border-[#4A0D19] dark:focus:border-[#E8C5C0] focus:ring-1 focus:ring-[#4A0D19]/30 dark:focus:ring-[#E8C5C0]/30 transition-all font-sans shadow-2xs box-border"
                   />
                   <button
                     type="button"
                     onClick={() => setShowSignUpPassword(!showSignUpPassword)}
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#7A5B63] hover:text-[#4A0D19] cursor-pointer p-1 shrink-0 z-10"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#7A5B63] dark:text-[#C8B5B2] hover:text-[#4A0D19] dark:hover:text-[#E8C5C0] cursor-pointer p-0.5 shrink-0 z-10"
                     aria-label={showSignUpPassword ? 'Hide password' : 'Show password'}
                   >
-                    {showSignUpPassword ? <Eye className="w-4 h-4 stroke-[1.75]" /> : <EyeOff className="w-4 h-4 stroke-[1.75]" />}
+                    {showSignUpPassword ? <Eye className="w-3.5 h-3.5 stroke-[1.75]" /> : <EyeOff className="w-3.5 h-3.5 stroke-[1.75]" />}
                   </button>
                 </div>
 
                 {/* Confirm Password with Visibility Toggle */}
                 <div className="relative w-full">
-                  <Lock className="w-4 h-4 text-[#7A5B63] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none stroke-[1.75]" />
+                  <Lock className="w-3.5 h-3.5 text-[#7A5B63] dark:text-[#C8B5B2] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none stroke-[1.75]" />
                   <input
                     type={showSignUpConfirmPassword ? 'text' : 'password'}
                     value={signUpConfirmPassword}
                     onChange={(e) => setSignUpConfirmPassword(e.target.value)}
                     placeholder="Confirm Password"
                     required
-                    className="w-full pl-10 pr-10 py-2.5 sm:py-3 rounded-full border border-[#EBDCD0] bg-white text-xs sm:text-sm text-[#4A0D19] placeholder:text-[#8F757D] focus:outline-none focus:border-[#4A0D19] focus:ring-1 focus:ring-[#4A0D19]/30 transition-all font-sans shadow-2xs box-border"
+                    className="w-full pl-8 sm:pl-8.5 pr-8 sm:pr-8.5 py-1.5 sm:py-2 rounded-full border border-[#EBDCD0] dark:border-[#C8A49F]/30 bg-white dark:bg-[#241418] text-xs sm:text-[13px] text-[#4A0D19] dark:text-[#F5ECE4] placeholder:text-[#8F757D] dark:placeholder:text-[#C8B5B2]/70 focus:outline-none focus:border-[#4A0D19] dark:focus:border-[#E8C5C0] focus:ring-1 focus:ring-[#4A0D19]/30 dark:focus:ring-[#E8C5C0]/30 transition-all font-sans shadow-2xs box-border"
                   />
                   <button
                     type="button"
                     onClick={() => setShowSignUpConfirmPassword(!showSignUpConfirmPassword)}
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#7A5B63] hover:text-[#4A0D19] cursor-pointer p-1 shrink-0 z-10"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#7A5B63] dark:text-[#C8B5B2] hover:text-[#4A0D19] dark:hover:text-[#E8C5C0] cursor-pointer p-0.5 shrink-0 z-10"
                     aria-label={showSignUpConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
                   >
-                    {showSignUpConfirmPassword ? <Eye className="w-4 h-4 stroke-[1.75]" /> : <EyeOff className="w-4 h-4 stroke-[1.75]" />}
+                    {showSignUpConfirmPassword ? <Eye className="w-3.5 h-3.5 stroke-[1.75]" /> : <EyeOff className="w-3.5 h-3.5 stroke-[1.75]" />}
                   </button>
                 </div>
 
-
                 {/* Checkboxes: Remember me & Terms */}
-                <div className="space-y-1.5 pt-1 px-1 text-[11px] sm:text-xs text-[#4A0D19]">
+                <div className="space-y-1 pt-0.5 px-0.5 text-[10.5px] sm:text-xs text-[#4A0D19] dark:text-[#F5ECE4]">
                   <label className="flex items-center gap-1.5 cursor-pointer font-sans select-none">
                     <input
                       type="checkbox"
                       checked={signUpRememberMe}
                       onChange={(e) => setSignUpRememberMe(e.target.checked)}
-                      className="w-3.5 h-3.5 rounded border-[#C6A77D] text-[#4A0D19] focus:ring-[#4A0D19] accent-[#4A0D19] cursor-pointer"
+                      className="w-3.5 h-3.5 rounded border-[#C6A77D] text-[#4A0D19] focus:ring-[#4A0D19] accent-[#4A0D19] dark:accent-[#C8A49F] cursor-pointer"
                     />
                     <span>Remember me</span>
                   </label>
 
-                  <label className="flex items-start gap-1.5 cursor-pointer font-sans">
+                  <div className="flex items-start gap-1.5 font-sans leading-tight">
                     <input
+                      id="signup-agree-terms"
                       type="checkbox"
                       checked={agreedToTerms}
                       onChange={(e) => setAgreedToTerms(e.target.checked)}
-                      className="mt-0.5 w-3.5 h-3.5 rounded border-[#C6A77D] text-[#4A0D19] focus:ring-[#4A0D19] accent-[#4A0D19] cursor-pointer shrink-0"
+                      className="mt-0.5 w-3.5 h-3.5 rounded border-[#C6A77D] text-[#4A0D19] focus:ring-[#4A0D19] accent-[#4A0D19] dark:accent-[#C8A49F] cursor-pointer shrink-0"
                     />
-                    <span className="leading-tight text-[11px] sm:text-xs">
-                      I agree to the{' '}
+                    <span className="text-[10px] sm:text-[11px] leading-tight">
+                      <label htmlFor="signup-agree-terms" className="cursor-pointer">
+                        I agree to the{' '}
+                      </label>
                       <button
                         type="button"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          setShowTermsModal(true);
-                        }}
-                        className="underline text-[#4A0D19] font-bold hover:text-[#6D3546]"
+                        onClick={() => setShowTermsModal(true)}
+                        className="underline text-[#4A0D19] dark:text-[#E8C5C0] font-bold hover:text-[#6D3546] dark:hover:text-[#F5ECE4] cursor-pointer"
                       >
                         Terms of Service
                       </button>
-                      {' '}and{' '}
+                      <label htmlFor="signup-agree-terms" className="cursor-pointer">
+                        {' '}and{' '}
+                      </label>
                       <button
                         type="button"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          setShowTermsModal(true);
-                        }}
-                        className="underline text-[#4A0D19] font-bold hover:text-[#6D3546]"
+                        onClick={() => setShowTermsModal(true)}
+                        className="underline text-[#4A0D19] dark:text-[#E8C5C0] font-bold hover:text-[#6D3546] dark:hover:text-[#F5ECE4] cursor-pointer"
                       >
                         Privacy Policy
                       </button>
                     </span>
-                  </label>
+                  </div>
                 </div>
 
                 {/* Burgundy Button: Sign Up */}
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full py-3 px-5 rounded-full bg-[#4A0D19] hover:bg-[#380913] text-white font-bold text-xs sm:text-sm tracking-wide shadow-[0_4px_14px_rgba(74,13,25,0.30)] transition-all active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 mt-2"
+                  className="w-full py-2 sm:py-2.5 px-4 rounded-full bg-[#4A0D19] dark:bg-[#6A1A21] hover:bg-[#380913] dark:hover:bg-[#7D2129] text-white font-bold text-xs sm:text-sm tracking-wide shadow-[0_4px_12px_rgba(74,13,25,0.25)] transition-all active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 mt-1 sm:mt-1.5"
                 >
                   {isLoading ? (
                     <>
-                      <Loader2 className="w-4 h-4 animate-spin text-[#F2DCD5]" />
+                      <Loader2 className="w-3.5 h-3.5 animate-spin text-[#F2DCD5]" />
                       <span>Creating Account...</span>
                     </>
                   ) : (
@@ -688,19 +704,19 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                 </button>
 
                 {/* Divider: "—— Or sign up with ——" */}
-                <div className="flex items-center justify-center gap-3 pt-1">
-                  <div className="flex-1 h-[1px] bg-[#4A0D19]/20" />
-                  <span className="text-[11px] text-[#4A0D19]/70 font-sans">Or sign up with</span>
-                  <div className="flex-1 h-[1px] bg-[#4A0D19]/20" />
+                <div className="flex items-center justify-center gap-2.5 pt-0.5">
+                  <div className="flex-1 h-[1px] bg-[#4A0D19]/20 dark:bg-[#C8A49F]/25" />
+                  <span className="text-[10px] sm:text-[11px] text-[#4A0D19]/70 dark:text-[#C8B5B2] font-sans">Or sign up with</span>
+                  <div className="flex-1 h-[1px] bg-[#4A0D19]/20 dark:bg-[#C8A49F]/25" />
                 </div>
 
                 {/* Social Login Buttons: Facebook, Google, LinkedIn */}
-                <div className="flex items-center justify-center gap-3.5 pt-0.5">
+                <div className="flex items-center justify-center gap-2.5 pt-0.5">
                   <button
                     type="button"
                     onClick={() => handleSocialAuth('Facebook')}
                     disabled={isLoading}
-                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#1877F2] hover:opacity-90 flex items-center justify-center shadow-xs cursor-pointer transition-transform hover:scale-105 active:scale-95"
+                    className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#1877F2] hover:opacity-90 flex items-center justify-center shadow-xs cursor-pointer transition-transform hover:scale-105 active:scale-95"
                     aria-label="Sign up with Facebook"
                   >
                     <svg className="w-3.5 h-3.5 fill-white" viewBox="0 0 24 24">
@@ -712,7 +728,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                     type="button"
                     onClick={() => handleSocialAuth('Google')}
                     disabled={isLoading}
-                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white hover:bg-stone-50 border border-stone-200 flex items-center justify-center shadow-xs cursor-pointer transition-transform hover:scale-105 active:scale-95"
+                    className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white hover:bg-stone-50 border border-stone-200 flex items-center justify-center shadow-xs cursor-pointer transition-transform hover:scale-105 active:scale-95"
                     aria-label="Sign up with Google"
                   >
                     <svg className="w-3.5 h-3.5" viewBox="0 0 24 24">
@@ -727,7 +743,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                     type="button"
                     onClick={() => handleSocialAuth('LinkedIn')}
                     disabled={isLoading}
-                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#0A66C2] hover:opacity-90 flex items-center justify-center shadow-xs cursor-pointer transition-transform hover:scale-105 active:scale-95"
+                    className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#0A66C2] hover:opacity-90 flex items-center justify-center shadow-xs cursor-pointer transition-transform hover:scale-105 active:scale-95"
                     aria-label="Sign up with LinkedIn"
                   >
                     <svg className="w-3.5 h-3.5 fill-white" viewBox="0 0 24 24">
@@ -737,13 +753,13 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                 </div>
 
                 {/* Bottom Text: Already have an account? Log In */}
-                <div className="text-center pt-2">
-                  <p className="text-xs text-[#4A0D19]/80 font-sans">
+                <div className="text-center pt-1 sm:pt-1.5">
+                  <p className="text-[11px] sm:text-xs text-[#4A0D19]/80 dark:text-[#C8B5B2] font-sans">
                     Already have an account?{' '}
                     <button
                       type="button"
                       onClick={() => switchMode('signin')}
-                      className="font-bold text-[#4A0D19] underline hover:text-[#6D3546] cursor-pointer"
+                      className="font-bold text-[#4A0D19] dark:text-[#E8C5C0] underline hover:text-[#6D3546] dark:hover:text-[#F5ECE4] cursor-pointer"
                     >
                       Log In
                     </button>
@@ -760,50 +776,50 @@ export const AuthPage: React.FC<AuthPageProps> = ({
 
       {/* Terms of Service & Privacy Policy Modal */}
       {showTermsModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
-          <div className="w-full max-w-lg bg-[#FFFBF9] rounded-3xl p-6 shadow-2xl border border-[#F2DCD5] space-y-4">
-            <div className="flex items-center justify-between border-b border-[#F2DCD5] pb-3">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 bg-black/60 backdrop-blur-xs animate-fadeIn">
+          <div className="w-full max-w-lg bg-[#FFFBF9] dark:bg-[#1E1215] rounded-3xl p-5 sm:p-6 shadow-2xl border border-[#F2DCD5] dark:border-[#C8A49F]/30 space-y-3">
+            <div className="flex items-center justify-between border-b border-[#F2DCD5] dark:border-[#C8A49F]/25 pb-2.5">
               <div className="flex items-center gap-2">
-                <FileText className="w-5 h-5 text-[#4A0D19]" />
-                <h3 className="font-serif text-lg font-bold text-[#4A0D19]">Terms of Service & Privacy Policy</h3>
+                <FileText className="w-4 h-4 text-[#4A0D19] dark:text-[#E8C5C0]" />
+                <h3 className="font-serif text-base sm:text-lg font-bold text-[#4A0D19] dark:text-[#F5ECE4]">Terms of Service & Privacy Policy</h3>
               </div>
               <button 
                 onClick={() => setShowTermsModal(false)} 
-                className="p-1 text-[#4A0D19]/60 hover:text-[#4A0D19] hover:bg-black/5 rounded-full cursor-pointer"
+                className="p-1 text-[#4A0D19]/60 dark:text-[#C8B5B2] hover:text-[#4A0D19] dark:hover:text-[#F5ECE4] hover:bg-black/5 dark:hover:bg-white/10 rounded-full cursor-pointer"
                 aria-label="Close terms modal"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="space-y-3 text-xs leading-relaxed text-[#4A0D19]/80 max-h-72 overflow-y-auto pr-2 font-sans">
+            <div className="space-y-2 text-xs leading-relaxed text-[#4A0D19]/80 dark:text-[#C8B5B2] max-h-60 overflow-y-auto pr-1.5 font-sans">
               <p>
-                <strong>1. Couture Rental Integrity:</strong> Every RENTORA designer garment is dry-cleaned, UV sanitized, and protected in certified travel bags. Minor wear and tear is 100% insured under our rental damage waiver.
+                <strong className="dark:text-[#F5ECE4]">1. Couture Rental Integrity:</strong> Every RENTORA designer garment is dry-cleaned, UV sanitized, and protected in certified travel bags. Minor wear and tear is 100% insured under our rental damage waiver.
               </p>
               <p>
-                <strong>2. Serviceable Regions:</strong> RENTORA operates exclusive doorstep delivery and pickup across Gujarat, India (Ahmedabad, Surat, Vadodara, Rajkot, and Gandhinagar).
+                <strong className="dark:text-[#F5ECE4]">2. Serviceable Regions:</strong> RENTORA operates exclusive doorstep delivery and pickup across Gujarat, India (Ahmedabad, Surat, Vadodara, Rajkot, and Gandhinagar).
               </p>
               <p>
-                <strong>3. Refundable Security Deposit:</strong> All security deposits are automatically credited back to your original source within 24 hours of successful doorstep return verification.
+                <strong className="dark:text-[#F5ECE4]">3. Refundable Security Deposit:</strong> All security deposits are automatically credited back to your original source within 24 hours of successful doorstep return verification.
               </p>
               <p>
-                <strong>4. Privacy & Wardrobe Sizing:</strong> Sizing measurements, aesthetic profiles, and reservation histories remain strictly encrypted and confidential.
+                <strong className="dark:text-[#F5ECE4]">4. Privacy & Wardrobe Sizing:</strong> Sizing measurements, aesthetic profiles, and reservation histories remain strictly encrypted and confidential.
               </p>
             </div>
-            <div className="flex gap-3 pt-2">
+            <div className="flex gap-2.5 pt-1">
               <button
                 type="button"
                 onClick={() => {
                   setAgreedToTerms(true);
                   setShowTermsModal(false);
                 }}
-                className="flex-1 py-2.5 bg-[#4A0D19] hover:bg-[#380913] text-white rounded-full text-xs font-bold cursor-pointer transition-colors"
+                className="flex-1 py-2 bg-[#4A0D19] dark:bg-[#6A1A21] hover:bg-[#380913] dark:hover:bg-[#7D2129] text-white rounded-full text-xs font-bold cursor-pointer transition-colors"
               >
                 Accept & Agree
               </button>
               <button
                 type="button"
                 onClick={() => setShowTermsModal(false)}
-                className="px-5 py-2.5 bg-white border border-[#C6A77D]/50 text-[#4A0D19] rounded-full text-xs font-semibold cursor-pointer hover:bg-stone-50"
+                className="px-4 py-2 bg-white dark:bg-[#241418] border border-[#C6A77D]/50 dark:border-[#C8A49F]/30 text-[#4A0D19] dark:text-[#E8C5C0] rounded-full text-xs font-semibold cursor-pointer hover:bg-stone-50 dark:hover:bg-[#2D1A1E]"
               >
                 Close
               </button>
@@ -818,8 +834,13 @@ export const AuthPage: React.FC<AuthPageProps> = ({
   // If used as modal
   if (isModal) {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-xs overflow-y-auto">
-        <div className="my-auto w-full max-w-5xl">
+      <div 
+        className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/65 dark:bg-black/80 backdrop-blur-xs overflow-y-auto"
+        onClick={(e) => {
+          if (e.target === e.currentTarget && onClose) onClose();
+        }}
+      >
+        <div className="my-auto w-full max-w-4xl max-h-[96dvh]">
           {containerContent}
         </div>
       </div>
@@ -828,8 +849,8 @@ export const AuthPage: React.FC<AuthPageProps> = ({
 
   // Full Page View (For signed-out visitors on homepage or direct auth navigation)
   return (
-    <div className="min-h-screen bg-[#F7EFE8] flex flex-col items-center justify-center p-3 sm:p-6 lg:p-8 relative overflow-hidden font-sans">
-      <div className="w-full max-w-5xl z-10">
+    <div className="w-full h-full min-h-0 flex-1 flex flex-col items-center justify-center p-1 sm:p-2 relative overflow-hidden font-sans transition-colors">
+      <div className="w-full max-w-4xl z-10 my-auto">
         {containerContent}
       </div>
     </div>

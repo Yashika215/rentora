@@ -200,19 +200,19 @@ export const SeasonalLookbook: React.FC<SeasonalLookbookProps> = ({
   };
 
   return (
-    <section id="lookbook" className="py-16 bg-[#EEE4DA] text-[#2D1517] border-b border-[#C8A49F]/20">
+    <section id="lookbook" className="py-16 bg-[#EEE4DA] dark:bg-[#140B0D] text-[#2D1517] dark:text-[#F5ECE4] border-b border-[#C8A49F]/20 dark:border-[#C8A49F]/15 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C8A49F]/20 border border-[#C8A49F]/40 text-[#4D0E13] text-xs font-semibold tracking-wider uppercase mb-3">
-            <Sparkles className="w-3.5 h-3.5 text-[#4D0E13]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C8A49F]/20 dark:bg-[#241418] border border-[#C8A49F]/40 dark:border-[#C8A49F]/30 text-[#4D0E13] dark:text-[#E8C5C0] text-xs font-semibold tracking-wider uppercase mb-3">
+            <Sparkles className="w-3.5 h-3.5 text-[#4D0E13] dark:text-[#C8A49F]" />
             <span>Curated Trend Lookbook</span>
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#2D1517] tracking-tight mb-3">
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#2D1517] dark:text-[#F5ECE4] tracking-tight mb-3">
             Seasonal Runway & Editorial Edits 🎀
           </h2>
-          <p className="text-xs sm:text-sm text-[#5e5460] leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#5e5460] dark:text-[#C8B5B2] leading-relaxed">
             Discover compact, high-end luxury editorial spreads curated by RÉNÉ. Tap any look to explore the full outfit and rent instantly.
           </p>
         </div>
@@ -225,8 +225,8 @@ export const SeasonalLookbook: React.FC<SeasonalLookbookProps> = ({
               onClick={() => setActiveCategory(cat.id)}
               className={`px-4 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 shrink-0 ${
                 activeCategory === cat.id
-                  ? 'bg-[#4D0E13] text-white shadow-md scale-105'
-                  : 'bg-white/80 text-[#2D1517] border border-[#C8A49F]/40 hover:bg-[#C8A49F]/25'
+                  ? 'bg-[#4D0E13] dark:bg-[#6A1A21] text-white shadow-md scale-105'
+                  : 'bg-white/80 dark:bg-[#1E1215] text-[#2D1517] dark:text-[#F5ECE4] border border-[#C8A49F]/40 dark:border-[#C8A49F]/25 hover:bg-[#C8A49F]/25 dark:hover:bg-[#28171B]'
               }`}
             >
               <span>{cat.emoji}</span>
@@ -249,11 +249,11 @@ export const SeasonalLookbook: React.FC<SeasonalLookbookProps> = ({
               <div
                 key={outfit.id}
                 onClick={() => handleViewDetail(outfit)}
-                className="group bg-white rounded-2xl overflow-hidden border border-[#C8A49F]/40 shadow-xs hover:shadow-xl hover:border-[#4D0E13]/50 transition-all duration-300 flex flex-col justify-between cursor-pointer"
+                className="group bg-white dark:bg-[#1E1215] rounded-2xl overflow-hidden border border-[#C8A49F]/40 dark:border-[#C8A49F]/25 shadow-xs hover:shadow-xl hover:border-[#4D0E13]/50 dark:hover:border-[#C8A49F]/50 transition-all duration-300 flex flex-col justify-between cursor-pointer"
               >
                 <div>
                   {/* Portrait Image Container - Displays full outfit without horizontal cropping */}
-                  <div className="relative aspect-[3/4] w-full overflow-hidden bg-neutral-100/90 flex items-center justify-center p-2">
+                  <div className="relative aspect-[3/4] w-full overflow-hidden bg-neutral-100/90 dark:bg-[#28171B] flex items-center justify-center p-2">
                     <img
                       src={displayImg}
                       alt={prod.name}
@@ -272,12 +272,12 @@ export const SeasonalLookbook: React.FC<SeasonalLookbookProps> = ({
                           e.stopPropagation();
                           onToggleWishlist(prod);
                         }}
-                        className={`w-8 h-8 rounded-full flex items-center justify-center bg-white/90 backdrop-blur-md text-[#2D1517] hover:bg-white transition-all pointer-events-auto cursor-pointer shadow-xs ${
-                          liked ? 'text-[#4D0E13]' : ''
+                        className={`w-8 h-8 rounded-full flex items-center justify-center bg-white/90 dark:bg-[#1E1215]/90 backdrop-blur-md text-[#2D1517] dark:text-[#F5ECE4] hover:bg-white dark:hover:bg-[#28171B] transition-all pointer-events-auto cursor-pointer shadow-xs ${
+                          liked ? 'text-[#4D0E13] dark:text-[#E8C5C0]' : ''
                         }`}
                         aria-label="Wishlist"
                       >
-                        <Heart className={`w-4 h-4 ${liked ? 'fill-[#4D0E13] text-[#4D0E13]' : 'text-[#5e5460]'}`} />
+                        <Heart className={`w-4 h-4 ${liked ? 'fill-[#4D0E13] dark:fill-[#E8C5C0] text-[#4D0E13] dark:text-[#E8C5C0]' : 'text-[#5e5460] dark:text-[#C8B5B2]'}`} />
                       </button>
                     </div>
 
@@ -288,9 +288,9 @@ export const SeasonalLookbook: React.FC<SeasonalLookbookProps> = ({
                           e.stopPropagation();
                           handleViewDetail(outfit);
                         }}
-                        className="px-3.5 py-1.5 rounded-full bg-white text-[#2D1517] text-xs font-semibold hover:bg-[#EEE4DA] transition-colors cursor-pointer inline-flex items-center gap-1.5 shadow-md"
+                        className="px-3.5 py-1.5 rounded-full bg-white dark:bg-[#1E1215] text-[#2D1517] dark:text-[#F5ECE4] text-xs font-semibold hover:bg-[#EEE4DA] dark:hover:bg-[#28171B] transition-colors cursor-pointer inline-flex items-center gap-1.5 shadow-md"
                       >
-                        <Eye className="w-3.5 h-3.5 text-[#4D0E13]" />
+                        <Eye className="w-3.5 h-3.5 text-[#4D0E13] dark:text-[#E8C5C0]" />
                         <span>View Details</span>
                       </button>
                     </div>
@@ -299,35 +299,35 @@ export const SeasonalLookbook: React.FC<SeasonalLookbookProps> = ({
                   {/* Content Details */}
                   <div className="p-4">
                     <div className="flex items-center justify-between gap-1 mb-1">
-                      <span className="text-[10px] uppercase tracking-wider text-[#5e5460] font-semibold truncate">
+                      <span className="text-[10px] uppercase tracking-wider text-[#5e5460] dark:text-[#C8B5B2] font-semibold truncate">
                         {prod.brand} · {prod.subCategory}
                       </span>
                       <div className="flex items-center gap-1 shrink-0">
                         <span
-                          className="w-2.5 h-2.5 rounded-full border border-black/10 inline-block shadow-2xs"
+                          className="w-2.5 h-2.5 rounded-full border border-black/10 dark:border-white/20 inline-block shadow-2xs"
                           style={{ backgroundColor: colorHarmony.primaryColor.hex }}
                           title={colorHarmony.harmonyName}
                         />
-                        <span className="text-[10px] text-[#5e5460]">
+                        <span className="text-[10px] text-[#5e5460] dark:text-[#C8B5B2]">
                           {colorHarmony.primaryColor.name.split(' ')[0]}
                         </span>
                       </div>
                     </div>
 
-                    <h3 className="font-serif text-base font-bold text-[#2D1517] mb-1 line-clamp-1 group-hover:text-[#4D0E13] transition-colors">
+                    <h3 className="font-serif text-base font-bold text-[#2D1517] dark:text-[#F5ECE4] mb-1 line-clamp-1 group-hover:text-[#4D0E13] dark:group-hover:text-[#E8C5C0] transition-colors">
                       {outfit.title}
                     </h3>
-                    <p className="text-[11px] text-[#5e5460] line-clamp-1 mb-3">
+                    <p className="text-[11px] text-[#5e5460] dark:text-[#C8B5B2] line-clamp-1 mb-3">
                       {outfit.tagline}
                     </p>
 
                     {/* RÉNÉ tip box */}
-                    <div className="p-2.5 rounded-xl bg-[#EEE4DA]/60 border border-[#C8A49F]/30 mb-3">
-                      <div className="flex items-center gap-1 text-[10px] font-bold text-[#4D0E13] mb-0.5">
+                    <div className="p-2.5 rounded-xl bg-[#EEE4DA]/60 dark:bg-[#241418] border border-[#C8A49F]/30 dark:border-[#C8A49F]/20 mb-3">
+                      <div className="flex items-center gap-1 text-[10px] font-bold text-[#4D0E13] dark:text-[#E8C5C0] mb-0.5">
                         <Sparkles className="w-3 h-3 text-[#C8A49F]" />
                         <span>RÉNÉ's Styling Tip</span>
                       </div>
-                      <p className="text-[11px] text-[#2D1517] italic leading-tight line-clamp-2">
+                      <p className="text-[11px] text-[#2D1517] dark:text-[#F5ECE4] italic leading-tight line-clamp-2">
                         "{outfit.reniTip}"
                       </p>
                     </div>
@@ -335,15 +335,15 @@ export const SeasonalLookbook: React.FC<SeasonalLookbookProps> = ({
                 </div>
 
                 {/* Pricing & Quick Add Row */}
-                <div className="px-4 pb-4 pt-2 border-t border-[#C8A49F]/20 flex items-center justify-between gap-2">
+                <div className="px-4 pb-4 pt-2 border-t border-[#C8A49F]/20 dark:border-[#C8A49F]/15 flex items-center justify-between gap-2">
                   <div>
                     <div className="flex items-baseline gap-1">
-                      <span className="font-serif text-base font-bold text-[#4D0E13] font-mono tabular-nums">
+                      <span className="font-serif text-base font-bold text-[#4D0E13] dark:text-[#E8C5C0] font-mono tabular-nums">
                         ₹{(price || prod?.rentalPrice4Days || 299).toLocaleString()}
                       </span>
-                      <span className="text-[10px] text-[#5e5460]">/ 4 days</span>
+                      <span className="text-[10px] text-[#5e5460] dark:text-[#C8B5B2]">/ 4 days</span>
                     </div>
-                    <span className="text-[10px] text-[#5e5460] line-through block">
+                    <span className="text-[10px] text-[#5e5460] dark:text-[#C8B5B2] line-through block">
                       Retail ₹{retail.toLocaleString()}
                     </span>
                   </div>
@@ -353,7 +353,7 @@ export const SeasonalLookbook: React.FC<SeasonalLookbookProps> = ({
                       e.stopPropagation();
                       handleQuickAdd(outfit);
                     }}
-                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#4D0E13] text-white text-xs font-semibold hover:bg-[#38090d] transition-colors cursor-pointer shadow-xs shrink-0"
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#4D0E13] dark:bg-[#6A1A21] text-white text-xs font-semibold hover:bg-[#38090d] dark:hover:bg-[#7D2129] transition-colors cursor-pointer shadow-xs shrink-0"
                     title="Rent this outfit"
                   >
                     <ShoppingBag className="w-3.5 h-3.5 text-[#C8A49F]" />

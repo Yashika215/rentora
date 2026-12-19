@@ -116,7 +116,7 @@ const EDITORIAL_QUIZ_QUESTIONS: QuizQuestion[] = [
         tagline: "Champagne Glow & Soft Pastels",
         vibe: "Poetic soft-girl luminescence with delicate metallic undertones and ethereal daylight charm.",
         emoji: "🩰",
-        image: "/src/assets/images/hero_fashion_editorial_lehenga_1793298948653.jpg",
+        image: "/assets/aistudio/hero_fashion_editorial_lehenga_1793298948653.jpg",
         aesthetics: ['soft-girl', 'coquette'],
       },
       {
@@ -160,7 +160,7 @@ const EDITORIAL_QUIZ_QUESTIONS: QuizQuestion[] = [
         tagline: "Romantic Coquette Bijoux",
         vibe: "Multi-strand freshwater pearls and plush silk bows creating fairycore sweetness with high polish.",
         emoji: "🎀",
-        image: "/src/assets/images/coquette_accessories_gift_1792952794547.jpg",
+        image: "/assets/aistudio/coquette_accessories_gift_1792952794547.jpg",
         aesthetics: ['coquette', 'soft-girl'],
       },
       {
@@ -195,7 +195,7 @@ const EDITORIAL_QUIZ_QUESTIONS: QuizQuestion[] = [
         tagline: "Weightless 8-Meter Voluminous Skirt",
         vibe: "Authentic Gujarati flare geometry engineered to float gracefully without pulling or weighing you down.",
         emoji: "💃",
-        image: "/src/assets/images/festive_lehenga_garba_1792952794231.jpg",
+        image: "/assets/aistudio/festive_lehenga_garba_1792952794231.jpg",
         aesthetics: ['desi-glam', 'traditional'],
       },
       {
@@ -257,7 +257,7 @@ const EDITORIAL_QUIZ_QUESTIONS: QuizQuestion[] = [
         tagline: "Sunlit Lawns, Soft Florals & Pastels",
         vibe: "Daytime ceremonies, intimate garden parties, floral perfumes, and serene celebration poise.",
         emoji: "🌸",
-        image: "/src/assets/images/hero_fashion_editorial_lehenga_1793298948653.jpg",
+        image: "/assets/aistudio/hero_fashion_editorial_lehenga_1793298948653.jpg",
         aesthetics: ['soft-girl', 'coquette'],
       },
       {
@@ -477,7 +477,7 @@ export const StylePersonaQuiz: React.FC<StylePersonaQuizProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-md animate-fadeIn">
       <div 
-        className="relative w-full max-w-3xl bg-[#FAF5F0] rounded-3xl overflow-hidden shadow-2xl border border-[#C8A49F]/40 flex flex-col max-h-[92vh]"
+        className="relative w-full max-w-3xl bg-[#FAF5F0] dark:bg-[#1E1215] rounded-3xl overflow-hidden shadow-2xl border border-[#C8A49F]/40 dark:border-[#C8A49F]/30 flex flex-col max-h-[92vh] transition-colors"
         onClick={(e) => e.stopPropagation()}
       >
         
@@ -515,9 +515,9 @@ export const StylePersonaQuiz: React.FC<StylePersonaQuizProps> = ({
 
         {/* Dynamic Progress Bar (Only during question steps) */}
         {phase === 'quiz' && (
-          <div className="w-full bg-[#EEE4DA]/80 h-1.5 overflow-hidden shrink-0">
+          <div className="w-full bg-[#EEE4DA]/80 dark:bg-[#241418] h-1.5 overflow-hidden shrink-0">
             <div 
-              className="bg-[#4D0E13] h-full transition-all duration-300 ease-out"
+              className="bg-[#4D0E13] dark:bg-[#C8A49F] h-full transition-all duration-300 ease-out"
               style={{ width: `${progressPercentage}%` }}
             />
           </div>
@@ -559,28 +559,28 @@ export const StylePersonaQuiz: React.FC<StylePersonaQuizProps> = ({
 
               {/* 3 Pillar Features */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
-                <div className="bg-white rounded-2xl p-4 border border-[#C8A49F]/35 shadow-xs">
-                  <div className="w-8 h-8 rounded-full bg-[#EEE4DA] text-[#4D0E13] flex items-center justify-center font-bold text-sm mb-2">
+                <div className="bg-white dark:bg-[#241418] rounded-2xl p-4 border border-[#C8A49F]/35 dark:border-[#C8A49F]/25 shadow-xs">
+                  <div className="w-8 h-8 rounded-full bg-[#EEE4DA] dark:bg-[#1E1215] text-[#4D0E13] dark:text-[#E8C5C0] flex items-center justify-center font-bold text-sm mb-2">
                     01
                   </div>
-                  <h4 className="font-serif text-xs font-bold text-[#2D1517]">5 Visual Questions</h4>
-                  <p className="text-[11px] text-[#5e5460] mt-0.5">Choose the aesthetics that define your presence.</p>
+                  <h4 className="font-serif text-xs font-bold text-[#2D1517] dark:text-[#F5ECE4]">5 Visual Questions</h4>
+                  <p className="text-[11px] text-[#5e5460] dark:text-[#C8B5B2] mt-0.5">Choose the aesthetics that define your presence.</p>
                 </div>
 
-                <div className="bg-white rounded-2xl p-4 border border-[#C8A49F]/35 shadow-xs">
-                  <div className="w-8 h-8 rounded-full bg-[#EEE4DA] text-[#4D0E13] flex items-center justify-center font-bold text-sm mb-2">
+                <div className="bg-white dark:bg-[#241418] rounded-2xl p-4 border border-[#C8A49F]/35 dark:border-[#C8A49F]/25 shadow-xs">
+                  <div className="w-8 h-8 rounded-full bg-[#EEE4DA] dark:bg-[#1E1215] text-[#4D0E13] dark:text-[#E8C5C0] flex items-center justify-center font-bold text-sm mb-2">
                     02
                   </div>
-                  <h4 className="font-serif text-xs font-bold text-[#2D1517]">Curated Palette</h4>
-                  <p className="text-[11px] text-[#5e5460] mt-0.5">Discover colors tailored to your vibe.</p>
+                  <h4 className="font-serif text-xs font-bold text-[#2D1517] dark:text-[#F5ECE4]">Curated Palette</h4>
+                  <p className="text-[11px] text-[#5e5460] dark:text-[#C8B5B2] mt-0.5">Discover colors tailored to your vibe.</p>
                 </div>
 
-                <div className="bg-white rounded-2xl p-4 border border-[#C8A49F]/35 shadow-xs">
-                  <div className="w-8 h-8 rounded-full bg-[#EEE4DA] text-[#4D0E13] flex items-center justify-center font-bold text-sm mb-2">
+                <div className="bg-white dark:bg-[#241418] rounded-2xl p-4 border border-[#C8A49F]/35 dark:border-[#C8A49F]/25 shadow-xs">
+                  <div className="w-8 h-8 rounded-full bg-[#EEE4DA] dark:bg-[#1E1215] text-[#4D0E13] dark:text-[#E8C5C0] flex items-center justify-center font-bold text-sm mb-2">
                     03
                   </div>
-                  <h4 className="font-serif text-xs font-bold text-[#2D1517]">RÉNÉ Stylist Match</h4>
-                  <p className="text-[11px] text-[#5e5460] mt-0.5">Get exact catalog pieces that match your persona.</p>
+                  <h4 className="font-serif text-xs font-bold text-[#2D1517] dark:text-[#F5ECE4]">RÉNÉ Stylist Match</h4>
+                  <p className="text-[11px] text-[#5e5460] dark:text-[#C8B5B2] mt-0.5">Get exact catalog pieces that match your persona.</p>
                 </div>
               </div>
 
@@ -588,7 +588,7 @@ export const StylePersonaQuiz: React.FC<StylePersonaQuizProps> = ({
               <div className="pt-2">
                 <button
                   onClick={handleStartQuiz}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-[#4D0E13] text-white text-sm font-bold hover:bg-[#38090D] shadow-lg hover:shadow-xl transition-all cursor-pointer group"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-[#4D0E13] dark:bg-[#6A1A21] text-white text-sm font-bold hover:bg-[#38090D] dark:hover:bg-[#7D2129] shadow-lg hover:shadow-xl transition-all cursor-pointer group"
                 >
                   <Wand2 className="w-4 h-4 text-[#C8A49F] group-hover:scale-110 transition-transform" />
                   <span>Begin Your Style Discovery ✨</span>
@@ -606,21 +606,21 @@ export const StylePersonaQuiz: React.FC<StylePersonaQuizProps> = ({
             <div className="animate-fadeIn">
               
               {/* Chapter indicator */}
-              <div className="flex items-center justify-between text-xs text-[#5e5460] mb-2 font-medium">
-                <span className="uppercase tracking-wider font-bold text-[#4D0E13] flex items-center gap-1.5">
+              <div className="flex items-center justify-between text-xs text-[#5e5460] dark:text-[#C8B5B2] mb-2 font-medium">
+                <span className="uppercase tracking-wider font-bold text-[#4D0E13] dark:text-[#E8C5C0] flex items-center gap-1.5">
                   <Compass className="w-3.5 h-3.5 text-[#C8A49F]" />
                   {currentQ.chapter}
                 </span>
-                <span className="font-bold font-mono text-[#4D0E13] bg-[#EEE4DA] px-3 py-0.5 rounded-full text-xs">
+                <span className="font-bold font-mono text-[#4D0E13] dark:text-[#E8C5C0] bg-[#EEE4DA] dark:bg-[#241418] px-3 py-0.5 rounded-full text-xs border border-transparent dark:border-[#C8A49F]/25">
                   {currentStep + 1} of {EDITORIAL_QUIZ_QUESTIONS.length}
                 </span>
               </div>
 
               {/* Question Heading */}
-              <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#2D1517] leading-snug mb-1">
+              <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#2D1517] dark:text-[#F5ECE4] leading-snug mb-1">
                 {currentQ.question}
               </h3>
-              <p className="text-xs sm:text-sm text-[#5e5460] mb-6 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#5e5460] dark:text-[#C8B5B2] mb-6 leading-relaxed">
                 {currentQ.subtitle}
               </p>
 
@@ -634,14 +634,14 @@ export const StylePersonaQuiz: React.FC<StylePersonaQuizProps> = ({
                     <div
                       key={option.id}
                       onClick={() => handleSelectOption(idx)}
-                      className={`group relative bg-white rounded-2xl p-3 sm:p-3.5 border cursor-pointer transition-all duration-300 flex flex-col justify-between overflow-hidden ${
+                      className={`group relative bg-white dark:bg-[#241418] rounded-2xl p-3 sm:p-3.5 border cursor-pointer transition-all duration-300 flex flex-col justify-between overflow-hidden ${
                         isSelected
-                          ? 'border-[#4D0E13] ring-2 ring-[#4D0E13] shadow-lg transform -translate-y-1 scale-[1.01]'
-                          : 'border-[#C8A49F]/35 hover:border-[#4D0E13]/60 hover:shadow-md'
+                          ? 'border-[#4D0E13] dark:border-[#E8C5C0] ring-2 ring-[#4D0E13] dark:ring-[#E8C5C0] shadow-lg transform -translate-y-1 scale-[1.01]'
+                          : 'border-[#C8A49F]/35 dark:border-[#C8A49F]/25 hover:border-[#4D0E13]/60 dark:hover:border-[#C8A49F] hover:shadow-md'
                       }`}
                     >
                       {/* Image Banner Container with fixed aspect ratio to eliminate cropping */}
-                      <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden mb-3 bg-[#FAF5F0] flex items-center justify-center p-2 border border-[#C8A49F]/20">
+                      <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden mb-3 bg-[#FAF5F0] dark:bg-[#140B0D] flex items-center justify-center p-2 border border-[#C8A49F]/20">
                         <img
                           src={displayImg}
                           alt={option.label}
@@ -650,14 +650,14 @@ export const StylePersonaQuiz: React.FC<StylePersonaQuizProps> = ({
                         />
                         
                         {/* Top Left Emoji Badge */}
-                        <div className="absolute top-2 left-2 w-8 h-8 rounded-full bg-white/95 backdrop-blur-xs flex items-center justify-center text-sm shadow-xs border border-[#C8A49F]/30">
+                        <div className="absolute top-2 left-2 w-8 h-8 rounded-full bg-white/95 dark:bg-[#1E1215]/95 backdrop-blur-xs flex items-center justify-center text-sm shadow-xs border border-[#C8A49F]/30">
                           {option.emoji}
                         </div>
 
                         {/* Top Right Selection Indicator */}
                         <div className={`absolute top-2 right-2 w-6 h-6 rounded-full flex items-center justify-center transition-all ${
                           isSelected 
-                            ? 'bg-[#4D0E13] text-white scale-110 shadow-md' 
+                            ? 'bg-[#4D0E13] dark:bg-[#6A1A21] text-white scale-110 shadow-md' 
                             : 'bg-black/35 border border-white/80 text-transparent'
                         }`}>
                           <Check className="w-3.5 h-3.5" />
@@ -673,10 +673,10 @@ export const StylePersonaQuiz: React.FC<StylePersonaQuizProps> = ({
 
                       {/* Content Details */}
                       <div>
-                        <h4 className="font-serif text-sm font-bold text-[#2D1517] group-hover:text-[#4D0E13] transition-colors mb-1">
+                        <h4 className="font-serif text-sm font-bold text-[#2D1517] dark:text-[#F5ECE4] group-hover:text-[#4D0E13] dark:group-hover:text-[#E8C5C0] transition-colors mb-1">
                           {option.label}
                         </h4>
-                        <p className="text-[11px] text-[#5e5460] leading-relaxed line-clamp-2">
+                        <p className="text-[11px] text-[#5e5460] dark:text-[#C8B5B2] leading-relaxed line-clamp-2">
                           {option.vibe}
                         </p>
                       </div>
@@ -696,25 +696,25 @@ export const StylePersonaQuiz: React.FC<StylePersonaQuizProps> = ({
               
               {/* Pulsing Avatar Frame */}
               <div className="relative w-28 h-28 mx-auto">
-                <div className="absolute inset-0 rounded-full border-4 border-[#C8A49F]/30 border-t-[#4D0E13] animate-spin" />
+                <div className="absolute inset-0 rounded-full border-4 border-[#C8A49F]/30 border-t-[#4D0E13] dark:border-t-[#E8C5C0] animate-spin" />
                 <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-[#C8A49F] absolute inset-2 bg-[#2D1517] shadow-xl">
                   <img src={reniAvatar} alt="RÉNÉ Stylist" className="w-full h-full object-cover object-top" />
                 </div>
-                <div className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-white border border-[#C8A49F] flex items-center justify-center shadow-md text-sm">
+                <div className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-white dark:bg-[#241418] border border-[#C8A49F] flex items-center justify-center shadow-md text-sm">
                   ✨
                 </div>
               </div>
 
               <div className="space-y-2 max-w-md mx-auto">
-                <span className="text-[11px] uppercase font-bold text-[#4D0E13] tracking-widest bg-[#EEE4DA] px-3.5 py-1 rounded-full inline-block border border-[#C8A49F]/40 shadow-2xs">
+                <span className="text-[11px] uppercase font-bold text-[#4D0E13] dark:text-[#E8C5C0] tracking-widest bg-[#EEE4DA] dark:bg-[#241418] px-3.5 py-1 rounded-full inline-block border border-[#C8A49F]/40 shadow-2xs">
                   Couture Identity Calibration
                 </span>
                 
-                <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#2D1517] animate-pulse">
+                <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#2D1517] dark:text-[#F5ECE4] animate-pulse">
                   {calibrationPhrases[analyzingTextIndex]}
                 </h3>
                 
-                <p className="text-xs text-[#5e5460]">
+                <p className="text-xs text-[#5e5460] dark:text-[#C8B5B2]">
                   RÉNÉ is harmonizing your aesthetic preferences into a personalized runway edit with exact catalog items.
                 </p>
               </div>
@@ -729,17 +729,17 @@ export const StylePersonaQuiz: React.FC<StylePersonaQuizProps> = ({
             <div className="space-y-6 animate-scaleUp py-1">
               
               {/* Editorial Persona Magazine Cover Card */}
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#C8A49F]/40 shadow-sm relative overflow-hidden">
+              <div className="bg-white dark:bg-[#241418] rounded-3xl p-6 sm:p-8 border border-[#C8A49F]/40 dark:border-[#C8A49F]/25 shadow-sm relative overflow-hidden">
                 <div className="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
                   
                   {/* Persona Feature Portrait / Emoji Avatar */}
-                  <div className="relative w-28 h-36 rounded-2xl overflow-hidden bg-[#FAF5F0] border-2 border-[#C8A49F] shrink-0 p-1 flex items-center justify-center shadow-md">
+                  <div className="relative w-28 h-36 rounded-2xl overflow-hidden bg-[#FAF5F0] dark:bg-[#140B0D] border-2 border-[#C8A49F] shrink-0 p-1 flex items-center justify-center shadow-md">
                     <img
                       src={calculatedPersona.coverImage}
                       alt={calculatedPersona.title}
                       className="w-full h-full object-contain"
                     />
-                    <div className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-white/95 border border-[#C8A49F] flex items-center justify-center text-xs shadow-xs">
+                    <div className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-white/95 dark:bg-[#1E1215]/95 border border-[#C8A49F] flex items-center justify-center text-xs shadow-xs">
                       {calculatedPersona.emoji}
                     </div>
                   </div>
@@ -747,23 +747,23 @@ export const StylePersonaQuiz: React.FC<StylePersonaQuizProps> = ({
                   {/* Persona Title & Narrative */}
                   <div className="flex-1 min-w-0">
                     <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-white bg-[#4D0E13] px-3 py-1 rounded-full shadow-xs">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-white bg-[#4D0E13] dark:bg-[#6A1A21] px-3 py-1 rounded-full shadow-xs">
                         {calculatedPersona.badge}
                       </span>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#4D0E13] bg-[#EEE4DA] px-2.5 py-1 rounded-full border border-[#C8A49F]/40 font-mono">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#4D0E13] dark:text-[#E8C5C0] bg-[#EEE4DA] dark:bg-[#1E1215] px-2.5 py-1 rounded-full border border-[#C8A49F]/40 font-mono">
                         ⚡ {calculatedPersona.auraPoints}
                       </span>
                     </div>
 
-                    <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#2D1517] tracking-tight">
+                    <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#2D1517] dark:text-[#F5ECE4] tracking-tight">
                       {calculatedPersona.title}
                     </h3>
 
-                    <p className="text-xs sm:text-sm text-[#4D0E13] mt-1.5 font-medium italic">
+                    <p className="text-xs sm:text-sm text-[#4D0E13] dark:text-[#E8C5C0] mt-1.5 font-medium italic">
                       "{calculatedPersona.subtitle}"
                     </p>
 
-                    <p className="text-xs text-[#5e5460] mt-3 leading-relaxed">
+                    <p className="text-xs text-[#5e5460] dark:text-[#C8B5B2] mt-3 leading-relaxed">
                       {calculatedPersona.description}
                     </p>
                   </div>
@@ -771,13 +771,13 @@ export const StylePersonaQuiz: React.FC<StylePersonaQuizProps> = ({
                 </div>
 
                 {/* 4 Style DNA Dimensions Strip */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mt-6 pt-6 border-t border-[#C8A49F]/30 text-left">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mt-6 pt-6 border-t border-[#C8A49F]/30 dark:border-[#C8A49F]/20 text-left">
                   {calculatedPersona.stylePillars.map((pillar, pIdx) => (
-                    <div key={pIdx} className="bg-[#FAF5F0] rounded-xl p-3 border border-[#C8A49F]/25">
-                      <span className="text-[10px] uppercase font-bold text-[#4D0E13] block mb-1">
+                    <div key={pIdx} className="bg-[#FAF5F0] dark:bg-[#1E1215] rounded-xl p-3 border border-[#C8A49F]/25">
+                      <span className="text-[10px] uppercase font-bold text-[#4D0E13] dark:text-[#E8C5C0] block mb-1">
                         {pillar.title}
                       </span>
-                      <p className="text-[11px] text-[#5e5460] leading-snug">
+                      <p className="text-[11px] text-[#5e5460] dark:text-[#C8B5B2] leading-snug">
                         {pillar.desc}
                       </p>
                     </div>
@@ -789,11 +789,11 @@ export const StylePersonaQuiz: React.FC<StylePersonaQuizProps> = ({
               {/* Curated Fits Matching This Persona */}
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <h4 className="font-serif text-base sm:text-lg font-bold text-[#2D1517] flex items-center gap-1.5">
+                  <h4 className="font-serif text-base sm:text-lg font-bold text-[#2D1517] dark:text-[#F5ECE4] flex items-center gap-1.5">
                     <Sparkles className="w-4 h-4 text-[#C8A49F]" />
                     <span>Curated Outfits for Your Persona</span>
                   </h4>
-                  <span className="text-[10px] text-[#4D0E13] font-bold bg-[#EEE4DA] px-2.5 py-1 rounded-full border border-[#C8A49F]/30">
+                  <span className="text-[10px] text-[#4D0E13] dark:text-[#E8C5C0] font-bold bg-[#EEE4DA] dark:bg-[#241418] px-2.5 py-1 rounded-full border border-[#C8A49F]/30">
                     Ready to Rent in Gujarat
                   </span>
                 </div>
@@ -811,40 +811,40 @@ export const StylePersonaQuiz: React.FC<StylePersonaQuizProps> = ({
                             onOpenProductDetail(prod);
                           }
                         }}
-                        className="bg-white rounded-2xl p-3 border border-[#C8A49F]/30 hover:border-[#4D0E13] shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col justify-between group"
+                        className="bg-white dark:bg-[#241418] rounded-2xl p-3 border border-[#C8A49F]/30 dark:border-[#C8A49F]/25 hover:border-[#4D0E13] dark:hover:border-[#E8C5C0] shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col justify-between group"
                       >
                         <div>
                           {/* Portrait container ensuring full outfit visibility without cropping */}
-                          <div className="aspect-[3/4] rounded-xl overflow-hidden bg-[#FAF5F0] mb-2 relative p-2 flex items-center justify-center border border-[#C8A49F]/20">
+                          <div className="aspect-[3/4] rounded-xl overflow-hidden bg-[#FAF5F0] dark:bg-[#140B0D] mb-2 relative p-2 flex items-center justify-center border border-[#C8A49F]/20">
                             <img
                               src={displayImg}
                               alt={prod.name}
                               className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
                             />
-                            <span className="absolute top-2 left-2 text-[9px] font-bold uppercase tracking-wider text-white bg-[#4D0E13] px-2 py-0.5 rounded-full shadow-xs">
+                            <span className="absolute top-2 left-2 text-[9px] font-bold uppercase tracking-wider text-white bg-[#4D0E13] dark:bg-[#6A1A21] px-2 py-0.5 rounded-full shadow-xs">
                               {prod.category === 'him' ? 'For Him' : 'For Her'}
                             </span>
                           </div>
 
-                          <h5 className="font-serif text-xs font-bold text-[#2D1517] group-hover:text-[#4D0E13] truncate">
+                          <h5 className="font-serif text-xs font-bold text-[#2D1517] dark:text-[#F5ECE4] group-hover:text-[#4D0E13] dark:group-hover:text-[#E8C5C0] truncate">
                             {prod.name}
                           </h5>
                           
                           {/* Color Harmony indicator */}
-                          <p className="text-[10px] text-[#5e5460] mt-0.5 truncate flex items-center gap-1.5">
+                          <p className="text-[10px] text-[#5e5460] dark:text-[#C8B5B2] mt-0.5 truncate flex items-center gap-1.5">
                             <span
-                              className="w-2.5 h-2.5 rounded-full inline-block shrink-0 border border-black/10"
+                              className="w-2.5 h-2.5 rounded-full inline-block shrink-0 border border-black/10 dark:border-white/20"
                               style={{ backgroundColor: harmony.primaryColor.hex }}
                             />
                             <span>{harmony.harmonyName}</span>
                           </p>
                         </div>
 
-                        <div className="flex items-center justify-between mt-2.5 pt-2 border-t border-[#EEE4DA]">
-                          <span className="text-xs font-mono font-bold text-[#4D0E13]">
+                        <div className="flex items-center justify-between mt-2.5 pt-2 border-t border-[#EEE4DA] dark:border-[#C8A49F]/20">
+                          <span className="text-xs font-mono font-bold text-[#4D0E13] dark:text-[#E8C5C0]">
                             ₹{prod.rentalPrice4Days.toLocaleString('en-IN')} / 4d
                           </span>
-                          <span className="text-[11px] font-semibold text-[#4D0E13] group-hover:underline flex items-center gap-1">
+                          <span className="text-[11px] font-semibold text-[#4D0E13] dark:text-[#E8C5C0] group-hover:underline flex items-center gap-1">
                             View <Eye className="w-3 h-3" />
                           </span>
                         </div>
@@ -858,7 +858,7 @@ export const StylePersonaQuiz: React.FC<StylePersonaQuizProps> = ({
               <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
                 <button
                   onClick={handleChatWithRene}
-                  className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#4D0E13] text-white text-xs sm:text-sm font-bold hover:bg-[#38090D] shadow-md hover:shadow-lg transition-all cursor-pointer"
+                  className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#4D0E13] dark:bg-[#6A1A21] text-white text-xs sm:text-sm font-bold hover:bg-[#38090D] dark:hover:bg-[#7D2129] shadow-md hover:shadow-lg transition-all cursor-pointer"
                 >
                   <MessageCircleHeart className="w-4 h-4 text-[#C8A49F]" />
                   <span>Chat with RÉNÉ About This Persona ✨</span>
@@ -866,9 +866,9 @@ export const StylePersonaQuiz: React.FC<StylePersonaQuizProps> = ({
 
                 <button
                   onClick={handleApplyPersona}
-                  className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white text-[#4D0E13] text-xs sm:text-sm font-bold border border-[#4D0E13] hover:bg-[#EEE4DA] shadow-xs transition-all cursor-pointer"
+                  className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white dark:bg-[#241418] text-[#4D0E13] dark:text-[#E8C5C0] text-xs sm:text-sm font-bold border border-[#4D0E13] dark:border-[#C8A49F]/40 hover:bg-[#EEE4DA] dark:hover:bg-[#2D1A1E] shadow-xs transition-all cursor-pointer"
                 >
-                  <ShoppingBag className="w-4 h-4 text-[#4D0E13]" />
+                  <ShoppingBag className="w-4 h-4 text-[#4D0E13] dark:text-[#E8C5C0]" />
                   <span>Explore Persona In Closet</span>
                 </button>
 
@@ -878,7 +878,7 @@ export const StylePersonaQuiz: React.FC<StylePersonaQuizProps> = ({
                     setCurrentStep(0);
                     setSelectedAnswers([]);
                   }}
-                  className="w-full sm:w-auto px-4 py-3.5 rounded-full bg-[#FAF5F0] hover:bg-[#EEE4DA] text-[#5e5460] text-xs font-semibold border border-[#C8A49F]/40 transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
+                  className="w-full sm:w-auto px-4 py-3.5 rounded-full bg-[#FAF5F0] dark:bg-[#241418] hover:bg-[#EEE4DA] dark:hover:bg-[#2D1A1E] text-[#5e5460] dark:text-[#C8B5B2] text-xs font-semibold border border-[#C8A49F]/40 transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
                   title="Retake Journey"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
@@ -892,11 +892,11 @@ export const StylePersonaQuiz: React.FC<StylePersonaQuizProps> = ({
         </div>
 
         {/* Footer Navigation Bar */}
-        <div className="p-3.5 sm:px-6 bg-white border-t border-[#C8A49F]/30 flex items-center justify-between text-xs shrink-0">
+        <div className="p-3.5 sm:px-6 bg-white dark:bg-[#1A0F12] border-t border-[#C8A49F]/30 dark:border-[#C8A49F]/25 flex items-center justify-between text-xs shrink-0">
           {phase === 'quiz' && currentStep > 0 ? (
             <button
               onClick={() => setCurrentStep((prev) => prev - 1)}
-              className="text-[#4D0E13] hover:underline font-semibold cursor-pointer inline-flex items-center gap-1"
+              className="text-[#4D0E13] dark:text-[#E8C5C0] hover:underline font-semibold cursor-pointer inline-flex items-center gap-1"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Previous Chapter</span>
@@ -904,13 +904,13 @@ export const StylePersonaQuiz: React.FC<StylePersonaQuizProps> = ({
           ) : phase === 'quiz' ? (
             <button
               onClick={() => setPhase('intro')}
-              className="text-[#5e5460] hover:text-[#4D0E13] font-semibold cursor-pointer inline-flex items-center gap-1"
+              className="text-[#5e5460] dark:text-[#C8B5B2] hover:text-[#4D0E13] dark:hover:text-[#E8C5C0] font-semibold cursor-pointer inline-flex items-center gap-1"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Cover</span>
             </button>
           ) : (
-            <span className="text-[#5e5460] text-[11px] flex items-center gap-1">
+            <span className="text-[#5e5460] dark:text-[#C8B5B2] text-[11px] flex items-center gap-1">
               <span>✨</span>
               <span>Curated by RÉNÉ Atelier</span>
             </span>
@@ -918,7 +918,7 @@ export const StylePersonaQuiz: React.FC<StylePersonaQuizProps> = ({
 
           <button
             onClick={onClose}
-            className="text-[#5e5460] hover:text-[#4D0E13] underline cursor-pointer"
+            className="text-[#5e5460] dark:text-[#C8B5B2] hover:text-[#4D0E13] dark:hover:text-[#E8C5C0] underline cursor-pointer"
           >
             {phase === 'result' ? 'Close' : 'Skip journey'}
           </button>

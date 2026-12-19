@@ -11,7 +11,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onNavClick, onOpenReniChat, onOpenAuth }) => {
   return (
-    <footer className="bg-[#2D1517] text-[#EEE4DA] pt-16 pb-12 border-t border-[#4D0E13]">
+    <footer className="bg-[#2D1517] dark:bg-[#0D0608] text-[#EEE4DA] pt-16 pb-12 border-t border-[#4D0E13] dark:border-[#C8A49F]/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Top Newsletter Card: Warm Ivory NewsletterSignup Component */}
@@ -24,11 +24,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, onOpenReniChat, onOp
           
           {/* Brand Manifesto */}
           <div className="space-y-4">
-            <div className="inline-block bg-[#EEE4DA] px-3 py-1.5 rounded-xl border border-[#C8A49F]/30 shadow-xs">
+            <div className="inline-flex items-center justify-center bg-[#EEE4DA] dark:bg-transparent px-3.5 py-2 dark:p-0 rounded-xl dark:rounded-none border border-[#C8A49F]/30 dark:border-0 shadow-xs dark:shadow-none">
               <img
                 src="/assets/aistudio/rentora-logo_359e5dd0.png"
                 alt="RENTORA — Rent • Wear • Repeat"
-                className="h-10 w-auto object-contain"
+                width={1087}
+                height={1085}
+                draggable={false}
+                decoding="async"
+                className="block h-11 sm:h-12 w-auto aspect-[1087/1085] max-w-full object-contain object-center bg-transparent select-none pointer-events-none"
               />
             </div>
             <p className="text-xs text-[#EEE4DA]/70 leading-relaxed font-sans">

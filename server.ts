@@ -1240,7 +1240,7 @@ INSTRUCTIONS:
         });
 
         const geminiCall = ai.models.generateContent({
-          model: 'gemini-3.8-flash',
+          model: 'gemini-4-hydrogen',
           contents: contentsPayload,
           config: {
             systemInstruction: systemPrompt,
@@ -1308,29 +1308,34 @@ function generateSmartFallbackReply(msg: string, prefs: any): string {
 
 // Development Vite middleware or Production static files
 async function startServer() {
-  // Always serve public directory assets (e.g. downloads, static assets)
-  app.use(express.static(path.resolve(__dirname, 'public')));
-
   if (!isProd) {
+    app.use(express.static(path.resolve(__dirname, 'public')));
     const { createServer: createViteServer } = await import('vite');
+    const hmrDisabled = process.env.DISABLE_HMR === 'true';
     const vite = await createViteServer({
       server: {
         middlewareMode: true,
-        hmr: { server },
+        hmr: hmrDisabled ? false : { server },
+        watch: hmrDisabled ? null : {},
       },
       appType: 'spa',
     });
     app.use(vite.middlewares);
   } else {
-    app.use(express.static(path.resolve(__dirname, 'dist')));
+    const distPath = path.resolve(__dirname, 'dist');
+    const distIndex = path.join(distPath, 'index.html');
+    app.use(express.static(distPath, { index: false, etag: false, lastModified: false }));
     app.get('*', (_req, res) => {
-      res.sendFile(path.resolve(__dirname, 'dist', 'index.html'));
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+      res.setHeader('Pragma', 'no-cache');
+      res.setHeader('Expires', '0');
+      res.sendFile(distIndex);
     });
   }
 
   const HOST = '0.0.0.0';
   server.listen(PORT, HOST, () => {
-    console.log(`RENTORA server running on http://${HOST}:${PORT}`);
+    console.log(`RENTORA server running on http://${HOST}:${PORT} (${isProd ? 'production' : 'development'})`);
   });
 }
 

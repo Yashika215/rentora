@@ -98,43 +98,43 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   const rawImage = product.images[activeImageIndex] || product.images[0] || 'https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=80';
   const activeImage = activeImageIndex === 0 
     ? getImage(`product-${product.id}`, rawImage) 
-    : (product.images[activeImageIndex] || rawImage);
+    : (getImage(`product-${product.id}-gallery-${activeImageIndex}`, rawImage) || rawImage);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/60 dark:bg-black/75 backdrop-blur-xs animate-fadeIn">
       <div 
-        className="relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl border border-[#C8A49F]/40 max-h-[94vh] sm:max-h-[92vh] flex flex-col md:flex-row overflow-y-auto md:overflow-hidden"
+        className="relative w-full max-w-4xl bg-white dark:bg-[#1E1215] rounded-3xl shadow-2xl border border-[#C8A49F]/40 dark:border-[#C8A49F]/30 max-h-[94vh] sm:max-h-[92vh] flex flex-col md:flex-row overflow-y-auto md:overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-3 right-3 sm:top-4 sm:right-4 z-30 p-2 rounded-full bg-white/95 text-[#2D1517] hover:bg-[#4D0E13] hover:text-white transition-colors cursor-pointer shadow-md"
+          className="absolute top-3 right-3 sm:top-4 sm:right-4 z-30 p-2 rounded-full bg-white/95 dark:bg-[#28171B] text-[#2D1517] dark:text-[#F5ECE4] hover:bg-[#4D0E13] dark:hover:bg-[#6A1A21] hover:text-white transition-colors cursor-pointer shadow-md"
           aria-label="Close product view"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* Left Side: Interactive Zoom Lens Product Gallery & Editorial Edit */}
-        <div className="w-full md:w-1/2 relative bg-[#EEE4DA] p-4 sm:p-5 flex flex-col justify-between items-center shrink-0">
+        <div className="w-full md:w-1/2 relative bg-[#EEE4DA] dark:bg-[#1A0F12] p-4 sm:p-5 flex flex-col justify-between items-center shrink-0">
           
           {/* Upper Section — Fashion Header */}
           <div className="text-center w-full mb-2.5">
-            <span className="text-[10px] font-bold uppercase tracking-widest text-[#4D0E13] bg-[#C8A49F]/25 px-2.5 py-0.5 rounded-full border border-[#C8A49F]/40 shadow-2xs">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-[#4D0E13] dark:text-[#E8C5C0] bg-[#C8A49F]/25 dark:bg-[#241418] px-2.5 py-0.5 rounded-full border border-[#C8A49F]/40 dark:border-[#C8A49F]/30 shadow-2xs">
               RENTORA EDIT
             </span>
-            <h3 className="font-serif text-lg sm:text-xl font-bold text-[#2D1517] tracking-tight mt-1">
+            <h3 className="font-serif text-lg sm:text-xl font-bold text-[#2D1517] dark:text-[#F5ECE4] tracking-tight mt-1">
               “Your Next Iconic Look.”
             </h3>
-            <p className="text-[11px] text-[#5e5460] mt-0.5 leading-tight">
+            <p className="text-[11px] text-[#5e5460] dark:text-[#C8B5B2] mt-0.5 leading-tight">
               Discover the details that make every occasion unforgettable.
             </p>
           </div>
 
           {/* Main Image Container with Interactive Zoom Reticle Lens */}
           <div 
-            className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden shadow-md border border-[#C8A49F]/20 bg-white cursor-crosshair group select-none flex items-center justify-center p-1"
+            className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden shadow-md border border-[#C8A49F]/20 dark:border-[#C8A49F]/25 bg-white dark:bg-[#28171B] cursor-crosshair group select-none flex items-center justify-center p-1"
             onMouseEnter={() => setIsZooming(true)}
             onMouseLeave={() => setIsZooming(false)}
             onMouseMove={handleMouseMove}
@@ -170,7 +170,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             )}
 
             {product.isTrending && (
-              <span className="absolute top-3 left-3 bg-[#4D0E13] text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full z-10 shadow-xs">
+              <span className="absolute top-3 left-3 bg-[#4D0E13] dark:bg-[#6A1A21] text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full z-10 shadow-xs">
                 🔥 Trending Look
               </span>
             )}
@@ -202,11 +202,11 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     onClick={() => setActiveImageIndex(idx)}
                     className={`w-11 h-11 rounded-lg overflow-hidden border-2 transition-all cursor-pointer shrink-0 ${
                       activeImageIndex === idx
-                        ? 'border-[#4D0E13] scale-105 shadow-xs'
-                        : 'border-white/60 opacity-70 hover:opacity-100'
+                        ? 'border-[#4D0E13] dark:border-[#C8A49F] scale-105 shadow-xs'
+                        : 'border-white/60 dark:border-[#C8A49F]/20 opacity-70 hover:opacity-100'
                     }`}
                   >
-                    <img src={thumbSrc} alt={`${product.name} view ${idx + 1}`} className="w-full h-full object-contain p-0.5 bg-[#FAF5F0]" />
+                    <img src={thumbSrc} alt={`${product.name} view ${idx + 1}`} className="w-full h-full object-contain p-0.5 bg-[#FAF5F0] dark:bg-[#28171B]" />
                   </button>
                 );
               })}
@@ -216,7 +216,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
 
           {/* Decorative Element — Champagne Gold Line & Brand Tag */}
-          <div className="w-full mt-2.5 pt-2 border-t border-[#C8A49F]/40 flex items-center justify-center gap-2 text-[10px] font-bold tracking-widest text-[#4D0E13]">
+          <div className="w-full mt-2.5 pt-2 border-t border-[#C8A49F]/40 dark:border-[#C8A49F]/20 flex items-center justify-center gap-2 text-[10px] font-bold tracking-widest text-[#4D0E13] dark:text-[#E8C5C0]">
             <span>RENT</span>
             <span className="text-[#C8A49F]">•</span>
             <span>WEAR</span>
@@ -227,93 +227,93 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
         </div>
 
         {/* Right Side: Product Details & Purchase Module */}
-        <div className="w-full md:w-1/2 p-4 sm:p-6 md:p-8 md:overflow-y-auto md:max-h-[92vh] flex flex-col justify-between">
+        <div className="w-full md:w-1/2 p-4 sm:p-6 md:p-8 md:overflow-y-auto md:max-h-[92vh] flex flex-col justify-between text-[#2D1517] dark:text-[#F5ECE4]">
           
           <div>
             {/* Header info */}
             <div className="flex items-center justify-between gap-2 mb-1">
-              <span className="text-xs uppercase tracking-wider font-bold text-[#4D0E13]">
+              <span className="text-xs uppercase tracking-wider font-bold text-[#4D0E13] dark:text-[#E8C5C0]">
                 {product.brand}
               </span>
               <button
                 onClick={() => onToggleWishlist(product)}
-                className="p-1.5 rounded-full hover:bg-[#EEE4DA] text-[#4D0E13] transition-colors"
+                className="p-1.5 rounded-full hover:bg-[#EEE4DA] dark:hover:bg-[#28171B] text-[#4D0E13] dark:text-[#E8C5C0] transition-colors"
               >
-                <Heart className={`w-5 h-5 ${isWishlisted ? 'fill-[#4D0E13]' : ''}`} />
+                <Heart className={`w-5 h-5 ${isWishlisted ? 'fill-[#4D0E13] dark:fill-[#E8C5C0]' : ''}`} />
               </button>
             </div>
 
-            <h2 className="font-serif text-2xl font-bold text-[#2D1517] leading-tight mb-2">
+            <h2 className="font-serif text-2xl font-bold text-[#2D1517] dark:text-[#F5ECE4] leading-tight mb-2">
               {product.name}
             </h2>
 
 
 
             {/* Price & Deposit Strip */}
-            <div className="p-3.5 bg-[#EEE4DA] rounded-2xl border border-[#C8A49F]/30 mb-5 flex items-center justify-between">
+            <div className="p-3.5 bg-[#EEE4DA] dark:bg-[#241418] rounded-2xl border border-[#C8A49F]/30 dark:border-[#C8A49F]/20 mb-5 flex items-center justify-between">
               <div>
-                <span className="text-[10px] text-[#5e5460] uppercase tracking-wider block">
-                  Rental Charge ({selectedDays} Days)
+                <span className="text-[10px] text-[#5e5460] dark:text-[#C8B5B2] uppercase tracking-wider block">
+                  Rental Charge ({selectedDays === 0 ? '4 Days Standard' : `${selectedDays} Days`})
                 </span>
                 <div className="flex items-baseline gap-2">
-                  <span className="font-serif text-2xl font-bold text-[#4D0E13] font-mono tabular-nums">
+                  <span className="font-serif text-2xl font-bold text-[#4D0E13] dark:text-[#E8C5C0] font-mono tabular-nums">
                     {selectedDays === 0 && <span className="text-xs font-sans font-medium mr-1">Rent from</span>}
                     ₹{rentalCost.toLocaleString()}
                   </span>
-                  <span className="text-xs text-[#5e5460] line-through">
+                  <span className="text-xs text-[#5e5460] dark:text-[#C8B5B2] line-through">
                     Retail ₹{product.retailPrice.toLocaleString()}
                   </span>
                 </div>
               </div>
 
               <div className="text-right">
-                <span className="text-[10px] text-[#5e5460] uppercase tracking-wider block">
+                <span className="text-[10px] text-[#5e5460] dark:text-[#C8B5B2] uppercase tracking-wider block">
                   Refundable Security
                 </span>
-                <span className="text-xs font-mono font-bold text-[#2D1517] tabular-nums">
+                <span className="text-xs font-mono font-bold text-[#2D1517] dark:text-[#F5ECE4] tabular-nums">
                   ₹{product.deposit}
                 </span>
-                <span className="text-[9px] text-[#5e5460] block">(100% returned)</span>
+                <span className="text-[9px] text-[#5e5460] dark:text-[#C8B5B2] block">(100% returned)</span>
               </div>
             </div>
 
             {/* Local Hub Delivery & Availability Status */}
-            <div className="mb-4 p-3 rounded-2xl bg-[#EEE4DA]/70 border border-[#C8A49F]/40 flex items-center justify-between gap-2 shadow-xs">
+            <div className="mb-4 p-3 rounded-2xl bg-[#EEE4DA]/70 dark:bg-[#241418] border border-[#C8A49F]/40 dark:border-[#C8A49F]/25 flex items-center justify-between gap-2 shadow-xs">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 flex items-center justify-center shrink-0">
                   <Truck className="w-4 h-4" />
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="text-[11px] font-bold text-[#4D0E13]">
+                    <span className="text-[11px] font-bold text-[#4D0E13] dark:text-[#E8C5C0]">
                       Deliver to {location?.city || 'Gujarat'}:
                     </span>
-                    <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded-full">
+                    <span className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-100/80 dark:bg-emerald-950/50 px-2 py-0.5 rounded-full">
                       {cityAvailability?.deliverySpeed ? cityAvailability.deliverySpeed.split('(')[0] : 'Express 24h'}
                     </span>
                   </div>
-                  <p className="text-[10px] text-[#5e5460] mt-0.5">
-                    Est. Arrival: <strong className="text-[#2D1517]">{cityAvailability?.estimatedDeliveryDate || 'Tomorrow'}</strong>
+                  <p className="text-[10px] text-[#5e5460] dark:text-[#C8B5B2] mt-0.5">
+                    Est. Arrival: <strong className="text-[#2D1517] dark:text-[#F5ECE4]">{cityAvailability?.estimatedDeliveryDate || 'Tomorrow'}</strong>
                   </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setIsSelectorOpen(true)}
-                className="text-[10px] font-bold text-[#4D0E13] underline hover:text-[#2D1517] shrink-0 cursor-pointer"
+                className="text-[10px] font-bold text-[#4D0E13] dark:text-[#E8C5C0] underline hover:text-[#2D1517] dark:hover:text-white shrink-0 cursor-pointer"
               >
                 Change
               </button>
             </div>
 
             {/* Description */}
-            <p className="text-xs text-[#5e5460] leading-relaxed mb-5">
+            <p className="text-xs text-[#5e5460] dark:text-[#C8B5B2] leading-relaxed mb-5">
               {product.description}
             </p>
 
             {/* Rental Duration Selector */}
             <div className="mb-4">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#4D0E13] block mb-2 flex items-center gap-1.5">
+              <label className="text-xs font-bold uppercase tracking-wider text-[#4D0E13] dark:text-[#E8C5C0] block mb-2 flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5 text-[#C8A49F]" />
                 <span>Select Rental Duration</span>
               </label>
@@ -328,31 +328,31 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     onClick={() => setSelectedDays(plan.days)}
                     className={`py-2 px-2 rounded-xl text-center border transition-all cursor-pointer ${
                       selectedDays === plan.days
-                        ? 'bg-[#4D0E13] text-white border-[#4D0E13] shadow-xs'
-                        : 'bg-[#EEE4DA] text-[#2D1517] border-[#C8A49F]/30 hover:border-[#4D0E13]'
+                        ? 'bg-[#4D0E13] dark:bg-[#6A1A21] text-white border-[#4D0E13] dark:border-[#C8A49F] shadow-xs'
+                        : 'bg-[#EEE4DA] dark:bg-[#241418] text-[#2D1517] dark:text-[#F5ECE4] border-[#C8A49F]/30 dark:border-[#C8A49F]/25 hover:border-[#4D0E13] dark:hover:border-[#C8A49F]'
                     }`}
                   >
                     <span className="block text-xs font-bold">{plan.label}</span>
-                    <span className={`text-[9px] block ${selectedDays === plan.days ? 'text-[#C8A49F]' : 'text-[#5e5460]'}`}>
+                    <span className={`text-[9px] block ${selectedDays === plan.days ? 'text-[#C8A49F]' : 'text-[#5e5460] dark:text-[#C8B5B2]'}`}>
                       {plan.desc}
                     </span>
                   </button>
                 ))}
               </div>
               {selectedDays === 0 && (
-                <p className="text-[9px] text-[#4D0E13] mt-1 font-semibold">Choose rental duration to see pricing.</p>
+                <p className="text-[9px] text-[#4D0E13] dark:text-[#E8C5C0] mt-1 font-semibold">Choose rental duration to see pricing.</p>
               )}
             </div>
 
             {/* Size Selector */}
             <div className="mb-4">
               <div className="flex items-center justify-between mb-2">
-                <label className="text-xs font-bold uppercase tracking-wider text-[#4D0E13]">
+                <label className="text-xs font-bold uppercase tracking-wider text-[#4D0E13] dark:text-[#E8C5C0]">
                   Select Size
                 </label>
                 <button
                   onClick={() => setShowSizeGuide(!showSizeGuide)}
-                  className="text-[11px] text-[#4D0E13] underline flex items-center gap-1 hover:text-[#3b172b]"
+                  className="text-[11px] text-[#4D0E13] dark:text-[#E8C5C0] underline flex items-center gap-1 hover:text-[#3b172b] dark:hover:text-white"
                 >
                   <Ruler className="w-3 h-3 text-[#C8A49F]" />
                   <span>Size Guide</span>
@@ -366,8 +366,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     onClick={() => setSelectedSize(size)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
                       selectedSize === size
-                        ? 'bg-[#4D0E13] text-white border-[#4D0E13] shadow-xs'
-                        : 'bg-white text-[#5e5460] border-gray-200 hover:border-[#C8A49F]'
+                        ? 'bg-[#4D0E13] dark:bg-[#6A1A21] text-white border-[#4D0E13] dark:border-[#C8A49F] shadow-xs'
+                        : 'bg-white dark:bg-[#241418] text-[#5e5460] dark:text-[#F5ECE4] border-gray-200 dark:border-[#C8A49F]/25 hover:border-[#C8A49F]'
                     }`}
                   >
                     {size}
@@ -375,12 +375,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 ))}
               </div>
               {selectedSize === '' && (
-                <p className="text-[9px] text-[#4D0E13] mt-1 font-semibold">Choose your size to continue.</p>
+                <p className="text-[9px] text-[#4D0E13] dark:text-[#E8C5C0] mt-1 font-semibold">Choose your size to continue.</p>
               )}
 
               {showSizeGuide && (
-                <div className="mt-2 p-3 bg-[#EEE4DA] rounded-xl border border-[#C8A49F]/30 text-[11px] text-[#5e5460]">
-                  <p className="font-semibold text-[#4D0E13] mb-1">Standard Fit Metrics:</p>
+                <div className="mt-2 p-3 bg-[#EEE4DA] dark:bg-[#241418] rounded-xl border border-[#C8A49F]/30 dark:border-[#C8A49F]/25 text-[11px] text-[#5e5460] dark:text-[#C8B5B2]">
+                  <p className="font-semibold text-[#4D0E13] dark:text-[#E8C5C0] mb-1">Standard Fit Metrics:</p>
                   <p>XS (Bust 32", Waist 26") · S (Bust 34", Waist 28") · M (Bust 36", Waist 30") · L (Bust 38", Waist 32") · XL (Bust 40", Waist 34")</p>
                   <p className="mt-1 text-[10px] italic">Our outfits include internal margin seam allowances for minor adjustability.</p>
                 </div>
@@ -389,11 +389,11 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
             {/* Color Swatches */}
             {colorHarmony && (
-              <div className="mb-6 p-3.5 bg-[#EEE4DA]/50 rounded-2xl border border-[#C8A49F]/30">
+              <div className="mb-6 p-3.5 bg-[#EEE4DA]/50 dark:bg-[#241418] rounded-2xl border border-[#C8A49F]/30 dark:border-[#C8A49F]/25">
                 <div className="flex items-center justify-between mb-2.5">
-                  <label className="text-xs font-bold uppercase tracking-wider text-[#4D0E13] flex items-center gap-1.5">
+                  <label className="text-xs font-bold uppercase tracking-wider text-[#4D0E13] dark:text-[#E8C5C0] flex items-center gap-1.5">
                     <span>Color Harmony:</span>
-                    <span className="font-semibold text-[#2D1517] normal-case tracking-normal">{colorHarmony.harmonyName}</span>
+                    <span className="font-semibold text-[#2D1517] dark:text-[#F5ECE4] normal-case tracking-normal">{colorHarmony.harmonyName}</span>
                   </label>
                   {colorHarmony.isMulticolor && (
                     <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-gradient-to-r from-pink-500 via-amber-400 to-indigo-500 text-white shadow-xs">
@@ -405,31 +405,31 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 <div className="flex items-center gap-2.5 flex-wrap">
                   {colorHarmony.isMulticolor && colorHarmony.multicolorGradient && (
                     <div 
-                      className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-white border border-[#C8A49F]/40 shadow-xs"
+                      className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#1E1215] border border-[#C8A49F]/40 dark:border-[#C8A49F]/30 shadow-xs"
                       title="Multicolor Festive Palette"
                     >
                       <span
-                        className="w-5 h-5 rounded-full border border-black/10 shadow-inner shrink-0"
+                        className="w-5 h-5 rounded-full border border-black/10 dark:border-white/20 shadow-inner shrink-0"
                         style={{ background: colorHarmony.multicolorGradient }}
                       />
-                      <span className="text-[11px] font-semibold text-[#4D0E13]">
+                      <span className="text-[11px] font-semibold text-[#4D0E13] dark:text-[#E8C5C0]">
                         Spectrum
                       </span>
                     </div>
                   )}
 
-                  {colorHarmony.swatches.map((swatch) => (
+                  {colorHarmony.swatches.map((swatch, idx) => (
                     <div
-                      key={swatch.name}
-                      className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-white border border-[#C8A49F]/30 shadow-xs"
+                      key={`${swatch.name}-${swatch.role}-${idx}`}
+                      className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#1E1215] border border-[#C8A49F]/30 dark:border-[#C8A49F]/25 shadow-xs"
                       title={`${swatch.name} — ${swatch.role} shade`}
                     >
                       <span
-                        className="w-5 h-5 rounded-full border border-black/15 shadow-inner shrink-0"
+                        className="w-5 h-5 rounded-full border border-black/15 dark:border-white/20 shadow-inner shrink-0"
                         style={{ backgroundColor: swatch.hex }}
                       />
                       <div className="flex flex-col">
-                        <span className="text-[11px] font-semibold text-[#2D1517] leading-tight">
+                        <span className="text-[11px] font-semibold text-[#2D1517] dark:text-[#F5ECE4] leading-tight">
                           {swatch.name}
                         </span>
                         <span className="text-[9px] uppercase tracking-wider font-bold text-[#C8A49F]">
@@ -443,17 +443,17 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             )}
 
             {/* Care and Trust info */}
-            <div className="space-y-1.5 text-[11px] text-[#5e5460] pt-3 border-t border-[#C8A49F]/25">
-              <div className="flex items-center gap-2 text-[#4D0E13] font-medium">
+            <div className="space-y-1.5 text-[11px] text-[#5e5460] dark:text-[#C8B5B2] pt-3 border-t border-[#C8A49F]/25 dark:border-[#C8A49F]/15">
+              <div className="flex items-center gap-2 text-[#4D0E13] dark:text-[#E8C5C0] font-medium">
                 <Sparkles className="w-3.5 h-3.5 text-[#C8A49F] shrink-0" />
                 <span>Fabric Zoom Available for Every Outfit — For Her & For Him ✨</span>
               </div>
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                 <span>Dry-cleaned and UV-sanitized before delivery.</span>
               </div>
               <div className="flex items-center gap-2">
-                <RefreshCw className="w-3.5 h-3.5 text-[#4D0E13] shrink-0" />
+                <RefreshCw className="w-3.5 h-3.5 text-[#4D0E13] dark:text-[#E8C5C0] shrink-0" />
                 <span>Zero laundry required — simply return in prepaid bag.</span>
               </div>
             </div>
@@ -461,7 +461,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           </div>
 
           {/* Action Row */}
-          <div className="mt-6 pt-4 border-t border-[#C8A49F]/30 flex flex-col sm:flex-row items-center gap-3">
+          <div className="mt-6 pt-4 border-t border-[#C8A49F]/30 dark:border-[#C8A49F]/20 flex flex-col sm:flex-row items-center gap-3">
             <button
               onClick={handleAdd}
               disabled={selectedSize === '' || selectedDays === 0}
@@ -469,8 +469,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 isAdded
                   ? 'bg-emerald-700 text-white'
                   : selectedSize === '' || selectedDays === 0
-                  ? 'bg-gray-200 text-gray-400 cursor-not-allowed border border-gray-300'
-                  : 'bg-[#4D0E13] text-white hover:bg-[#3b172b] shadow-md'
+                  ? 'bg-gray-200 dark:bg-[#28171B] text-gray-400 dark:text-[#8E7B78] cursor-not-allowed border border-gray-300 dark:border-[#C8A49F]/20'
+                  : 'bg-[#4D0E13] dark:bg-[#6A1A21] text-white hover:bg-[#3b172b] dark:hover:bg-[#7D2129] shadow-md'
               }`}
             >
               {isAdded ? (
@@ -491,7 +491,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 onClose();
                 onCompleteMyLook(product);
               }}
-              className="w-full sm:w-auto py-3 px-5 rounded-full text-xs font-semibold border border-[#4D0E13] text-[#4D0E13] hover:bg-[#EEE4DA] flex items-center justify-center gap-2 transition-all cursor-pointer"
+              className="w-full sm:w-auto py-3 px-5 rounded-full text-xs font-semibold border border-[#4D0E13] dark:border-[#C8A49F]/50 text-[#4D0E13] dark:text-[#E8C5C0] hover:bg-[#EEE4DA] dark:hover:bg-[#28171B] flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
               <Sparkles className="w-4 h-4 text-[#C8A49F]" />
               <span>Complete My Look 🎀</span>
@@ -500,7 +500,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             <button
               type="button"
               onClick={() => setIsShareOpen(true)}
-              className="w-full sm:w-auto py-3 px-4 rounded-full text-xs font-semibold border border-[#C8A49F] text-[#4D0E13] hover:bg-[#EEE4DA] flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-2xs"
+              className="w-full sm:w-auto py-3 px-4 rounded-full text-xs font-semibold border border-[#C8A49F] dark:border-[#C8A49F]/40 text-[#4D0E13] dark:text-[#E8C5C0] hover:bg-[#EEE4DA] dark:hover:bg-[#28171B] flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-2xs"
               title="Share My Look on social media"
             >
               <Share2 className="w-3.5 h-3.5 text-[#C8A49F]" />
@@ -522,7 +522,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             : 'Celebrations & Gala',
           product,
           size: selectedSize,
-          rentalDuration: `${selectedDays} Days Rental`,
+          rentalDuration: `${selectedDays || 4} Days Rental`,
           totalPrice: rentalCost,
         }}
       />

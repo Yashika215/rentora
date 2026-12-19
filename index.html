@@ -16,8 +16,22 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('rentora_theme');
+          if (t === 'dark') {
+            document.documentElement.classList.add('dark');
+            document.documentElement.style.colorScheme = 'dark';
+          } else {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.style.colorScheme = 'light';
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-[#FFF6F0] text-[#292329] font-sans antialiased selection:bg-[#D99BAE]/30 selection:text-[#54243E]">
+  <body class="bg-[#EEE4DA] dark:bg-[#140B0D] text-[#2D1517] dark:text-[#F5ECE4] font-sans antialiased transition-colors duration-200 selection:bg-[#C8A49F]/30 selection:text-[#4D0E13] dark:selection:bg-[#C8A49F]/30 dark:selection:text-[#F5ECE4]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -35,12 +35,20 @@ interface NotificationContextType {
 
 const NotificationContext = createContext<NotificationContextType | undefined>(undefined);
 
+let sharedAudioCtx: AudioContext | null = null;
+
 // Gentle luxury chime using Web Audio API
 const playChime = () => {
   try {
-    const AudioContext = window.AudioContext || (window as any).webkitAudioContext;
-    if (!AudioContext) return;
-    const ctx = new AudioContext();
+    const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!sharedAudioCtx || sharedAudioCtx.state === 'closed') {
+      sharedAudioCtx = new AudioCtx();
+    }
+    const ctx = sharedAudioCtx;
+    if (ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
 
     const now = ctx.currentTime;
     const osc1 = ctx.createOscillator();
@@ -280,11 +288,18 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
 
         ws.onclose = () => {
           setConnectionStatus('disconnected');
-          if (pingIntervalRef.current) clearInterval(pingIntervalRef.current);
-          if (reconnectTimeoutRef.current) clearTimeout(reconnectTimeoutRef.current);
+          if (pingIntervalRef.current) {
+            clearInterval(pingIntervalRef.current);
+            pingIntervalRef.current = null;
+          }
+          if (reconnectTimeoutRef.current) {
+            clearTimeout(reconnectTimeoutRef.current);
+            reconnectTimeoutRef.current = null;
+          }
           reconnectTimeoutRef.current = window.setTimeout(() => {
-            if (currentUserId) {
-              connectWebSocket(currentUserId);
+            const activeUserId = currentUserRef.current?.id;
+            if (activeUserId) {
+              connectWebSocket(activeUserId);
             }
           }, 3500);
         };
@@ -298,7 +313,7 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
         setConnectionStatus('disconnected');
       }
     },
-    [currentUserId, persistUserNotifications, triggerToast]
+    [persistUserNotifications, triggerToast]
   );
 
   // Switch user session: load their individual notifications & re-authenticate WebSocket
@@ -311,7 +326,17 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
       setNotifications([]);
       setToasts([]);
       setConnectionStatus('disconnected');
+      if (reconnectTimeoutRef.current) {
+        clearTimeout(reconnectTimeoutRef.current);
+        reconnectTimeoutRef.current = null;
+      }
+      if (pingIntervalRef.current) {
+        clearInterval(pingIntervalRef.current);
+        pingIntervalRef.current = null;
+      }
       if (wsRef.current) {
+        wsRef.current.onclose = null;
+        wsRef.current.onerror = null;
         wsRef.current.close();
         wsRef.current = null;
       }
@@ -322,8 +347,14 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
     }
 
     return () => {
-      if (pingIntervalRef.current) clearInterval(pingIntervalRef.current);
-      if (reconnectTimeoutRef.current) clearTimeout(reconnectTimeoutRef.current);
+      if (pingIntervalRef.current) {
+        clearInterval(pingIntervalRef.current);
+        pingIntervalRef.current = null;
+      }
+      if (reconnectTimeoutRef.current) {
+        clearTimeout(reconnectTimeoutRef.current);
+        reconnectTimeoutRef.current = null;
+      }
     };
   }, [currentUserId, loadUserNotifications, connectWebSocket]);
 

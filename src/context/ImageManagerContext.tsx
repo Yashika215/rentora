@@ -152,15 +152,15 @@ export const ImageManagerProvider: React.FC<{ children: React.ReactNode }> = ({ 
       id: 'banner-hero',
       name: 'Hero Main Editorial Banner',
       category: 'Banners & UI',
-      defaultUrl: '/src/assets/images/hero_fashion_editorial_lehenga_1793298948653.jpg',
-      currentUrl: getImage('banner-hero', '/src/assets/images/hero_fashion_editorial_lehenga_1793298948653.jpg'),
+      defaultUrl: '/assets/aistudio/hero_fashion_editorial_lehenga_1793298948653.jpg',
+      currentUrl: getImage('banner-hero', '/assets/aistudio/hero_fashion_editorial_lehenga_1793298948653.jpg'),
     });
     assets.push({
       id: 'banner-maison',
       name: 'Maison Parisian Section Banner',
       category: 'Banners & UI',
-      defaultUrl: '/src/assets/images/maison_editorial_paris_1792952794101.jpg',
-      currentUrl: getImage('banner-maison', '/src/assets/images/maison_editorial_paris_1792952794101.jpg'),
+      defaultUrl: '/assets/aistudio/hero_fashion_editorial_1792952792888.jpg',
+      currentUrl: getImage('banner-maison', '/assets/aistudio/hero_fashion_editorial_1792952792888.jpg'),
     });
     assets.push({
       id: 'logo-brand',

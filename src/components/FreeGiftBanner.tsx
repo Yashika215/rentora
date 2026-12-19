@@ -15,7 +15,7 @@ export const FreeGiftBanner: React.FC<FreeGiftBannerProps> = ({
   const needed = Math.max(0, FREE_GIFT_PROMOTION.thresholdAmount - currentCartTotal);
 
   return (
-    <section className="py-14 bg-[#EEE4DA] border-b border-[#C8A49F]/30 relative overflow-hidden">
+    <section className="py-14 bg-[#EEE4DA] dark:bg-[#140B0D] border-b border-[#C8A49F]/30 dark:border-[#C8A49F]/20 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="relative rounded-3xl overflow-hidden bg-[#4D0E13] text-white p-6 sm:p-10 shadow-2xl border border-[#C8A49F]/30">

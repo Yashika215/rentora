@@ -196,7 +196,7 @@ export const ReniChatbot: React.FC<ReniChatbotProps> = ({
       {/* Floating Launcher Button */}
       {!isOpen && (
         <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center gap-2.5 sm:gap-3">
-          <div className="hidden sm:flex items-center gap-1.5 bg-white/95 backdrop-blur-md border border-[#C8A49F]/60 text-[#4D0E13] px-3.5 py-1.5 rounded-full shadow-lg text-xs font-semibold animate-pulse">
+          <div className="hidden sm:flex items-center gap-1.5 bg-white/95 dark:bg-[#1E1215]/95 backdrop-blur-md border border-[#C8A49F]/60 dark:border-[#C8A49F]/35 text-[#4D0E13] dark:text-[#E8C5C0] px-3.5 py-1.5 rounded-full shadow-lg text-xs font-semibold animate-pulse">
             <Sparkles className="w-3.5 h-3.5 text-[#C6A77D]" />
             <span>Ask RÉNÉ Stylist ✨</span>
             <span className="text-[10px] text-[#C8A49F]">● Online</span>
@@ -205,9 +205,9 @@ export const ReniChatbot: React.FC<ReniChatbotProps> = ({
           <button
             onClick={onOpen}
             aria-label="Open RÉNÉ Personal Stylist Chat"
-            className="group relative w-13 h-13 sm:w-16 sm:h-16 rounded-full overflow-hidden p-0.5 bg-[#4D0E13] shadow-2xl hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer"
+            className="group relative w-13 h-13 sm:w-16 sm:h-16 rounded-full overflow-hidden p-0.5 bg-[#4D0E13] dark:bg-[#6A1A21] shadow-2xl hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer"
           >
-            <div className="w-full h-full rounded-full overflow-hidden relative bg-white">
+            <div className="w-full h-full rounded-full overflow-hidden relative bg-white dark:bg-[#1E1215]">
               <img
                 src={reniAvatar}
                 alt="RÉNÉ — Your RENTORA Personal AI Stylist"
@@ -217,7 +217,7 @@ export const ReniChatbot: React.FC<ReniChatbotProps> = ({
               />
             </div>
             
-            <div className="absolute -top-1 -right-1 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-white border border-[#C8A49F] flex items-center justify-center text-[10px] sm:text-xs shadow-md">
+            <div className="absolute -top-1 -right-1 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-white dark:bg-[#1E1215] border border-[#C8A49F] flex items-center justify-center text-[10px] sm:text-xs shadow-md">
               🎀
             </div>
           </button>
@@ -226,7 +226,7 @@ export const ReniChatbot: React.FC<ReniChatbotProps> = ({
 
       {/* Floating Chat Window */}
       {isOpen && (
-        <div className="fixed bottom-2.5 sm:bottom-6 right-2.5 sm:right-6 z-50 w-[calc(100vw-20px)] sm:w-[440px] h-[540px] sm:h-[620px] max-h-[88vh] bg-white rounded-3xl shadow-2xl border border-[#C8A49F]/40 flex flex-col overflow-hidden animate-scaleUp">
+        <div className="fixed bottom-2.5 sm:bottom-6 right-2.5 sm:right-6 z-50 w-[calc(100vw-20px)] sm:w-[440px] h-[540px] sm:h-[620px] max-h-[88vh] bg-white dark:bg-[#1E1215] rounded-3xl shadow-2xl border border-[#C8A49F]/40 dark:border-[#C8A49F]/30 flex flex-col overflow-hidden animate-scaleUp transition-colors">
           
           {/* Header */}
           <div className="p-4 bg-[#4D0E13] text-white flex items-center justify-between border-b border-[#C8A49F]/20">
@@ -277,12 +277,12 @@ export const ReniChatbot: React.FC<ReniChatbotProps> = ({
           </div>
 
           {/* Quick Action Suggestions Chips Bar */}
-          <div className="p-2.5 bg-[#EEE4DA] border-b border-[#C8A49F]/25 flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+          <div className="p-2.5 bg-[#EEE4DA] dark:bg-[#241418] border-b border-[#C8A49F]/25 flex items-center gap-1.5 overflow-x-auto scrollbar-none">
             {defaultQuickActions.map((qa, idx) => (
               <button
                 key={idx}
                 onClick={() => handleSendMessage(qa.query)}
-                className="whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white text-[#4D0E13] border border-[#C8A49F]/40 hover:bg-[#C8A49F]/20 transition-colors shrink-0 shadow-xs cursor-pointer"
+                className="whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white dark:bg-[#1E1215] text-[#4D0E13] dark:text-[#E8C5C0] border border-[#C8A49F]/40 dark:border-[#C8A49F]/30 hover:bg-[#C8A49F]/20 dark:hover:bg-[#2D1A1E] transition-colors shrink-0 shadow-xs cursor-pointer"
               >
                 {qa.label}
               </button>
@@ -290,7 +290,7 @@ export const ReniChatbot: React.FC<ReniChatbotProps> = ({
           </div>
 
           {/* Messages Feed */}
-          <div className="flex-1 p-3.5 sm:p-4 overflow-y-auto space-y-4 bg-[#EEE4DA]/30">
+          <div className="flex-1 p-3.5 sm:p-4 overflow-y-auto space-y-4 bg-[#EEE4DA]/30 dark:bg-[#140B0D]/60">
             {messages.map((msg) => (
               <div
                 key={msg.id}
@@ -299,8 +299,8 @@ export const ReniChatbot: React.FC<ReniChatbotProps> = ({
                 <div
                   className={`max-w-[90%] rounded-2xl p-3.5 text-xs leading-relaxed ${
                     msg.sender === 'user'
-                      ? 'bg-[#4D0E13] text-white rounded-br-xs shadow-xs'
-                      : 'bg-white text-[#2D1517] rounded-bl-xs border border-[#C8A49F]/30 shadow-xs'
+                      ? 'bg-[#4D0E13] dark:bg-[#6A1A21] text-white rounded-br-xs shadow-xs'
+                      : 'bg-white dark:bg-[#241418] text-[#2D1517] dark:text-[#F5ECE4] rounded-bl-xs border border-[#C8A49F]/30 dark:border-[#C8A49F]/25 shadow-xs'
                   }`}
                 >
                   <p className="whitespace-pre-wrap">{msg.text}</p>
@@ -309,11 +309,11 @@ export const ReniChatbot: React.FC<ReniChatbotProps> = ({
                   {msg.recommendedProducts && msg.recommendedProducts.length > 0 && (
                     <div className="mt-3 pt-3 border-t border-[#C8A49F]/20 space-y-2.5">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-bold text-[#4D0E13] uppercase tracking-wider flex items-center gap-1">
+                        <span className="text-[10px] font-bold text-[#4D0E13] dark:text-[#E8C5C0] uppercase tracking-wider flex items-center gap-1">
                           <Tag className="w-3 h-3 text-[#C8A49F]" />
                           Exact Matches from RENTORA Collection:
                         </span>
-                        <span className="text-[9px] text-[#5e5460]">
+                        <span className="text-[9px] text-[#5e5460] dark:text-[#C8B5B2]">
                           {msg.recommendedProducts.length} items
                         </span>
                       </div>
@@ -327,11 +327,11 @@ export const ReniChatbot: React.FC<ReniChatbotProps> = ({
                           return (
                             <div
                               key={prod.id}
-                              className="p-2.5 rounded-2xl bg-[#FFF6F0] border border-[#C8A49F]/40 hover:border-[#4D0E13] transition-all flex flex-col gap-2 shadow-xs group"
+                              className="p-2.5 rounded-2xl bg-[#FFF6F0] dark:bg-[#1E1215] border border-[#C8A49F]/40 dark:border-[#C8A49F]/25 hover:border-[#4D0E13] dark:hover:border-[#E8C5C0] transition-all flex flex-col gap-2 shadow-xs group"
                             >
                               <div className="flex items-center gap-2.5">
                                 {/* Dynamic Product Image with cover fit */}
-                                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden bg-white shrink-0 border border-gray-200 relative">
+                                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden bg-white dark:bg-[#140B0D] shrink-0 border border-gray-200 dark:border-[#C8A49F]/25 relative">
                                   <img
                                     src={displayImg}
                                     alt={prod.name}
@@ -342,19 +342,19 @@ export const ReniChatbot: React.FC<ReniChatbotProps> = ({
                                 {/* Details */}
                                 <div className="flex-1 min-w-0">
                                   <div className="flex items-center justify-between mb-0.5">
-                                    <span className="text-[9px] font-bold uppercase tracking-wider text-[#4D0E13] bg-[#C8A49F]/20 px-1.5 py-0.5 rounded">
+                                    <span className="text-[9px] font-bold uppercase tracking-wider text-[#4D0E13] dark:text-[#E8C5C0] bg-[#C8A49F]/20 dark:bg-[#241418] px-1.5 py-0.5 rounded">
                                       {prod.subCategory}
                                     </span>
-                                    <span className="text-[10px] font-mono font-bold text-[#4D0E13]">
+                                    <span className="text-[10px] font-mono font-bold text-[#4D0E13] dark:text-[#E8C5C0]">
                                       ₹{prod.rentalPrice4Days} / 4d
                                     </span>
                                   </div>
 
-                                  <h5 className="text-xs font-bold text-[#2D1517] truncate font-serif" title={prod.name}>
+                                  <h5 className="text-xs font-bold text-[#2D1517] dark:text-[#F5ECE4] truncate font-serif" title={prod.name}>
                                     {prod.name}
                                   </h5>
 
-                                  <div className="flex items-center gap-2 text-[10px] text-gray-500 mt-0.5">
+                                  <div className="flex items-center gap-2 text-[10px] text-gray-500 dark:text-[#C8B5B2] mt-0.5">
                                     <span className="flex items-center gap-0.5">
                                       <Ruler className="w-2.5 h-2.5 text-[#C8A49F]" />
                                       {prod.sizes[0] || 'Standard'}
@@ -367,15 +367,15 @@ export const ReniChatbot: React.FC<ReniChatbotProps> = ({
 
                               {/* Match Rationale Explanation */}
                               {rationale && (
-                                <p className="text-[10px] text-[#5e5460] bg-white p-1.5 rounded-lg border border-[#C8A49F]/20 leading-tight">
-                                  💡 <span className="font-semibold text-[#4D0E13]">Why RÉNÉ selected this:</span> {rationale}
+                                <p className="text-[10px] text-[#5e5460] dark:text-[#C8B5B2] bg-white dark:bg-[#241418] p-1.5 rounded-lg border border-[#C8A49F]/20 leading-tight">
+                                  💡 <span className="font-semibold text-[#4D0E13] dark:text-[#E8C5C0]">Why RÉNÉ selected this:</span> {rationale}
                                 </p>
                               )}
 
                               {/* Tailored Product Styling Tip */}
-                              <div className="text-[10px] text-[#4D0E13] bg-white p-1.5 rounded-lg border border-[#C8A49F]/25 leading-tight flex items-start gap-1">
+                              <div className="text-[10px] text-[#4D0E13] dark:text-[#E8C5C0] bg-white dark:bg-[#241418] p-1.5 rounded-lg border border-[#C8A49F]/25 leading-tight flex items-start gap-1">
                                 <span className="font-bold shrink-0">✨ Styling Tip:</span>
-                                <span className="text-[#2D1517]">{generateProductStylingNote(prod).stylingTip}</span>
+                                <span className="text-[#2D1517] dark:text-[#F5ECE4]">{generateProductStylingNote(prod).stylingTip}</span>
                               </div>
 
                               {/* Actions */}
@@ -385,7 +385,7 @@ export const ReniChatbot: React.FC<ReniChatbotProps> = ({
                                   className={`text-[10px] font-bold px-2.5 py-1 rounded-lg transition-all cursor-pointer flex items-center gap-1 ${
                                     isItemAdded
                                       ? 'bg-emerald-700 text-white'
-                                      : 'bg-[#4D0E13] text-white hover:bg-[#3b172b]'
+                                      : 'bg-[#4D0E13] dark:bg-[#6A1A21] text-white hover:bg-[#3b172b] dark:hover:bg-[#7D2129]'
                                   }`}
                                 >
                                   {isItemAdded ? (
@@ -405,9 +405,9 @@ export const ReniChatbot: React.FC<ReniChatbotProps> = ({
                                   onClick={() => {
                                     onOpenProductDetail(prod);
                                   }}
-                                  className="text-[10px] font-bold text-[#4D0E13] bg-white border border-[#C8A49F] hover:bg-[#C8A49F]/20 px-2.5 py-1 rounded-lg transition-all cursor-pointer flex items-center gap-1"
+                                  className="text-[10px] font-bold text-[#4D0E13] dark:text-[#E8C5C0] bg-white dark:bg-[#241418] border border-[#C8A49F] dark:border-[#C8A49F]/35 hover:bg-[#C8A49F]/20 dark:hover:bg-[#2D1A1E] px-2.5 py-1 rounded-lg transition-all cursor-pointer flex items-center gap-1"
                                 >
-                                  <Eye className="w-3 h-3 text-[#4D0E13]" />
+                                  <Eye className="w-3 h-3 text-[#4D0E13] dark:text-[#E8C5C0]" />
                                   <span>View Product</span>
                                 </button>
                               </div>
@@ -420,7 +420,7 @@ export const ReniChatbot: React.FC<ReniChatbotProps> = ({
 
                   <span
                     className={`text-[9px] mt-1.5 block text-right ${
-                      msg.sender === 'user' ? 'text-[#EEE4DA]/70' : 'text-[#5e5460]'
+                      msg.sender === 'user' ? 'text-[#EEE4DA]/70' : 'text-[#5e5460] dark:text-[#C8B5B2]'
                     }`}
                   >
                     {msg.timestamp}
@@ -430,7 +430,7 @@ export const ReniChatbot: React.FC<ReniChatbotProps> = ({
             ))}
 
             {isTyping && (
-              <div className="flex items-center gap-2 text-xs text-[#5e5460] bg-white px-3.5 py-2 rounded-2xl w-fit border border-[#C8A49F]/30 shadow-xs">
+              <div className="flex items-center gap-2 text-xs text-[#5e5460] dark:text-[#C8B5B2] bg-white dark:bg-[#241418] px-3.5 py-2 rounded-2xl w-fit border border-[#C8A49F]/30 shadow-xs">
                 <span className="animate-spin text-[#C8A49F]">✨</span>
                 <span>RÉNÉ is checking RENTORA's closet...</span>
               </div>
@@ -441,35 +441,35 @@ export const ReniChatbot: React.FC<ReniChatbotProps> = ({
 
           {/* Follow-up Refinement Chips Bar */}
           {userContext.lastOutfitId || userContext.lastColor || userContext.lastOccasion ? (
-            <div className="px-3 py-1.5 bg-[#FFF6F0] border-t border-[#C8A49F]/30 flex items-center gap-1.5 overflow-x-auto text-[10px] scrollbar-none">
-              <span className="font-bold text-[#4D0E13] shrink-0">Refine:</span>
+            <div className="px-3 py-1.5 bg-[#FFF6F0] dark:bg-[#241418] border-t border-[#C8A49F]/30 flex items-center gap-1.5 overflow-x-auto text-[10px] scrollbar-none">
+              <span className="font-bold text-[#4D0E13] dark:text-[#E8C5C0] shrink-0">Refine:</span>
               <button
                 onClick={() => handleSendMessage("Show me another colour option")}
-                className="bg-white text-[#4D0E13] px-2.5 py-0.5 rounded-full border border-[#C8A49F]/40 hover:bg-[#C8A49F]/20 cursor-pointer shrink-0 font-medium"
+                className="bg-white dark:bg-[#1E1215] text-[#4D0E13] dark:text-[#E8C5C0] px-2.5 py-0.5 rounded-full border border-[#C8A49F]/40 hover:bg-[#C8A49F]/20 dark:hover:bg-[#2D1A1E] cursor-pointer shrink-0 font-medium"
               >
                 🎨 Another Colour
               </button>
               <button
                 onClick={() => handleSendMessage("Show me more affordable options")}
-                className="bg-white text-[#4D0E13] px-2.5 py-0.5 rounded-full border border-[#C8A49F]/40 hover:bg-[#C8A49F]/20 cursor-pointer shrink-0 font-medium"
+                className="bg-white dark:bg-[#1E1215] text-[#4D0E13] dark:text-[#E8C5C0] px-2.5 py-0.5 rounded-full border border-[#C8A49F]/40 hover:bg-[#C8A49F]/20 dark:hover:bg-[#2D1A1E] cursor-pointer shrink-0 font-medium"
               >
                 💸 Lower Price
               </button>
               <button
                 onClick={() => handleSendMessage("Suggest matching earrings or jewellery")}
-                className="bg-white text-[#4D0E13] px-2.5 py-0.5 rounded-full border border-[#C8A49F]/40 hover:bg-[#C8A49F]/20 cursor-pointer shrink-0 font-medium"
+                className="bg-white dark:bg-[#1E1215] text-[#4D0E13] dark:text-[#E8C5C0] px-2.5 py-0.5 rounded-full border border-[#C8A49F]/40 hover:bg-[#C8A49F]/20 dark:hover:bg-[#2D1A1E] cursor-pointer shrink-0 font-medium"
               >
                 💎 Matching Jewellery
               </button>
               <button
                 onClick={() => handleSendMessage("Suggest matching footwear for this look")}
-                className="bg-white text-[#4D0E13] px-2.5 py-0.5 rounded-full border border-[#C8A49F]/40 hover:bg-[#C8A49F]/20 cursor-pointer shrink-0 font-medium"
+                className="bg-white dark:bg-[#1E1215] text-[#4D0E13] dark:text-[#E8C5C0] px-2.5 py-0.5 rounded-full border border-[#C8A49F]/40 hover:bg-[#C8A49F]/20 dark:hover:bg-[#2D1A1E] cursor-pointer shrink-0 font-medium"
               >
                 👠 Matching Shoes
               </button>
               <button
                 onClick={() => handleSendMessage("Show me a matching clutch or handbag")}
-                className="bg-white text-[#4D0E13] px-2.5 py-0.5 rounded-full border border-[#C8A49F]/40 hover:bg-[#C8A49F]/20 cursor-pointer shrink-0 font-medium"
+                className="bg-white dark:bg-[#1E1215] text-[#4D0E13] dark:text-[#E8C5C0] px-2.5 py-0.5 rounded-full border border-[#C8A49F]/40 hover:bg-[#C8A49F]/20 dark:hover:bg-[#2D1A1E] cursor-pointer shrink-0 font-medium"
               >
                 👛 Matching Bag
               </button>
@@ -477,7 +477,7 @@ export const ReniChatbot: React.FC<ReniChatbotProps> = ({
           ) : null}
 
           {/* Chat Input Bar */}
-          <div className="p-3 bg-white border-t border-[#C8A49F]/30">
+          <div className="p-3 bg-white dark:bg-[#1E1215] border-t border-[#C8A49F]/30">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -490,12 +490,12 @@ export const ReniChatbot: React.FC<ReniChatbotProps> = ({
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 placeholder="Ask RÉNÉ: 'Earrings for pink lehenga under ₹800'..."
-                className="flex-1 text-xs bg-[#EEE4DA] border border-[#C8A49F]/50 rounded-full px-4 py-2.5 text-[#2D1517] placeholder-[#5e5460]/70 focus:outline-none focus:ring-1 focus:ring-[#4D0E13]"
+                className="flex-1 text-xs bg-[#EEE4DA] dark:bg-[#241418] border border-[#C8A49F]/50 dark:border-[#C8A49F]/30 rounded-full px-4 py-2.5 text-[#2D1517] dark:text-[#F5ECE4] placeholder-[#5e5460]/70 dark:placeholder-[#C8B5B2]/70 focus:outline-none focus:ring-1 focus:ring-[#4D0E13] dark:focus:ring-[#E8C5C0]"
               />
               <button
                 type="submit"
                 disabled={!inputValue.trim() || isTyping}
-                className="w-9 h-9 rounded-full bg-[#4D0E13] text-white flex items-center justify-center hover:bg-[#3b172b] disabled:opacity-40 transition-colors cursor-pointer shrink-0 shadow-sm"
+                className="w-9 h-9 rounded-full bg-[#4D0E13] dark:bg-[#6A1A21] text-white flex items-center justify-center hover:bg-[#3b172b] dark:hover:bg-[#7D2129] disabled:opacity-40 transition-colors cursor-pointer shrink-0 shadow-sm"
               >
                 <Send className="w-4 h-4 text-[#C8A49F]" />
               </button>

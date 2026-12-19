@@ -54,7 +54,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
 
       try {
-        if (storedToken) {
+        if (storedToken && !storedToken.startsWith('token-demo-')) {
           const res = await fetch('/api/auth/me', {
             headers: {
               Authorization: `Bearer ${storedToken}`,
@@ -104,7 +104,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const signIn = async (email: string, password: string) => {
     setAuthError(null);
-    setIsLoading(true);
 
     const cleanEmail = (email || '').trim().toLowerCase();
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -112,14 +111,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (!cleanEmail || !emailRegex.test(cleanEmail)) {
       const msg = 'Please enter a validly formatted email address (e.g. demo@gmail.com).';
       setAuthError(msg);
-      setIsLoading(false);
       return { success: false, error: msg };
     }
 
     if (!password || password.trim() === '') {
       const msg = 'Please enter a non-empty password.';
       setAuthError(msg);
-      setIsLoading(false);
       return { success: false, error: msg };
     }
 
@@ -160,19 +157,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setCurrentUser(demoUser);
       localStorage.setItem(TOKEN_KEY, fallbackToken);
       localStorage.setItem('rentora_current_user', JSON.stringify(demoUser));
-      setIsLoading(false);
       return { success: true, user: demoUser };
     } catch {
       const msg = 'Demo authentication error. Please try again.';
       setAuthError(msg);
-      setIsLoading(false);
       return { success: false, error: msg };
     }
   };
 
   const signUp = async (data: SignUpData) => {
     setAuthError(null);
-    setIsLoading(true);
 
     const cleanEmail = (data.email || '').trim().toLowerCase();
     const cleanName = (data.fullName || '').trim();
@@ -181,14 +175,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (!cleanEmail || !emailRegex.test(cleanEmail)) {
       const msg = 'Please enter a validly formatted email address.';
       setAuthError(msg);
-      setIsLoading(false);
       return { success: false, error: msg };
     }
 
     if (!data.password || data.password.trim() === '') {
       const msg = 'Please enter a non-empty password.';
       setAuthError(msg);
-      setIsLoading(false);
       return { success: false, error: msg };
     }
 
@@ -228,19 +220,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setCurrentUser(newUser);
       localStorage.setItem(TOKEN_KEY, fallbackToken);
       localStorage.setItem('rentora_current_user', JSON.stringify(newUser));
-      setIsLoading(false);
       return { success: true, user: newUser };
     } catch {
       const msg = 'Registration error. Please try again.';
       setAuthError(msg);
-      setIsLoading(false);
       return { success: false, error: msg };
     }
   };
 
   const signOut = async () => {
     const activeToken = token || localStorage.getItem(TOKEN_KEY);
-    if (activeToken) {
+    if (activeToken && !activeToken.startsWith('token-demo-')) {
       try {
         await fetch('/api/auth/signout', {
           method: 'POST',
@@ -271,7 +261,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     try {
       const activeToken = token || localStorage.getItem(TOKEN_KEY);
-      if (activeToken) {
+      if (activeToken && !activeToken.startsWith('token-demo-')) {
         const res = await fetch('/api/auth/profile', {
           method: 'PUT',
           headers: {

@@ -23,8 +23,8 @@ export const OrderTracking: React.FC<OrderTrackingProps> = ({ status }) => {
             <div
               className={`w-6 h-6 rounded-full flex items-center justify-center border-2 ${
                 index <= currentStepIndex
-                  ? 'bg-[#4D0E13] border-[#4D0E13] text-white'
-                  : 'bg-white border-[#C8A49F] text-[#C8A49F]'
+                  ? 'bg-[#4D0E13] dark:bg-[#6A1A21] border-[#4D0E13] dark:border-[#C8A49F] text-white'
+                  : 'bg-white dark:bg-[#1E1215] border-[#C8A49F] dark:border-[#C8A49F]/40 text-[#C8A49F]'
               }`}
             >
               {index < currentStepIndex ? (
@@ -35,7 +35,7 @@ export const OrderTracking: React.FC<OrderTrackingProps> = ({ status }) => {
             </div>
             <span
               className={`text-[9px] mt-1 font-semibold ${
-                index <= currentStepIndex ? 'text-[#4D0E13]' : 'text-[#5e5460]'
+                index <= currentStepIndex ? 'text-[#4D0E13] dark:text-[#E8C5C0]' : 'text-[#5e5460] dark:text-[#C8B5B2]'
               }`}
             >
               {step.label}
@@ -43,9 +43,9 @@ export const OrderTracking: React.FC<OrderTrackingProps> = ({ status }) => {
           </div>
         ))}
       </div>
-      <div className="relative h-1 bg-[#C8A49F]/30 rounded-full">
+      <div className="relative h-1 bg-[#C8A49F]/30 dark:bg-[#C8A49F]/20 rounded-full">
         <div
-          className="absolute top-0 left-0 h-1 bg-[#4D0E13] rounded-full transition-all duration-500"
+          className="absolute top-0 left-0 h-1 bg-[#4D0E13] dark:bg-[#C8A49F] rounded-full transition-all duration-500"
           style={{ width: `${(Math.max(0, currentStepIndex) / (steps.length - 1)) * 100}%` }}
         />
       </div>

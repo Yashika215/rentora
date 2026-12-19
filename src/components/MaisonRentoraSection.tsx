@@ -9,25 +9,25 @@ export const MaisonRentoraSection: React.FC<MaisonRentoraSectionProps> = ({
   onExploreCollections,
 }) => {
   return (
-    <section id="discover" className="relative bg-gradient-to-b from-[#f7ebe1] via-[#EEE4DA] to-[#e8d5c8] text-[#2D1517] py-12 border-y border-[#C8A49F]/30 overflow-hidden">
+    <section id="discover" className="relative bg-gradient-to-b from-[#f7ebe1] via-[#EEE4DA] to-[#e8d5c8] dark:from-[#140B0D] dark:via-[#1A0F12] dark:to-[#140B0D] text-[#2D1517] dark:text-[#F5ECE4] py-12 border-y border-[#C8A49F]/30 dark:border-[#C8A49F]/20 overflow-hidden">
       
       {/* Warm Vintage Ambient Glow Lighting Effects */}
-      <div className="absolute top-12 left-1/4 w-[500px] h-[500px] bg-[#D8C4AC]/25 rounded-full blur-3xl pointer-events-none -z-0" />
-      <div className="absolute bottom-10 right-10 w-[450px] h-[450px] bg-[#C8A49F]/20 rounded-full blur-3xl pointer-events-none -z-0" />
-      <div className="absolute top-1/2 left-10 w-96 h-96 bg-[#4D0E13]/5 rounded-full blur-3xl pointer-events-none -z-0" />
+      <div className="absolute top-12 left-1/4 w-[500px] h-[500px] bg-[#D8C4AC]/25 dark:bg-[#C8A49F]/10 rounded-full blur-3xl pointer-events-none -z-0" />
+      <div className="absolute bottom-10 right-10 w-[450px] h-[450px] bg-[#C8A49F]/20 dark:bg-[#6A1A21]/15 rounded-full blur-3xl pointer-events-none -z-0" />
+      <div className="absolute top-1/2 left-10 w-96 h-96 bg-[#4D0E13]/5 dark:bg-[#4D0E13]/20 rounded-full blur-3xl pointer-events-none -z-0" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header with Minimal Line-Art Icon */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-[#C8A49F]/40 shadow-xs text-[#4D0E13] text-xs font-semibold uppercase tracking-widest mb-3 backdrop-blur-md">
-            <Compass className="w-3.5 h-3.5 text-[#4D0E13] stroke-[1.5]" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 dark:bg-[#241418] border border-[#C8A49F]/40 dark:border-[#C8A49F]/30 shadow-xs text-[#4D0E13] dark:text-[#E8C5C0] text-xs font-semibold uppercase tracking-widest mb-3 backdrop-blur-md">
+            <Compass className="w-3.5 h-3.5 text-[#4D0E13] dark:text-[#E8C5C0] stroke-[1.5]" />
             <span>Discover RENTORA Couture</span>
           </div>
-          <h2 className="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-[#2D1517] mb-4">
+          <h2 className="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-[#2D1517] dark:text-[#F5ECE4] mb-4">
             THE ART OF RENTAL
           </h2>
-          <p className="text-sm sm:text-base text-[#5e5460] max-w-xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-[#5e5460] dark:text-[#C8B5B2] max-w-xl mx-auto leading-relaxed">
             The Fashion Edit . 2026. Explore curated looks from RÉNÉ’s private styling vaults.
           </p>
         </div>
@@ -37,23 +37,23 @@ export const MaisonRentoraSection: React.FC<MaisonRentoraSectionProps> = ({
           
           {/* Polaroid Card 1: Main Editorial */}
           <div className="relative group">
-            <div className="bg-white p-2 pb-10 rounded-sm shadow-xl border border-stone-200/80 transform -rotate-2 hover:rotate-0 hover:scale-[1.02] transition-all duration-500">
-              <div className="relative aspect-[3/4] overflow-hidden bg-stone-100 rounded-2xs mb-2">
+            <div className="bg-white dark:bg-[#1E1215] p-2 pb-10 rounded-sm shadow-xl border border-stone-200/80 dark:border-[#C8A49F]/30 transform -rotate-2 hover:rotate-0 hover:scale-[1.02] transition-all duration-500">
+              <div className="relative aspect-[3/4] overflow-hidden bg-stone-100 dark:bg-[#28171B] rounded-2xs mb-2">
                 <img
-                  src="/src/assets/images/hero_fashion_editorial_1792952792888.jpg"
+                  src="/assets/aistudio/hero_fashion_editorial_1792952792888.jpg"
                   alt="Aria Pleated Evening Gown"
                   className="w-full h-full object-cover"
                 />
-                <span className="absolute top-2 left-2 bg-white/90 text-[#4D0E13] text-[8px] uppercase font-bold p-1">POLAROID #01</span>
+                <span className="absolute top-2 left-2 bg-white/90 dark:bg-[#140B0D]/90 text-[#4D0E13] dark:text-[#E8C5C0] text-[8px] uppercase font-bold p-1">POLAROID #01</span>
               </div>
-              <h4 className="font-serif italic text-xs font-bold text-[#2D1517]">Aria Pleated Satin Gown</h4>
+              <h4 className="font-serif italic text-xs font-bold text-[#2D1517] dark:text-[#F5ECE4]">Aria Pleated Satin Gown</h4>
             </div>
           </div>
 
           {/* Polaroid Card 2: Centerpiece */}
           <div className="relative group">
-            <div className="bg-white p-2 pb-10 rounded-sm shadow-xl border border-stone-200/80 transform rotate-1 hover:rotate-0 hover:scale-[1.02] transition-all duration-500">
-              <div className="relative aspect-[3/4] overflow-hidden bg-stone-100 rounded-2xs mb-2">
+            <div className="bg-white dark:bg-[#1E1215] p-2 pb-10 rounded-sm shadow-xl border border-stone-200/80 dark:border-[#C8A49F]/30 transform rotate-1 hover:rotate-0 hover:scale-[1.02] transition-all duration-500">
+              <div className="relative aspect-[3/4] overflow-hidden bg-stone-100 dark:bg-[#28171B] rounded-2xs mb-2">
                 <img
                   src="/assets/aistudio/Blue_velvet_indowestern_with_gold_zardosi_embroidery_254366cd.jpg"
                   alt="The Nizam Velvet Sherwani"
@@ -61,22 +61,22 @@ export const MaisonRentoraSection: React.FC<MaisonRentoraSectionProps> = ({
                 />
                 <span className="absolute top-2 left-2 bg-[#4D0E13] text-white text-[8px] uppercase font-bold p-1">POLAROID #02</span>
               </div>
-              <h4 className="font-serif italic text-xs font-bold text-[#2D1517]">The Nizam Velvet Sherwani</h4>
+              <h4 className="font-serif italic text-xs font-bold text-[#2D1517] dark:text-[#F5ECE4]">The Nizam Velvet Sherwani</h4>
             </div>
           </div>
 
           {/* Polaroid Card 3: Detail Shot */}
           <div className="relative group">
-            <div className="bg-white p-2 pb-10 rounded-sm shadow-xl border border-stone-200/80 transform -rotate-1 hover:rotate-0 hover:scale-[1.02] transition-all duration-500">
-              <div className="relative aspect-[3/4] overflow-hidden bg-stone-100 rounded-2xs mb-2">
+            <div className="bg-white dark:bg-[#1E1215] p-2 pb-10 rounded-sm shadow-xl border border-stone-200/80 dark:border-[#C8A49F]/30 transform -rotate-1 hover:rotate-0 hover:scale-[1.02] transition-all duration-500">
+              <div className="relative aspect-[3/4] overflow-hidden bg-stone-100 dark:bg-[#28171B] rounded-2xs mb-2">
                 <img
-                  src="/src/assets/images/coquette_accessories_gift_1792952794547.jpg"
+                  src="/assets/aistudio/coquette_accessories_gift_1792952794547.jpg"
                   alt="Baroque Pearl Choker"
                   className="w-full h-full object-cover"
                 />
-                <span className="absolute top-2 left-2 bg-white/90 text-[#4D0E13] text-[8px] uppercase font-bold p-1">KEEPSAKE GIFT 🎀</span>
+                <span className="absolute top-2 left-2 bg-white/90 dark:bg-[#140B0D]/90 text-[#4D0E13] dark:text-[#E8C5C0] text-[8px] uppercase font-bold p-1">KEEPSAKE GIFT 🎀</span>
               </div>
-              <h4 className="font-serif italic text-xs font-bold text-[#2D1517]">Baroque Pearl Choker</h4>
+              <h4 className="font-serif italic text-xs font-bold text-[#2D1517] dark:text-[#F5ECE4]">Baroque Pearl Choker</h4>
             </div>
           </div>
 

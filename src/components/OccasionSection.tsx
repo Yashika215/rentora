@@ -98,20 +98,20 @@ export const OccasionSection: React.FC<OccasionSectionProps> = ({
   };
 
   return (
-    <section id="occasions" className="py-16 bg-[#fcf5f0] border-b border-[#C8A49F]/20">
+    <section id="occasions" className="py-16 bg-[#fcf5f0] dark:bg-[#1A0F12] border-b border-[#C8A49F]/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-[#4D0E13] mb-2">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-[#4D0E13] dark:text-[#E8C5C0] mb-2">
               <Sparkles className="w-3.5 h-3.5 text-[#C8A49F]" />
               <span>Event & Celebration Wardrobe</span>
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#2D1517] tracking-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl text-[#2D1517] dark:text-[#F5ECE4] tracking-tight">
               Occasions — Find a Look for Every Moment
             </h2>
-            <p className="text-sm sm:text-base text-[#5e5460] mt-1.5 max-w-2xl">
+            <p className="text-sm sm:text-base text-[#5e5460] dark:text-[#C8B5B2] mt-1.5 max-w-2xl">
               From high-octane Garba twirls to royal wedding guest luxury, college farewells, and dreamy vacation brunches.
             </p>
           </div>
@@ -119,7 +119,7 @@ export const OccasionSection: React.FC<OccasionSectionProps> = ({
           {selectedOccasion && (
             <button
               onClick={() => onSelectOccasion(null)}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#4D0E13] hover:text-[#2D1517] bg-white px-3.5 py-1.5 rounded-full border border-[#C8A49F]/40 shadow-xs cursor-pointer self-start sm:self-auto"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#4D0E13] dark:text-[#E8C5C0] hover:text-[#2D1517] dark:hover:text-white bg-white dark:bg-[#1E1215] px-3.5 py-1.5 rounded-full border border-[#C8A49F]/40 dark:border-[#C8A49F]/30 shadow-xs cursor-pointer self-start sm:self-auto"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Reset Occasion Filter</span>
@@ -135,8 +135,8 @@ export const OccasionSection: React.FC<OccasionSectionProps> = ({
               onClick={() => handleCategoryTabClick(cat.id)}
               className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                 activeCategoryFilter === cat.id
-                  ? 'bg-[#4D0E13] text-white shadow-sm'
-                  : 'bg-white text-[#5e5460] border border-[#C8A49F]/40 hover:bg-[#EEE4DA]/50'
+                  ? 'bg-[#4D0E13] dark:bg-[#6A1A21] text-white shadow-sm'
+                  : 'bg-white dark:bg-[#1E1215] text-[#5e5460] dark:text-[#C8B5B2] border border-[#C8A49F]/40 dark:border-[#C8A49F]/25 hover:bg-[#EEE4DA]/50 dark:hover:bg-[#28171B]'
               }`}
             >
               {cat.label}
@@ -155,14 +155,14 @@ export const OccasionSection: React.FC<OccasionSectionProps> = ({
               <div
                 key={occasion.id}
                 onClick={() => handleCardClick(occasion.id)}
-                className={`group relative rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 border bg-white flex flex-col ${
+                className={`group relative rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 border bg-white dark:bg-[#1E1215] flex flex-col ${
                   isSelected
-                    ? 'ring-3 ring-[#4D0E13] shadow-xl border-[#4D0E13] transform -translate-y-1.5 scale-[1.01]'
-                    : 'border-[#C8A49F]/40 hover:border-[#4D0E13]/50 hover:shadow-md'
+                    ? 'ring-3 ring-[#4D0E13] dark:ring-[#C8A49F] shadow-xl border-[#4D0E13] dark:border-[#C8A49F] transform -translate-y-1.5 scale-[1.01]'
+                    : 'border-[#C8A49F]/40 dark:border-[#C8A49F]/25 hover:border-[#4D0E13]/50 dark:hover:border-[#E8C5C0]/50 hover:shadow-md'
                 }`}
               >
                 {/* Portrait Image Container (3:4 ratio) */}
-                <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#FAF5F0] flex items-center justify-center p-2">
+                <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#FAF5F0] dark:bg-[#28171B] flex items-center justify-center p-2">
                   <img
                     src={displayImg}
                     alt={occasion.name}
@@ -200,10 +200,10 @@ export const OccasionSection: React.FC<OccasionSectionProps> = ({
 
                 {/* Card Body */}
                 <div className={`p-3 sm:p-4 flex-1 flex flex-col justify-between transition-colors ${
-                  isSelected ? 'bg-[#4D0E13] text-white' : 'bg-white text-[#5e5460]'
+                  isSelected ? 'bg-[#4D0E13] dark:bg-[#6A1A21] text-white' : 'bg-white dark:bg-[#1E1215] text-[#5e5460] dark:text-[#C8B5B2]'
                 }`}>
                   <p className={`text-[11px] sm:text-xs leading-relaxed mb-2.5 line-clamp-2 ${
-                    isSelected ? 'text-[#EEE4DA]' : 'text-[#5e5460]'
+                    isSelected ? 'text-[#EEE4DA]' : 'text-[#5e5460] dark:text-[#C8B5B2]'
                   }`}>
                     {occasion.tagline}
                   </p>
@@ -213,7 +213,7 @@ export const OccasionSection: React.FC<OccasionSectionProps> = ({
                       {isSelected ? 'Viewing Outfits' : 'View Outfits'}
                     </span>
                     <ArrowRight className={`w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform ${
-                      isSelected ? 'text-[#C8A49F]' : 'text-[#4D0E13]'
+                      isSelected ? 'text-[#C8A49F]' : 'text-[#4D0E13] dark:text-[#E8C5C0]'
                     }`} />
                   </div>
                 </div>
@@ -225,16 +225,16 @@ export const OccasionSection: React.FC<OccasionSectionProps> = ({
 
         {/* Dedicated Outfits Showcase for the Selected Occasion */}
         {selectedOccasion && (
-          <div className="bg-white rounded-3xl p-5 sm:p-8 border border-[#C8A49F]/40 shadow-md animate-fadeIn">
+          <div className="bg-white dark:bg-[#1E1215] rounded-3xl p-5 sm:p-8 border border-[#C8A49F]/40 dark:border-[#C8A49F]/25 shadow-md animate-fadeIn">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 pb-4 border-b border-[#C8A49F]/20 gap-3">
               <div>
-                <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#4D0E13] mb-1">
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#4D0E13] dark:text-[#E8C5C0] mb-1">
                   <span>✨ Featured Outfits Showcase</span>
                 </div>
-                <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#2D1517]">
+                <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#2D1517] dark:text-[#F5ECE4]">
                   Curated Looks for {activeOccasionObj?.name || 'Selected Occasion'}
                 </h3>
-                <p className="text-xs text-[#5e5460] mt-0.5">
+                <p className="text-xs text-[#5e5460] dark:text-[#C8B5B2] mt-0.5">
                   {activeOccasionObj?.tagline || 'Designer outfits ready for your event.'}
                 </p>
               </div>
@@ -242,7 +242,7 @@ export const OccasionSection: React.FC<OccasionSectionProps> = ({
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => onSelectOccasion(null)}
-                  className="px-3.5 py-1.5 rounded-full border border-[#C8A49F]/50 text-xs font-semibold text-[#5e5460] hover:bg-[#EEE4DA] transition-colors cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-full border border-[#C8A49F]/50 text-xs font-semibold text-[#5e5460] dark:text-[#C8B5B2] hover:bg-[#EEE4DA] dark:hover:bg-[#28171B] transition-colors cursor-pointer"
                 >
                   Clear Selection
                 </button>
@@ -252,7 +252,7 @@ export const OccasionSection: React.FC<OccasionSectionProps> = ({
                       const elem = document.getElementById('collections');
                       if (elem) elem.scrollIntoView({ behavior: 'smooth' });
                     }}
-                    className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#4D0E13] text-white text-xs font-bold hover:bg-[#38090d] transition-colors cursor-pointer shadow-xs"
+                    className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#4D0E13] dark:bg-[#6A1A21] text-white text-xs font-bold hover:bg-[#38090d] dark:hover:bg-[#7D2129] transition-colors cursor-pointer shadow-xs"
                   >
                     <span>View in Catalogue</span>
                     <ArrowRight className="w-3.5 h-3.5 text-[#C8A49F]" />
@@ -272,11 +272,11 @@ export const OccasionSection: React.FC<OccasionSectionProps> = ({
                     <div
                       key={product.id}
                       onClick={() => onOpenProductDetail && onOpenProductDetail(product)}
-                      className="group bg-[#FFFDFB] rounded-2xl overflow-hidden border border-[#C8A49F]/35 shadow-xs hover:shadow-xl hover:border-[#4D0E13]/50 transition-all duration-300 flex flex-col justify-between cursor-pointer"
+                      className="group bg-[#FFFDFB] dark:bg-[#241418] rounded-2xl overflow-hidden border border-[#C8A49F]/35 dark:border-[#C8A49F]/25 shadow-xs hover:shadow-xl hover:border-[#4D0E13]/50 dark:hover:border-[#E8C5C0]/50 transition-all duration-300 flex flex-col justify-between cursor-pointer"
                     >
                       <div>
                         {/* Portrait Image (3:4 ratio) displaying full outfit */}
-                        <div className="relative aspect-[3/4] w-full overflow-hidden bg-neutral-100 flex items-center justify-center p-2">
+                        <div className="relative aspect-[3/4] w-full overflow-hidden bg-neutral-100 dark:bg-[#2D191E] flex items-center justify-center p-2">
                           <img
                             src={displayImg}
                             alt={product.name}
@@ -296,10 +296,10 @@ export const OccasionSection: React.FC<OccasionSectionProps> = ({
                                 e.stopPropagation();
                                 onToggleWishlist(product);
                               }}
-                              className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full flex items-center justify-center bg-white/90 text-[#2D1517] hover:bg-white shadow-xs cursor-pointer"
+                              className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full flex items-center justify-center bg-white/90 dark:bg-[#140B0D]/85 text-[#2D1517] dark:text-[#E8C5C0] hover:bg-white shadow-xs cursor-pointer"
                               aria-label="Wishlist"
                             >
-                              <Heart className={`w-3.5 h-3.5 ${liked ? 'fill-[#4D0E13] text-[#4D0E13]' : 'text-[#5e5460]'}`} />
+                              <Heart className={`w-3.5 h-3.5 ${liked ? 'fill-[#4D0E13] dark:fill-[#E8C5C0] text-[#4D0E13] dark:text-[#E8C5C0]' : 'text-[#5e5460] dark:text-[#C8B5B2]'}`} />
                             </button>
                           )}
 
@@ -312,14 +312,14 @@ export const OccasionSection: React.FC<OccasionSectionProps> = ({
                         </div>
 
                         <div className="p-3.5">
-                          <div className="flex items-center justify-between text-[10px] text-[#5e5460] font-semibold uppercase tracking-wider mb-1">
+                          <div className="flex items-center justify-between text-[10px] text-[#5e5460] dark:text-[#C8B5B2] font-semibold uppercase tracking-wider mb-1">
                             <span className="truncate">{product.brand}</span>
                             <span>{colorHarmony.harmonyName.split(' ')[0]}</span>
                           </div>
-                          <h4 className="font-serif text-sm font-bold text-[#2D1517] line-clamp-1 group-hover:text-[#4D0E13] transition-colors">
+                          <h4 className="font-serif text-sm font-bold text-[#2D1517] dark:text-[#F5ECE4] line-clamp-1 group-hover:text-[#4D0E13] dark:group-hover:text-[#E8C5C0] transition-colors">
                             {product.name}
                           </h4>
-                          <p className="text-[11px] text-[#5e5460] line-clamp-1 mt-0.5">
+                          <p className="text-[11px] text-[#5e5460] dark:text-[#C8B5B2] line-clamp-1 mt-0.5">
                             {product.fabric} · {product.fit}
                           </p>
                         </div>
@@ -328,12 +328,12 @@ export const OccasionSection: React.FC<OccasionSectionProps> = ({
                       <div className="p-3.5 pt-2 border-t border-[#C8A49F]/20 flex items-center justify-between gap-2">
                         <div>
                           <div className="flex items-baseline gap-1">
-                            <span className="font-serif text-sm font-bold text-[#4D0E13] font-mono">
+                            <span className="font-serif text-sm font-bold text-[#4D0E13] dark:text-[#E8C5C0] font-mono">
                               ₹{product.rentalPrice4Days.toLocaleString()}
                             </span>
-                            <span className="text-[10px] text-[#5e5460]">/ 4 days</span>
+                            <span className="text-[10px] text-[#5e5460] dark:text-[#C8B5B2]">/ 4 days</span>
                           </div>
-                          <span className="text-[9px] text-[#5e5460] line-through block">
+                          <span className="text-[9px] text-[#5e5460] dark:text-[#C8B5B2] line-through block">
                             Retail ₹{product.retailPrice.toLocaleString()}
                           </span>
                         </div>
@@ -343,7 +343,7 @@ export const OccasionSection: React.FC<OccasionSectionProps> = ({
                             e.stopPropagation();
                             handleQuickAdd(product);
                           }}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#4D0E13] text-white text-[11px] font-semibold hover:bg-[#38090d] transition-colors cursor-pointer shadow-xs"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#4D0E13] dark:bg-[#6A1A21] text-white text-[11px] font-semibold hover:bg-[#38090d] dark:hover:bg-[#7D2129] transition-colors cursor-pointer shadow-xs"
                         >
                           <ShoppingBag className="w-3 h-3 text-[#C8A49F]" />
                           <span>Rent</span>
@@ -354,11 +354,11 @@ export const OccasionSection: React.FC<OccasionSectionProps> = ({
                 })}
               </div>
             ) : (
-              <div className="py-8 text-center text-[#5e5460]">
+              <div className="py-8 text-center text-[#5e5460] dark:text-[#C8B5B2]">
                 <p className="text-sm font-semibold">No outfits found matching this occasion.</p>
                 <button
                   onClick={() => onSelectOccasion(null)}
-                  className="mt-2 text-xs font-bold text-[#4D0E13] underline cursor-pointer"
+                  className="mt-2 text-xs font-bold text-[#4D0E13] dark:text-[#E8C5C0] underline cursor-pointer"
                 >
                   Choose another occasion
                 </button>

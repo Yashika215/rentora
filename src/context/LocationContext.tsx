@@ -92,9 +92,9 @@ export const LocationProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     // Refresh live availability for the new city
     fetchAvailability(safeLoc.city, safeLoc.pincode);
 
-    // Also sync to authenticated user profile if token exists
+    // Also sync to authenticated user profile if server session token exists
     const token = localStorage.getItem('rentora_auth_token');
-    if (token) {
+    if (token && !token.startsWith('token-demo-')) {
       fetch('/api/auth/profile', {
         method: 'PUT',
         headers: {

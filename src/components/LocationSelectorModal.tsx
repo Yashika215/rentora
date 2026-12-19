@@ -194,11 +194,11 @@ export const LocationSelectorModal: React.FC<LocationSelectorModalProps> = ({ is
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs animate-fadeIn overflow-y-auto">
       <div 
-        className="relative w-full max-w-2xl bg-[#FFF6F0] rounded-3xl shadow-2xl border border-[#D99BAE]/60 max-h-[90vh] flex flex-col my-auto"
+        className="relative w-full max-w-2xl bg-[#FFF6F0] dark:bg-[#1E1215] rounded-3xl shadow-2xl border border-[#D99BAE]/60 dark:border-[#C8A49F]/30 max-h-[90vh] flex flex-col my-auto transition-colors duration-300"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header - Deep Plum & Dusty Rose Theme */}
-        <div className="px-3.5 sm:px-5 py-3.5 sm:py-4 bg-[#54243E] text-white border-b border-[#D99BAE]/30 flex items-center justify-between">
+        <div className="px-3.5 sm:px-5 py-3.5 sm:py-4 bg-[#54243E] dark:bg-[#2A141D] text-white border-b border-[#D99BAE]/30 flex items-center justify-between rounded-t-3xl">
           <div className="flex items-center gap-2.5 sm:gap-3">
             <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 text-[#D99BAE] border border-[#D99BAE]/40 flex items-center justify-center shadow-xs shrink-0">
               <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-[#D99BAE]" />
@@ -228,28 +228,28 @@ export const LocationSelectorModal: React.FC<LocationSelectorModalProps> = ({ is
         </div>
 
         {/* Academic Prototype Disclaimer */}
-        <div className="bg-[#D99BAE]/20 px-4 py-2 border-b border-[#D99BAE]/40">
-          <p className="text-[10px] font-bold text-[#54243E] text-center uppercase tracking-wider">
+        <div className="bg-[#D99BAE]/20 dark:bg-[#241418] px-4 py-2 border-b border-[#D99BAE]/40 dark:border-[#C8A49F]/20">
+          <p className="text-[10px] font-bold text-[#54243E] dark:text-[#E8C5C0] text-center uppercase tracking-wider">
             Academic Prototype: This is a demo location-selection feature. No actual delivery is performed.
           </p>
         </div>
 
         {/* Fixed Country & State Badges with GPS Detection */}
-        <div className="px-3.5 sm:px-5 py-2.5 sm:py-3 bg-[#FFF6F0] border-b border-[#D99BAE]/30 flex flex-wrap items-center justify-between gap-2">
+        <div className="px-3.5 sm:px-5 py-2.5 sm:py-3 bg-[#FFF6F0] dark:bg-[#1E1215] border-b border-[#D99BAE]/30 dark:border-[#C8A49F]/20 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-xs">
-            <span className="text-[#54243E] font-medium">Service Region:</span>
+            <span className="text-[#54243E] dark:text-[#E8C5C0] font-medium">Service Region:</span>
             
             {/* Fixed Country Badge */}
-            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white border border-[#D99BAE] text-[#54243E] font-bold text-xs shadow-xs">
+            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white dark:bg-[#28171B] border border-[#D99BAE] dark:border-[#C8A49F]/30 text-[#54243E] dark:text-[#F5ECE4] font-bold text-xs shadow-xs">
               <span>🇮🇳</span>
               <span>India</span>
-              <span className="text-[10px] text-[#54243E]/60 font-normal">(Fixed)</span>
+              <span className="text-[10px] text-[#54243E]/60 dark:text-[#C8B5B2] font-normal">(Fixed)</span>
             </span>
 
             <span className="text-[#D99BAE] font-bold">→</span>
 
             {/* Fixed State Badge */}
-            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#54243E] text-[#FFF6F0] font-bold text-xs shadow-xs">
+            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#54243E] dark:bg-[#6A1A21] text-[#FFF6F0] font-bold text-xs shadow-xs">
               <span>📍</span>
               <span>Gujarat</span>
               <span className="text-[10px] text-[#D99BAE] font-normal">(Fixed)</span>
@@ -260,113 +260,113 @@ export const LocationSelectorModal: React.FC<LocationSelectorModalProps> = ({ is
           <button
             onClick={handleDetectGPS}
             disabled={isDetecting}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white hover:bg-[#FFF6F0] border border-[#D99BAE] text-[#54243E] hover:border-[#54243E] text-xs font-semibold transition-all cursor-pointer shadow-xs disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white dark:bg-[#28171B] hover:bg-[#FFF6F0] dark:hover:bg-[#321D22] border border-[#D99BAE] dark:border-[#C8A49F]/30 text-[#54243E] dark:text-[#F5ECE4] hover:border-[#54243E] dark:hover:border-[#E8C5C0] text-xs font-semibold transition-all cursor-pointer shadow-xs disabled:opacity-60"
             title="Auto-detect current location in Gujarat"
           >
-            <Navigation className={`w-3.5 h-3.5 text-[#54243E] ${isDetecting ? 'animate-spin' : ''}`} />
+            <Navigation className={`w-3.5 h-3.5 text-[#54243E] dark:text-[#E8C5C0] ${isDetecting ? 'animate-spin' : ''}`} />
             <span>{isDetecting ? 'Detecting...' : 'Detect Gujarat GPS'}</span>
           </button>
         </div>
 
         {/* GPS Notice Toast */}
         {geoNotice && (
-          <div className="px-5 py-2 bg-amber-50 border-b border-amber-200 text-amber-900 text-xs flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 text-amber-700 shrink-0" />
+          <div className="px-5 py-2 bg-amber-50 dark:bg-amber-950/50 border-b border-amber-200 dark:border-amber-800/50 text-amber-900 dark:text-amber-200 text-xs flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0" />
             <span>{geoNotice}</span>
           </div>
         )}
 
         {/* Feature: Live Local Rental Availability & Delivery Times Card for Selected City */}
-        <div className="p-3 sm:p-4 bg-gradient-to-br from-white via-[#FFF6F0] to-[#fdeef2] border-b border-[#D99BAE]/40">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2.5 border-b border-[#D99BAE]/25">
+        <div className="p-3 sm:p-4 bg-gradient-to-br from-white via-[#FFF6F0] to-[#fdeef2] dark:from-[#1E1215] dark:via-[#1A0F12] dark:to-[#241418] border-b border-[#D99BAE]/40 dark:border-[#C8A49F]/20">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2.5 border-b border-[#D99BAE]/25 dark:border-[#C8A49F]/20">
             <div className="flex items-center gap-2">
               <span className="text-base sm:text-lg">⚡</span>
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h4 className="font-serif text-sm sm:text-base font-bold text-[#54243E]">
+                  <h4 className="font-serif text-sm sm:text-base font-bold text-[#54243E] dark:text-[#F5ECE4]">
                     {selectedCityName} Rental Availability & Delivery Times
                   </h4>
                   {isLoadingAvailability && (
-                    <span className="inline-flex items-center gap-1 text-[10px] text-[#54243E] font-semibold animate-pulse">
+                    <span className="inline-flex items-center gap-1 text-[10px] text-[#54243E] dark:text-[#E8C5C0] font-semibold animate-pulse">
                       <RefreshCw className="w-3 h-3 animate-spin" />
                       Fetching live status...
                     </span>
                   )}
                 </div>
-                <p className="text-[11px] text-[#54243E]/80">
+                <p className="text-[11px] text-[#54243E]/80 dark:text-[#C8B5B2]">
                   {previewData?.deliverySpeed || 'Express 24h'} • Courier: {(previewData?.courierPartner || 'BlueDart').split('(')[0]}
                 </p>
               </div>
             </div>
 
-            <span className="self-start sm:self-center text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
+            <span className="self-start sm:self-center text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700/60">
               {previewData?.availabilityPercentage || 100}% Wardrobe In-Stock
             </span>
           </div>
 
           {/* Key Metrics Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2.5 text-left">
-            <div className="p-2 sm:p-2.5 rounded-xl bg-white border border-[#D99BAE]/40 shadow-xs">
-              <div className="flex items-center gap-1 text-[10px] font-bold text-[#54243E] uppercase tracking-wider mb-1">
-                <Clock className="w-3 h-3 text-[#54243E]" />
+            <div className="p-2 sm:p-2.5 rounded-xl bg-white dark:bg-[#241418] border border-[#D99BAE]/40 dark:border-[#C8A49F]/25 shadow-xs">
+              <div className="flex items-center gap-1 text-[10px] font-bold text-[#54243E] dark:text-[#E8C5C0] uppercase tracking-wider mb-1">
+                <Clock className="w-3 h-3 text-[#54243E] dark:text-[#E8C5C0]" />
                 <span>Est. Delivery</span>
               </div>
-              <p className="text-xs font-bold text-[#54243E] leading-tight">
+              <p className="text-xs font-bold text-[#54243E] dark:text-[#F5ECE4] leading-tight">
                 {previewData?.estimatedDeliveryDate ? previewData.estimatedDeliveryDate.split('by')[0] : 'Tomorrow'}
               </p>
-              <span className="text-[10px] text-emerald-700 font-medium block mt-0.5">
+              <span className="text-[10px] text-emerald-700 dark:text-emerald-400 font-medium block mt-0.5">
                 {previewData?.estimatedDeliveryDate?.includes('by')
                   ? `by ${previewData.estimatedDeliveryDate.split('by')[1]}`
                   : 'by 2:00 PM'}
               </span>
             </div>
 
-            <div className="p-2 sm:p-2.5 rounded-xl bg-white border border-[#D99BAE]/40 shadow-xs">
-              <div className="flex items-center gap-1 text-[10px] font-bold text-[#54243E] uppercase tracking-wider mb-1">
-                <PackageCheck className="w-3 h-3 text-[#54243E]" />
+            <div className="p-2 sm:p-2.5 rounded-xl bg-white dark:bg-[#241418] border border-[#D99BAE]/40 dark:border-[#C8A49F]/25 shadow-xs">
+              <div className="flex items-center gap-1 text-[10px] font-bold text-[#54243E] dark:text-[#E8C5C0] uppercase tracking-wider mb-1">
+                <PackageCheck className="w-3 h-3 text-[#54243E] dark:text-[#E8C5C0]" />
                 <span>In-Stock Fit</span>
               </div>
-              <p className="text-xs font-bold text-[#54243E] leading-tight">
+              <p className="text-xs font-bold text-[#54243E] dark:text-[#F5ECE4] leading-tight">
                 {previewData?.availableOutfitsCount || 32} of {previewData?.totalOutfitsCount || 32} Looks
               </p>
-              <div className="w-full bg-gray-200 h-1.5 rounded-full mt-1.5 overflow-hidden">
+              <div className="w-full bg-gray-200 dark:bg-[#3A2229] h-1.5 rounded-full mt-1.5 overflow-hidden">
                 <div 
-                  className="bg-[#54243E] h-full rounded-full transition-all duration-500"
+                  className="bg-[#54243E] dark:bg-[#D99BAE] h-full rounded-full transition-all duration-500"
                   style={{ width: `${previewData?.availabilityPercentage || 100}%` }}
                 />
               </div>
             </div>
 
-            <div className="p-2 sm:p-2.5 rounded-xl bg-white border border-[#D99BAE]/40 shadow-xs">
-              <div className="flex items-center gap-1 text-[10px] font-bold text-[#54243E] uppercase tracking-wider mb-1">
-                <CalendarCheck className="w-3 h-3 text-[#54243E]" />
+            <div className="p-2 sm:p-2.5 rounded-xl bg-white dark:bg-[#241418] border border-[#D99BAE]/40 dark:border-[#C8A49F]/25 shadow-xs">
+              <div className="flex items-center gap-1 text-[10px] font-bold text-[#54243E] dark:text-[#E8C5C0] uppercase tracking-wider mb-1">
+                <CalendarCheck className="w-3 h-3 text-[#54243E] dark:text-[#E8C5C0]" />
                 <span>Order Cutoff</span>
               </div>
-              <p className="text-xs font-bold text-[#54243E] leading-tight">
+              <p className="text-xs font-bold text-[#54243E] dark:text-[#F5ECE4] leading-tight">
                 Same-Day
               </p>
-              <span className="text-[10px] text-[#54243E]/70 block mt-0.5 truncate" title={previewData?.orderCutoffTime}>
+              <span className="text-[10px] text-[#54243E]/70 dark:text-[#C8B5B2] block mt-0.5 truncate" title={previewData?.orderCutoffTime}>
                 {previewData?.orderCutoffTime ? previewData.orderCutoffTime.split('for')[0] : 'Order today'}
               </span>
             </div>
 
-            <div className="p-2 sm:p-2.5 rounded-xl bg-white border border-[#D99BAE]/40 shadow-xs">
-              <div className="flex items-center gap-1 text-[10px] font-bold text-[#54243E] uppercase tracking-wider mb-1">
-                <ShieldCheck className="w-3 h-3 text-emerald-600" />
+            <div className="p-2 sm:p-2.5 rounded-xl bg-white dark:bg-[#241418] border border-[#D99BAE]/40 dark:border-[#C8A49F]/25 shadow-xs">
+              <div className="flex items-center gap-1 text-[10px] font-bold text-[#54243E] dark:text-[#E8C5C0] uppercase tracking-wider mb-1">
+                <ShieldCheck className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                 <span>Return Pickup</span>
               </div>
-              <p className="text-xs font-bold text-emerald-700 leading-tight">
+              <p className="text-xs font-bold text-emerald-700 dark:text-emerald-400 leading-tight">
                 100% Free
               </p>
-              <span className="text-[10px] text-[#54243E]/70 block mt-0.5">
+              <span className="text-[10px] text-[#54243E]/70 dark:text-[#C8B5B2] block mt-0.5">
                 Contactless Doorstep
               </span>
             </div>
           </div>
 
           {/* Quick PIN Code Check Tool */}
-          <form onSubmit={handleCheckPincode} className="mt-2.5 pt-2 border-t border-[#D99BAE]/20 flex flex-col sm:flex-row items-center gap-2">
-            <span className="text-[11px] font-semibold text-[#54243E] whitespace-nowrap self-start sm:self-center">
+          <form onSubmit={handleCheckPincode} className="mt-2.5 pt-2 border-t border-[#D99BAE]/20 dark:border-[#C8A49F]/20 flex flex-col sm:flex-row items-center gap-2">
+            <span className="text-[11px] font-semibold text-[#54243E] dark:text-[#E8C5C0] whitespace-nowrap self-start sm:self-center">
               Check PIN Code:
             </span>
             <div className="flex-1 w-full flex items-center gap-1.5">
@@ -379,12 +379,12 @@ export const LocationSelectorModal: React.FC<LocationSelectorModalProps> = ({ is
                   setPincodeStatus(null);
                 }}
                 placeholder="Enter 6-digit Gujarat PIN (e.g. 380054, 395007)..."
-                className="flex-1 px-3 py-1.5 bg-white border border-[#D99BAE] rounded-xl text-xs text-[#54243E] placeholder-[#54243E]/40 focus:outline-none focus:ring-1 focus:ring-[#54243E]"
+                className="flex-1 px-3 py-1.5 bg-white dark:bg-[#28171B] border border-[#D99BAE] dark:border-[#C8A49F]/30 rounded-xl text-xs text-[#54243E] dark:text-[#F5ECE4] placeholder-[#54243E]/40 dark:placeholder-[#C8B5B2]/60 focus:outline-none focus:ring-1 focus:ring-[#54243E] dark:focus:ring-[#E8C5C0]"
               />
               <button
                 type="submit"
                 disabled={isLoadingAvailability}
-                className="px-3.5 py-1.5 bg-[#54243E] text-white rounded-xl text-xs font-semibold hover:bg-[#3d182b] transition-colors cursor-pointer shrink-0 disabled:opacity-50"
+                className="px-3.5 py-1.5 bg-[#54243E] dark:bg-[#6A1A21] text-white rounded-xl text-xs font-semibold hover:bg-[#3d182b] dark:hover:bg-[#7D2129] transition-colors cursor-pointer shrink-0 disabled:opacity-50"
               >
                 Verify PIN
               </button>
@@ -395,13 +395,13 @@ export const LocationSelectorModal: React.FC<LocationSelectorModalProps> = ({ is
           {pincodeStatus && (
             <div className={`mt-2 p-2 rounded-xl text-xs flex items-center gap-1.5 ${
               pincodeStatus.type === 'success' 
-                ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' 
-                : 'bg-rose-50 text-rose-800 border border-rose-200'
+                ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-700/50' 
+                : 'bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-700/50'
             }`}>
               {pincodeStatus.type === 'success' ? (
-                <Check className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
               ) : (
-                <AlertCircle className="w-3.5 h-3.5 text-rose-700 shrink-0" />
+                <AlertCircle className="w-3.5 h-3.5 text-rose-700 dark:text-rose-400 shrink-0" />
               )}
               <span>{pincodeStatus.message}</span>
             </div>
@@ -409,8 +409,8 @@ export const LocationSelectorModal: React.FC<LocationSelectorModalProps> = ({ is
         </div>
 
         {/* City Selection Dropdown Area */}
-        <div className="px-3.5 sm:px-5 py-4 bg-[#FFF6F0] border-b border-[#D99BAE]/30">
-          <label className="text-[10px] font-bold text-[#54243E] uppercase tracking-wider block mb-2">
+        <div className="px-3.5 sm:px-5 py-4 bg-[#FFF6F0] dark:bg-[#1E1215] border-b border-[#D99BAE]/30 dark:border-[#C8A49F]/20">
+          <label className="text-[10px] font-bold text-[#54243E] dark:text-[#E8C5C0] uppercase tracking-wider block mb-2">
             Select Your Gujarat City *
           </label>
           <div className="relative">
@@ -420,7 +420,7 @@ export const LocationSelectorModal: React.FC<LocationSelectorModalProps> = ({ is
                 const city = GUJARAT_CITIES.find(c => c.name === e.target.value);
                 if (city) handleSelectCity(city);
               }}
-              className="w-full px-4 py-2.5 rounded-2xl border border-[#D99BAE] bg-white text-xs text-[#54243E] focus:outline-none focus:ring-1 focus:ring-[#54243E] transition-all appearance-none cursor-pointer"
+              className="w-full px-4 py-2.5 rounded-2xl border border-[#D99BAE] dark:border-[#C8A49F]/30 bg-white dark:bg-[#28171B] text-xs text-[#54243E] dark:text-[#F5ECE4] focus:outline-none focus:ring-1 focus:ring-[#54243E] dark:focus:ring-[#E8C5C0] transition-all appearance-none cursor-pointer"
             >
               <option value="">-- Choose a City --</option>
               {GUJARAT_CITIES.map((city) => (
@@ -429,12 +429,12 @@ export const LocationSelectorModal: React.FC<LocationSelectorModalProps> = ({ is
                 </option>
               ))}
             </select>
-            <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#54243E]">
+            <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#54243E] dark:text-[#E8C5C0]">
               <ArrowRight className="w-4 h-4 rotate-90" />
             </div>
           </div>
           {!selectedCityName && (
-            <p className="text-[10px] text-[#54243E]/60 mt-1.5 flex items-center gap-1">
+            <p className="text-[10px] text-[#54243E]/60 dark:text-[#C8B5B2] mt-1.5 flex items-center gap-1">
               <AlertCircle className="w-3 h-3" />
               <span>Please select a city to continue.</span>
             </p>
@@ -442,8 +442,8 @@ export const LocationSelectorModal: React.FC<LocationSelectorModalProps> = ({ is
         </div>
 
         {/* Delivery Hub Selection Dropdown */}
-        <div className="px-3.5 sm:px-5 py-3 bg-[#fdf2f0] border-t border-[#D99BAE]/30">
-          <label className="text-[10px] font-bold text-[#54243E] uppercase tracking-wider block mb-2">
+        <div className="px-3.5 sm:px-5 py-3 bg-[#fdf2f0] dark:bg-[#1A0F12] border-t border-[#D99BAE]/30 dark:border-[#C8A49F]/20">
+          <label className="text-[10px] font-bold text-[#54243E] dark:text-[#E8C5C0] uppercase tracking-wider block mb-2">
             Select Preferred Delivery Hub *
           </label>
           <div className="relative">
@@ -451,8 +451,8 @@ export const LocationSelectorModal: React.FC<LocationSelectorModalProps> = ({ is
               value={selectedHub}
               onChange={(e) => setSelectedHub(e.target.value)}
               disabled={!selectedCityName}
-              className={`w-full px-4 py-2.5 rounded-2xl border bg-white text-xs text-[#54243E] focus:outline-none focus:ring-1 focus:ring-[#54243E] transition-all appearance-none cursor-pointer ${
-                !selectedCityName ? 'opacity-50 cursor-not-allowed border-gray-200' : 'border-[#D99BAE]'
+              className={`w-full px-4 py-2.5 rounded-2xl border bg-white dark:bg-[#28171B] text-xs text-[#54243E] dark:text-[#F5ECE4] focus:outline-none focus:ring-1 focus:ring-[#54243E] dark:focus:ring-[#E8C5C0] transition-all appearance-none cursor-pointer ${
+                !selectedCityName ? 'opacity-50 cursor-not-allowed border-gray-200 dark:border-[#C8A49F]/15' : 'border-[#D99BAE] dark:border-[#C8A49F]/30'
               }`}
             >
               <option value="">-- Choose a Hub --</option>
@@ -463,18 +463,18 @@ export const LocationSelectorModal: React.FC<LocationSelectorModalProps> = ({ is
                 <option value="Standard Courier">Standard Courier Dispatch (No Local Hub)</option>
               )}
             </select>
-            <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#54243E]">
+            <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#54243E] dark:text-[#E8C5C0]">
               <ArrowRight className="w-4 h-4 rotate-90" />
             </div>
           </div>
           {!selectedCityName && (
-            <p className="text-[10px] text-[#54243E]/60 mt-1.5 flex items-center gap-1">
+            <p className="text-[10px] text-[#54243E]/60 dark:text-[#C8B5B2] mt-1.5 flex items-center gap-1">
               <AlertCircle className="w-3 h-3" />
               <span>Select a city above to see available delivery hubs.</span>
             </p>
           )}
           {selectedCityName && (!DELIVERY_HUBS[selectedCityName] || DELIVERY_HUBS[selectedCityName].length === 0) && (
-            <p className="text-[10px] text-amber-700 mt-1.5 flex items-center gap-1">
+            <p className="text-[10px] text-amber-700 dark:text-amber-400 mt-1.5 flex items-center gap-1">
               <AlertCircle className="w-3 h-3" />
               <span>No dedicated RENTORA hubs in this city yet. Standard express courier will be used.</span>
             </p>
@@ -482,26 +482,26 @@ export const LocationSelectorModal: React.FC<LocationSelectorModalProps> = ({ is
         </div>
 
         {/* Modal Bottom Confirmation Bar */}
-        <div className="p-3.5 sm:p-4 bg-white border-t border-[#D99BAE]/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div className="p-3.5 sm:p-4 bg-white dark:bg-[#241418] border-t border-[#D99BAE]/30 dark:border-[#C8A49F]/20 rounded-b-3xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-700/50 text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0">
               <Truck className="w-4 h-4" />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-bold text-xs text-[#54243E]">
+                <span className="font-bold text-xs text-[#54243E] dark:text-[#F5ECE4]">
                   📍 {selectedCityName || 'Select City'}, Gujarat
                 </span>
                 {selectedHub && (
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#54243E] text-white">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#54243E] dark:bg-[#6A1A21] text-white">
                     Hub: {selectedHub}
                   </span>
                 )}
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-700/50">
                   {previewData?.deliverySpeed ? previewData.deliverySpeed.split('(')[0] : 'Express 24h'}
                 </span>
               </div>
-              <p className="text-[11px] text-[#54243E]/70 mt-0.5">
+              <p className="text-[11px] text-[#54243E]/70 dark:text-[#C8B5B2] mt-0.5">
                 {selectedCityName ? (previewData?.estimatedDeliveryDate || 'Tomorrow') : 'Select a city for delivery estimate'} • {previewData?.notes || 'Gujarat express hub active'}
               </p>
             </div>
@@ -511,7 +511,7 @@ export const LocationSelectorModal: React.FC<LocationSelectorModalProps> = ({ is
             <button
               type="button"
               onClick={handleResetSelections}
-              className="px-4 py-2 rounded-full border border-gray-300 text-xs font-semibold text-gray-500 hover:bg-gray-50 cursor-pointer flex items-center gap-1.5"
+              className="px-4 py-2 rounded-full border border-gray-300 dark:border-[#C8A49F]/30 text-xs font-semibold text-gray-500 dark:text-[#C8B5B2] hover:bg-gray-50 dark:hover:bg-[#2D1A1E] cursor-pointer flex items-center gap-1.5"
             >
               <RefreshCw className="w-3 h-3" />
               <span>Reset</span>
@@ -520,7 +520,7 @@ export const LocationSelectorModal: React.FC<LocationSelectorModalProps> = ({ is
               type="button"
               onClick={handleConfirmLocation}
               disabled={!selectedCityName}
-              className={`px-5 py-2 rounded-full bg-[#54243E] text-[#FFF6F0] hover:bg-[#3d182b] text-xs font-bold shadow-md hover:shadow-lg transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`px-5 py-2 rounded-full bg-[#54243E] dark:bg-[#6A1A21] text-[#FFF6F0] hover:bg-[#3d182b] dark:hover:bg-[#7D2129] text-xs font-bold shadow-md hover:shadow-lg transition-all cursor-pointer flex items-center gap-1.5 ${
                 !selectedCityName ? 'opacity-50 cursor-not-allowed' : ''
               }`}
             >

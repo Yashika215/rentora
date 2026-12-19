@@ -344,29 +344,29 @@ export const CompleteLookModal: React.FC<CompleteLookModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 dark:bg-black/75 backdrop-blur-xs animate-fadeIn">
       <div
-        className="relative w-full max-w-3xl bg-white rounded-3xl overflow-hidden shadow-2xl border border-[#C8A49F]/40 max-h-[92vh] flex flex-col"
+        className="relative w-full max-w-3xl bg-white dark:bg-[#1E1215] rounded-3xl overflow-hidden shadow-2xl border border-[#C8A49F]/40 dark:border-[#C8A49F]/30 max-h-[92vh] flex flex-col text-[#2D1517] dark:text-[#F5ECE4]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="p-4 sm:p-6 bg-gradient-to-r from-[#EEE4DA] via-[#FDFBF7] to-[#EEE4DA] border-b border-[#C8A49F]/30 flex items-center justify-between">
+        <div className="p-4 sm:p-6 bg-gradient-to-r from-[#EEE4DA] via-[#FDFBF7] to-[#EEE4DA] dark:from-[#241418] dark:via-[#1E1215] dark:to-[#241418] border-b border-[#C8A49F]/30 dark:border-[#C8A49F]/20 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#4D0E13] text-[#C8A49F] flex items-center justify-center shrink-0 shadow-sm">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#4D0E13] dark:bg-[#6A1A21] text-[#C8A49F] flex items-center justify-center shrink-0 shadow-sm">
               <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div>
-              <span className="text-[10px] uppercase font-bold tracking-wider text-[#4D0E13] block">
+              <span className="text-[10px] uppercase font-bold tracking-wider text-[#4D0E13] dark:text-[#E8C5C0] block">
                 RENTORA Coordinated Suite
               </span>
-              <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#2D1517]">
+              <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#2D1517] dark:text-[#F5ECE4]">
                 Complete Your Look
               </h2>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-full hover:bg-white/80 text-[#2D1517] transition-colors cursor-pointer shrink-0"
+            className="p-2 rounded-full hover:bg-white/80 dark:hover:bg-[#28171B] text-[#2D1517] dark:text-[#F5ECE4] transition-colors cursor-pointer shrink-0"
             aria-label="Close Complete Look Modal"
           >
             <X className="w-5 h-5" />
@@ -376,12 +376,12 @@ export const CompleteLookModal: React.FC<CompleteLookModalProps> = ({
         {/* Modal Body */}
         <div className="p-4 sm:p-6 overflow-y-auto space-y-5 sm:space-y-6">
           {/* Base Outfit Review Box */}
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-[#EEE4DA]/70 border border-[#C8A49F]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-[#EEE4DA]/70 dark:bg-[#241418] border border-[#C8A49F]/30 dark:border-[#C8A49F]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <img
                 src={getImage(`product-${product.id}`, product.images[0])}
                 alt={product.name}
-                className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl object-contain p-1 border border-[#C8A49F]/30 bg-white shrink-0 shadow-xs"
+                className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl object-contain p-1 border border-[#C8A49F]/30 dark:border-[#C8A49F]/25 bg-white dark:bg-[#28171B] shrink-0 shadow-xs"
                 loading="lazy"
                 referrerPolicy="no-referrer"
               />
@@ -391,26 +391,26 @@ export const CompleteLookModal: React.FC<CompleteLookModalProps> = ({
                     Anchor Piece ({product.category === 'him' ? 'For Him' : 'For Her'})
                   </span>
                   {baseColorHarmony && (
-                    <span className="text-[10px] font-semibold text-[#4D0E13] px-2 py-0.2 rounded-full bg-white/80 border border-[#C8A49F]/20">
+                    <span className="text-[10px] font-semibold text-[#4D0E13] dark:text-[#E8C5C0] px-2 py-0.2 rounded-full bg-white/80 dark:bg-[#1E1215] border border-[#C8A49F]/20">
                       {baseColorHarmony.harmonyName}
                     </span>
                   )}
                 </div>
-                <h4 className="font-serif text-sm sm:text-base font-bold text-[#2D1517] truncate">
+                <h4 className="font-serif text-sm sm:text-base font-bold text-[#2D1517] dark:text-[#F5ECE4] truncate">
                   {product.name}
                 </h4>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-xs font-mono font-bold text-[#4D0E13]">
+                  <span className="text-xs font-mono font-bold text-[#4D0E13] dark:text-[#E8C5C0]">
                     ₹{product.rentalPrice4Days.toLocaleString()} / 4 days
                   </span>
-                  <span className="text-[10px] text-[#5e5460]">
+                  <span className="text-[10px] text-[#5e5460] dark:text-[#C8B5B2]">
                     (Retail: ₹{product.retailPrice.toLocaleString()})
                   </span>
                 </div>
               </div>
             </div>
 
-            <label className="flex items-center gap-2 cursor-pointer text-xs font-medium text-[#4D0E13] shrink-0 bg-white px-3 py-1.5 rounded-xl border border-[#C8A49F]/30">
+            <label className="flex items-center gap-2 cursor-pointer text-xs font-medium text-[#4D0E13] dark:text-[#E8C5C0] shrink-0 bg-white dark:bg-[#1E1215] px-3 py-1.5 rounded-xl border border-[#C8A49F]/30 dark:border-[#C8A49F]/25">
               <input
                 type="checkbox"
                 checked={includeBaseOutfit}
@@ -424,10 +424,10 @@ export const CompleteLookModal: React.FC<CompleteLookModalProps> = ({
           {/* Coordinated Accessories Section */}
           <div>
             <div className="mb-3">
-              <h3 className="font-serif text-base sm:text-lg font-bold text-[#2D1517]">
+              <h3 className="font-serif text-base sm:text-lg font-bold text-[#2D1517] dark:text-[#F5ECE4]">
                 Curated Complementary Pieces ({product.category === 'him' ? 'For Him' : 'For Her'})
               </h3>
-              <p className="text-xs text-[#5e5460] mt-0.5">
+              <p className="text-xs text-[#5e5460] dark:text-[#C8B5B2] mt-0.5">
                 Harmonized with {product.name}'s {baseColorHarmony?.harmonyName || 'palette'} and occasion silhouette.
               </p>
             </div>
@@ -445,58 +445,58 @@ export const CompleteLookModal: React.FC<CompleteLookModalProps> = ({
                       onClick={() => toggleAccessory(acc.id)}
                       className={`p-3.5 rounded-2xl border flex flex-col justify-between gap-2.5 cursor-pointer transition-all duration-200 ${
                         isChecked
-                          ? 'bg-[#EEE4DA]/60 border-[#4D0E13] shadow-sm'
-                          : 'bg-white border-[#C8A49F]/30 hover:border-[#4D0E13]/40'
+                          ? 'bg-[#EEE4DA]/60 dark:bg-[#28171B] border-[#4D0E13] dark:border-[#C8A49F] shadow-sm'
+                          : 'bg-white dark:bg-[#241418] border-[#C8A49F]/30 dark:border-[#C8A49F]/20 hover:border-[#4D0E13]/40 dark:hover:border-[#C8A49F]/50'
                       }`}
                     >
                       <div className="flex items-start gap-3">
                         <img
                           src={accImg}
                           alt={acc.name}
-                          className="w-14 h-14 rounded-xl object-contain p-1 bg-white shrink-0 border border-[#C8A49F]/30 shadow-xs"
+                          className="w-14 h-14 rounded-xl object-contain p-1 bg-white dark:bg-[#1E1215] shrink-0 border border-[#C8A49F]/30 dark:border-[#C8A49F]/20 shadow-xs"
                           loading="lazy"
                           referrerPolicy="no-referrer"
                         />
 
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center justify-between gap-1 mb-0.5">
-                            <span className="text-[9px] uppercase tracking-wider text-[#5e5460] font-bold block truncate">
+                            <span className="text-[9px] uppercase tracking-wider text-[#5e5460] dark:text-[#C8B5B2] font-bold block truncate">
                               {acc.subCategory}
                             </span>
                             <div className="flex items-center gap-1 shrink-0">
                               <span
-                                className="w-2.5 h-2.5 rounded-full border border-black/15 shadow-inner inline-block"
+                                className="w-2.5 h-2.5 rounded-full border border-black/15 dark:border-white/20 shadow-inner inline-block"
                                 style={{ backgroundColor: accHarmony.primaryColor.hex }}
                                 title={accHarmony.harmonyName}
                               />
-                              <span className="text-[10px] text-[#5e5460] font-medium">
+                              <span className="text-[10px] text-[#5e5460] dark:text-[#C8B5B2] font-medium">
                                 {accHarmony.primaryColor.name}
                               </span>
                             </div>
                           </div>
 
-                          <h5 className="text-xs font-bold text-[#2D1517] line-clamp-1">
+                          <h5 className="text-xs font-bold text-[#2D1517] dark:text-[#F5ECE4] line-clamp-1">
                             {acc.name}
                           </h5>
 
                           <div className="flex items-baseline gap-1.5 mt-0.5">
-                            <span className="text-xs font-mono font-bold text-[#4D0E13]">
+                            <span className="text-xs font-mono font-bold text-[#4D0E13] dark:text-[#E8C5C0]">
                               ₹{acc.rentalPrice4Days}
                             </span>
-                            <span className="text-[10px] text-[#5e5460]">/ 4 days</span>
+                            <span className="text-[10px] text-[#5e5460] dark:text-[#C8B5B2]">/ 4 days</span>
                           </div>
                         </div>
                       </div>
 
                       {/* Styling explanation for why this item complements the outfit */}
-                      <p className="text-[11px] text-[#5e5460] leading-snug italic bg-white/70 p-2 rounded-lg border border-[#C8A49F]/20">
+                      <p className="text-[11px] text-[#5e5460] dark:text-[#C8B5B2] leading-snug italic bg-white/70 dark:bg-[#1E1215] p-2 rounded-lg border border-[#C8A49F]/20 dark:border-[#C8A49F]/15">
                         "{rationale}"
                       </p>
 
                       {/* Card Footer: Checkbox & View Product Button */}
-                      <div className="flex items-center justify-between pt-1 border-t border-[#C8A49F]/20">
+                      <div className="flex items-center justify-between pt-1 border-t border-[#C8A49F]/20 dark:border-[#C8A49F]/15">
                         <label
-                          className="flex items-center gap-1.5 text-[11px] font-semibold text-[#4D0E13] cursor-pointer"
+                          className="flex items-center gap-1.5 text-[11px] font-semibold text-[#4D0E13] dark:text-[#E8C5C0] cursor-pointer"
                           onClick={(e) => e.stopPropagation()}
                         >
                           <input
@@ -516,7 +516,7 @@ export const CompleteLookModal: React.FC<CompleteLookModalProps> = ({
                               onClose();
                               onOpenProductDetail(acc);
                             }}
-                            className="px-2.5 py-1 text-[11px] font-semibold text-[#4D0E13] bg-[#EEE4DA] hover:bg-[#C8A49F]/40 rounded-lg border border-[#C8A49F]/40 transition-colors cursor-pointer"
+                            className="px-2.5 py-1 text-[11px] font-semibold text-[#4D0E13] dark:text-[#E8C5C0] bg-[#EEE4DA] dark:bg-[#1E1215] hover:bg-[#C8A49F]/40 dark:hover:bg-[#2F1B20] rounded-lg border border-[#C8A49F]/40 dark:border-[#C8A49F]/25 transition-colors cursor-pointer"
                           >
                             View Product
                           </button>
@@ -527,11 +527,11 @@ export const CompleteLookModal: React.FC<CompleteLookModalProps> = ({
                 })}
               </div>
             ) : (
-              <div className="py-8 text-center bg-[#EEE4DA]/30 rounded-2xl border border-dashed border-[#C8A49F]/50">
-                <p className="text-sm text-[#5e5460] font-medium">
+              <div className="py-8 text-center bg-[#EEE4DA]/30 dark:bg-[#241418] rounded-2xl border border-dashed border-[#C8A49F]/50 dark:border-[#C8A49F]/30">
+                <p className="text-sm text-[#5e5460] dark:text-[#C8B5B2] font-medium">
                   We couldn’t find matching pieces for this look yet.
                 </p>
-                <p className="text-xs text-[#5e5460]/70 mt-1">
+                <p className="text-xs text-[#5e5460]/70 dark:text-[#C8B5B2]/80 mt-1">
                   Our stylists are continuously curating new companion accessories for this edit.
                 </p>
               </div>
@@ -562,16 +562,16 @@ export const CompleteLookModal: React.FC<CompleteLookModalProps> = ({
         </div>
 
         {/* Footer Actions */}
-        <div className="p-4 sm:p-6 bg-[#EEE4DA] border-t border-[#C8A49F]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
+        <div className="p-4 sm:p-6 bg-[#EEE4DA] dark:bg-[#241418] border-t border-[#C8A49F]/30 dark:border-[#C8A49F]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
           <div>
-            <span className="text-[10px] uppercase font-bold tracking-wider text-[#5e5460] block">
+            <span className="text-[10px] uppercase font-bold tracking-wider text-[#5e5460] dark:text-[#C8B5B2] block">
               Coordinated Suite Total ({selectedIds.length + (includeBaseOutfit ? 1 : 0)} items)
             </span>
             <div className="flex items-baseline gap-1.5">
-              <span className="font-serif text-xl sm:text-2xl font-bold text-[#4D0E13] font-mono">
+              <span className="font-serif text-xl sm:text-2xl font-bold text-[#4D0E13] dark:text-[#E8C5C0] font-mono">
                 ₹{combinedTotal.toLocaleString()}
               </span>
-              <span className="text-xs text-[#5e5460]">/ 4 days rental</span>
+              <span className="text-xs text-[#5e5460] dark:text-[#C8B5B2]">/ 4 days rental</span>
             </div>
           </div>
 
@@ -579,7 +579,7 @@ export const CompleteLookModal: React.FC<CompleteLookModalProps> = ({
             <button
               type="button"
               onClick={() => setIsShareOpen(true)}
-              className="px-3.5 py-2.5 rounded-xl border border-[#C8A49F]/60 bg-white text-[#4D0E13] text-xs font-bold hover:bg-[#EEE4DA] transition-all cursor-pointer shadow-xs inline-flex items-center gap-1.5"
+              className="px-3.5 py-2.5 rounded-xl border border-[#C8A49F]/60 dark:border-[#C8A49F]/40 bg-white dark:bg-[#1E1215] text-[#4D0E13] dark:text-[#E8C5C0] text-xs font-bold hover:bg-[#EEE4DA] dark:hover:bg-[#28171B] transition-all cursor-pointer shadow-xs inline-flex items-center gap-1.5"
               title="Generate a social-media-ready visual summary of this curated look"
             >
               <Share2 className="w-3.5 h-3.5 text-[#C8A49F]" />
@@ -587,14 +587,14 @@ export const CompleteLookModal: React.FC<CompleteLookModalProps> = ({
             </button>
             <button
               onClick={onClose}
-              className="px-4 py-2.5 rounded-xl border border-[#C8A49F]/50 text-xs font-semibold text-[#5e5460] hover:bg-white transition-colors cursor-pointer"
+              className="px-4 py-2.5 rounded-xl border border-[#C8A49F]/50 dark:border-[#C8A49F]/30 text-xs font-semibold text-[#5e5460] dark:text-[#C8B5B2] hover:bg-white dark:hover:bg-[#28171B] transition-colors cursor-pointer"
             >
               Cancel
             </button>
             <button
               onClick={handleAddBundle}
               disabled={combinedTotal === 0}
-              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-[#4D0E13] text-white text-xs font-bold shadow-md hover:bg-[#38090d] transition-all disabled:opacity-50 cursor-pointer"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-[#4D0E13] dark:bg-[#6A1A21] text-white text-xs font-bold shadow-md hover:bg-[#38090d] dark:hover:bg-[#7D2129] transition-all disabled:opacity-50 cursor-pointer"
             >
               <ShoppingBag className="w-4 h-4 text-[#C8A49F]" />
               <span>Add Complete Suite to Bag</span>

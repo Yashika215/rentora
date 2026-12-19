@@ -119,7 +119,12 @@ export const OutfitBuilderSection: React.FC<OutfitBuilderSectionProps> = ({
 
   // Quick swap to next outfit in the active catalogue
   const handleSwapOutfit = () => {
-    if (availableOutfits.length <= 1 || !selectedOutfit) return;
+    if (availableOutfits.length === 0) return;
+    if (!selectedOutfit) {
+      handleSelectOutfit(availableOutfits[0]);
+      return;
+    }
+    if (availableOutfits.length <= 1) return;
     const currentIndex = availableOutfits.findIndex((o) => o.id === selectedOutfit.id);
     const nextIndex = (currentIndex + 1) % availableOutfits.length;
     handleSelectOutfit(availableOutfits[nextIndex]);
@@ -299,20 +304,20 @@ export const OutfitBuilderSection: React.FC<OutfitBuilderSectionProps> = ({
   };
 
   return (
-    <section id="builder" className="py-16 bg-[#FFFDFB] border-b border-[#C8A49F]/20">
+    <section id="builder" className="py-16 bg-[#FFFDFB] dark:bg-[#140B0D] border-b border-[#C8A49F]/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 pb-4 border-b border-[#C8A49F]/30 gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EEE4DA] border border-[#C8A49F]/40 text-[#4D0E13] text-xs font-semibold tracking-wider uppercase mb-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EEE4DA] dark:bg-[#241418] border border-[#C8A49F]/40 dark:border-[#C8A49F]/25 text-[#4D0E13] dark:text-[#E8C5C0] text-xs font-semibold tracking-wider uppercase mb-2">
               <Sparkles className="w-3.5 h-3.5 text-[#C8A49F]" />
               <span>Interactive Wardrobe Styling</span>
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#2D1517] tracking-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#2D1517] dark:text-[#F5ECE4] tracking-tight">
               RENTORA – Smart Outfit Builder
             </h2>
-            <p className="text-xs sm:text-sm text-[#5e5460] mt-1 max-w-xl">
+            <p className="text-xs sm:text-sm text-[#5e5460] dark:text-[#C8B5B2] mt-1 max-w-xl">
               Select an outfit to get matching accessories and rent the complete look.
             </p>
           </div>
@@ -320,7 +325,7 @@ export const OutfitBuilderSection: React.FC<OutfitBuilderSectionProps> = ({
           <div className="flex items-center gap-2">
             <button
               onClick={handleSwapOutfit}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#C8A49F]/60 text-xs font-bold text-[#4D0E13] bg-white hover:bg-[#EEE4DA] transition-all cursor-pointer shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#C8A49F]/60 dark:border-[#C8A49F]/30 text-xs font-bold text-[#4D0E13] dark:text-[#E8C5C0] bg-white dark:bg-[#1E1215] hover:bg-[#EEE4DA] dark:hover:bg-[#28171B] transition-all cursor-pointer shadow-xs"
               title="Cycle to next outfit in catalogue"
             >
               <Repeat className="w-3.5 h-3.5 text-[#C8A49F]" />
@@ -328,7 +333,7 @@ export const OutfitBuilderSection: React.FC<OutfitBuilderSectionProps> = ({
             </button>
             <button
               onClick={handleResetOutfit}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#C8A49F]/60 text-xs font-bold text-[#4D0E13] bg-white hover:bg-[#EEE4DA] transition-all cursor-pointer shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#C8A49F]/60 dark:border-[#C8A49F]/30 text-xs font-bold text-[#4D0E13] dark:text-[#E8C5C0] bg-white dark:bg-[#1E1215] hover:bg-[#EEE4DA] dark:hover:bg-[#28171B] transition-all cursor-pointer shadow-xs"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset Outfit</span>
@@ -337,15 +342,15 @@ export const OutfitBuilderSection: React.FC<OutfitBuilderSectionProps> = ({
         </div>
 
         {/* 1. SELECTION OPTIONS BAR */}
-        <div className="bg-[#FAF5F0] rounded-3xl p-5 sm:p-6 border border-[#C8A49F]/40 mb-10 shadow-xs">
+        <div className="bg-[#FAF5F0] dark:bg-[#1A0F12] rounded-3xl p-5 sm:p-6 border border-[#C8A49F]/40 dark:border-[#C8A49F]/25 mb-10 shadow-xs">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             
             {/* For Selection: Her / Him / Unisex with Smooth Animated Transition */}
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4D0E13] mb-2">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4D0E13] dark:text-[#E8C5C0] mb-2">
                 1. For Preference
               </label>
-              <div className="grid grid-cols-2 gap-1.5 p-1 bg-white rounded-2xl border border-[#C8A49F]/30 relative overflow-hidden">
+              <div className="grid grid-cols-2 gap-1.5 p-1 bg-white dark:bg-[#1E1215] rounded-2xl border border-[#C8A49F]/30 relative overflow-hidden">
                 {(['her', 'him'] as const).map((gender) => (
                   <button
                     key={gender}
@@ -356,8 +361,8 @@ export const OutfitBuilderSection: React.FC<OutfitBuilderSectionProps> = ({
                     }}
                     className={`relative py-2 text-xs font-bold rounded-xl capitalize transition-all duration-300 ease-out cursor-pointer ${
                       selectedFor === gender
-                        ? 'bg-[#4D0E13] text-white shadow-md scale-[1.02]'
-                        : 'text-[#5e5460] hover:text-[#2D1517] hover:bg-[#EEE4DA]/50'
+                        ? 'bg-[#4D0E13] dark:bg-[#6A1A21] text-white shadow-md scale-[1.02]'
+                        : 'text-[#5e5460] dark:text-[#C8B5B2] hover:text-[#2D1517] dark:hover:text-[#F5ECE4] hover:bg-[#EEE4DA]/50 dark:hover:bg-[#28171B]'
                     }`}
                   >
                     <span>{gender === 'her' ? 'Her 🎀' : 'Him 👔'}</span>
@@ -365,19 +370,19 @@ export const OutfitBuilderSection: React.FC<OutfitBuilderSectionProps> = ({
                 ))}
               </div>
               {!selectedFor && (
-                <p className="text-[9px] text-[#4D0E13] mt-1 font-semibold">Choose your preference to continue.</p>
+                <p className="text-[9px] text-[#4D0E13] dark:text-[#E8C5C0] mt-1 font-semibold">Choose your preference to continue.</p>
               )}
             </div>
 
             {/* Occasion Selection */}
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4D0E13] mb-2">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4D0E13] dark:text-[#E8C5C0] mb-2">
                 2. Occasion
               </label>
               <select
                 value={selectedOccasion}
                 onChange={(e) => setSelectedOccasion(e.target.value)}
-                className="w-full py-2.5 px-3.5 rounded-2xl bg-white border border-[#C8A49F]/40 text-xs font-semibold text-[#2D1517] focus:outline-none focus:ring-1 focus:ring-[#4D0E13] cursor-pointer shadow-xs"
+                className="w-full py-2.5 px-3.5 rounded-2xl bg-white dark:bg-[#1E1215] border border-[#C8A49F]/40 dark:border-[#C8A49F]/30 text-xs font-semibold text-[#2D1517] dark:text-[#F5ECE4] focus:outline-none focus:ring-1 focus:ring-[#4D0E13] dark:focus:ring-[#E8C5C0] cursor-pointer shadow-xs"
               >
                 <option value="">All Occasions</option>
                 <option value="Wedding">Wedding (Sangeet & Reception)</option>
@@ -390,14 +395,14 @@ export const OutfitBuilderSection: React.FC<OutfitBuilderSectionProps> = ({
 
             {/* Size (Only available in selected product data) */}
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4D0E13] mb-2">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4D0E13] dark:text-[#E8C5C0] mb-2">
                 3. Size Available
               </label>
               <select
                 disabled={!selectedOutfit}
                 value={selectedSize}
                 onChange={(e) => setSelectedSize(e.target.value)}
-                className="w-full py-2.5 px-3.5 rounded-2xl bg-white border border-[#C8A49F]/40 text-xs font-semibold text-[#2D1517] focus:outline-none focus:ring-1 focus:ring-[#4D0E13] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shadow-xs"
+                className="w-full py-2.5 px-3.5 rounded-2xl bg-white dark:bg-[#1E1215] border border-[#C8A49F]/40 dark:border-[#C8A49F]/30 text-xs font-semibold text-[#2D1517] dark:text-[#F5ECE4] focus:outline-none focus:ring-1 focus:ring-[#4D0E13] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shadow-xs"
               >
                 {!selectedOutfit ? (
                   <option value="">Select an outfit first</option>
@@ -413,18 +418,18 @@ export const OutfitBuilderSection: React.FC<OutfitBuilderSectionProps> = ({
 
             {/* Rental Duration: 2 Days / 4 Days / 7 Days */}
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4D0E13] mb-2">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4D0E13] dark:text-[#E8C5C0] mb-2">
                 4. Rental Duration
               </label>
-              <div className="grid grid-cols-3 gap-1.5 p-1 bg-white rounded-2xl border border-[#C8A49F]/30">
+              <div className="grid grid-cols-3 gap-1.5 p-1 bg-white dark:bg-[#1E1215] rounded-2xl border border-[#C8A49F]/30">
                 {(['2 Days', '4 Days', '7 Days'] as const).map((duration) => (
                   <button
                     key={duration}
                     onClick={() => setRentalDuration(duration)}
                     className={`py-2 text-[11px] font-bold rounded-xl transition-all cursor-pointer ${
                       rentalDuration === duration
-                        ? 'bg-[#4D0E13] text-white shadow-xs'
-                        : 'text-[#5e5460] hover:text-[#2D1517] hover:bg-[#EEE4DA]/50'
+                        ? 'bg-[#4D0E13] dark:bg-[#6A1A21] text-white shadow-xs'
+                        : 'text-[#5e5460] dark:text-[#C8B5B2] hover:text-[#2D1517] dark:hover:text-[#F5ECE4] hover:bg-[#EEE4DA]/50 dark:hover:bg-[#28171B]'
                     }`}
                   >
                     {duration}
@@ -432,7 +437,7 @@ export const OutfitBuilderSection: React.FC<OutfitBuilderSectionProps> = ({
                 ))}
               </div>
               {rentalDuration === '' && (
-                <p className="text-[9px] text-[#4D0E13] mt-1 font-semibold">Choose duration to continue.</p>
+                <p className="text-[9px] text-[#4D0E13] dark:text-[#E8C5C0] mt-1 font-semibold">Choose duration to continue.</p>
               )}
             </div>
 
@@ -443,15 +448,15 @@ export const OutfitBuilderSection: React.FC<OutfitBuilderSectionProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
           
           {/* LEFT: 3. LIVE OUTFIT PREVIEW & 4. FINAL SELECTION SUMMARY (5 cols) */}
-          <div className="lg:col-span-5 bg-[#FAF5F0] rounded-3xl p-5 sm:p-6 border border-[#C8A49F]/40 shadow-md lg:sticky lg:top-24">
+          <div className="lg:col-span-5 bg-[#FAF5F0] dark:bg-[#1A0F12] rounded-3xl p-5 sm:p-6 border border-[#C8A49F]/40 dark:border-[#C8A49F]/25 shadow-md lg:sticky lg:top-24">
             <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#C8A49F]/30">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#4D0E13] flex items-center gap-1.5">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#4D0E13] dark:text-[#E8C5C0] flex items-center gap-1.5">
                 <Layers className="w-4 h-4 text-[#C8A49F]" />
                 <span>See Your Style Come Together</span>
               </span>
               <button
                 onClick={handleSwapOutfit}
-                className="text-[11px] font-bold text-[#4D0E13] underline hover:text-[#2D1517] cursor-pointer flex items-center gap-1"
+                className="text-[11px] font-bold text-[#4D0E13] dark:text-[#E8C5C0] underline hover:text-[#2D1517] dark:hover:text-white cursor-pointer flex items-center gap-1"
               >
                 <span>Swap Outfit</span>
                 <ChevronRight className="w-3 h-3" />
@@ -459,7 +464,7 @@ export const OutfitBuilderSection: React.FC<OutfitBuilderSectionProps> = ({
             </div>
 
             {/* Main Outfit Display with strictly fixed aspect ratio to eliminate layout shift */}
-            <div className="relative aspect-[3/4] w-full max-w-sm mx-auto rounded-2xl overflow-hidden bg-white shadow-sm border border-[#C8A49F]/30 flex flex-col items-center justify-center p-3 mb-4 shrink-0 contain-paint">
+            <div className="relative aspect-[3/4] w-full max-w-sm mx-auto rounded-2xl overflow-hidden bg-white dark:bg-[#241418] shadow-sm border border-[#C8A49F]/30 flex flex-col items-center justify-center p-3 mb-4 shrink-0 contain-paint">
               {selectedOutfit ? (
                 <div key={selectedOutfit.id} className="relative w-full h-full flex flex-col items-center justify-center animate-fadeIn transition-opacity duration-300">
                   <img
@@ -472,14 +477,14 @@ export const OutfitBuilderSection: React.FC<OutfitBuilderSectionProps> = ({
                   </span>
                 </div>
               ) : (
-                <div key="no-outfit-placeholder" className="text-center p-6 flex flex-col items-center justify-center h-full text-[#5e5460]">
-                  <div className="w-12 h-12 rounded-full bg-[#EEE4DA] flex items-center justify-center mb-2.5 text-[#4D0E13] border border-[#C8A49F]/30 shadow-xs">
+                <div key="no-outfit-placeholder" className="text-center p-6 flex flex-col items-center justify-center h-full text-[#5e5460] dark:text-[#C8B5B2]">
+                  <div className="w-12 h-12 rounded-full bg-[#EEE4DA] dark:bg-[#28171B] flex items-center justify-center mb-2.5 text-[#4D0E13] dark:text-[#E8C5C0] border border-[#C8A49F]/30 shadow-xs">
                     <Layers className="w-5 h-5 text-[#C8A49F]" />
                   </div>
-                  <h5 className="font-serif text-sm font-bold text-[#2D1517] mb-1">
+                  <h5 className="font-serif text-sm font-bold text-[#2D1517] dark:text-[#F5ECE4] mb-1">
                     No Outfit Selected
                   </h5>
-                  <p className="text-[11px] text-[#5e5460] max-w-[190px] leading-relaxed">
+                  <p className="text-[11px] text-[#5e5460] dark:text-[#C8B5B2] max-w-[190px] leading-relaxed">
                     Select an outfit to preview your look and accessories.
                   </p>
                 </div>
@@ -488,15 +493,15 @@ export const OutfitBuilderSection: React.FC<OutfitBuilderSectionProps> = ({
 
             {selectedOutfit && (
               <div className="text-center mb-4">
-                <h4 className="font-serif text-base sm:text-lg font-bold text-[#2D1517]">
+                <h4 className="font-serif text-base sm:text-lg font-bold text-[#2D1517] dark:text-[#F5ECE4]">
                   {selectedOutfit.name}
                 </h4>
-                <div className="flex items-center justify-center gap-2 mt-1 text-xs text-[#5e5460]">
-                  <span>Size: <strong className="text-[#2D1517]">{selectedSize || selectedOutfit.sizes[0] || 'M'}</strong></span>
+                <div className="flex items-center justify-center gap-2 mt-1 text-xs text-[#5e5460] dark:text-[#C8B5B2]">
+                  <span>Size: <strong className="text-[#2D1517] dark:text-[#F5ECE4]">{selectedSize || selectedOutfit.sizes[0] || 'M'}</strong></span>
                   <span>•</span>
-                  <span>{rentalDuration}</span>
+                  <span>{rentalDuration || '4 Days'}</span>
                   <span>•</span>
-                  <span className="text-[#4D0E13] font-bold font-mono">₹{baseOutfitPrice}</span>
+                  <span className="text-[#4D0E13] dark:text-[#E8C5C0] font-bold font-mono">₹{baseOutfitPrice}</span>
                 </div>
               </div>
             )}
@@ -504,13 +509,13 @@ export const OutfitBuilderSection: React.FC<OutfitBuilderSectionProps> = ({
             {/* Chosen Accessories in the Preview with stable layout height */}
             <div className="border-t border-[#C8A49F]/30 pt-3">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#4D0E13]">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#4D0E13] dark:text-[#E8C5C0]">
                   Matched Suite ({selectedAccessories.length} items)
                 </span>
                 {selectedAccessories.length > 0 && (
                   <button
                     onClick={() => setSelectedAccessories([])}
-                    className="text-[10px] text-[#5e5460] hover:text-[#4D0E13] underline cursor-pointer"
+                    className="text-[10px] text-[#5e5460] dark:text-[#C8B5B2] hover:text-[#4D0E13] dark:hover:text-[#E8C5C0] underline cursor-pointer"
                   >
                     Clear Accessories
                   </button>
@@ -518,7 +523,7 @@ export const OutfitBuilderSection: React.FC<OutfitBuilderSectionProps> = ({
               </div>
 
               {selectedAccessories.length === 0 ? (
-                <p className="text-[11px] text-[#5e5460] italic text-center py-3 bg-white/70 rounded-xl border border-dashed border-[#C8A49F]/40">
+                <p className="text-[11px] text-[#5e5460] dark:text-[#C8B5B2] italic text-center py-3 bg-white/70 dark:bg-[#1E1215]/70 rounded-xl border border-dashed border-[#C8A49F]/40">
                   {selectedOutfit
                     ? 'No accessories added yet. Choose from recommendations below.'
                     : 'Select an outfit to view matching accessories.'}
@@ -528,10 +533,10 @@ export const OutfitBuilderSection: React.FC<OutfitBuilderSectionProps> = ({
                   {selectedAccessories.map((acc) => (
                     <div
                       key={acc.id}
-                      className="flex items-center justify-between p-2 rounded-xl bg-white border border-[#C8A49F]/30 shadow-2xs gap-2"
+                      className="flex items-center justify-between p-2 rounded-xl bg-white dark:bg-[#1E1215] border border-[#C8A49F]/30 shadow-2xs gap-2"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="w-10 h-10 rounded-lg overflow-hidden bg-neutral-100 shrink-0 p-1 flex items-center justify-center">
+                        <div className="w-10 h-10 rounded-lg overflow-hidden bg-neutral-100 dark:bg-[#28171B] shrink-0 p-1 flex items-center justify-center">
                           <img
                             src={getImage(`product-${acc.id}`, acc.images[0])}
                             alt={acc.name}
@@ -539,10 +544,10 @@ export const OutfitBuilderSection: React.FC<OutfitBuilderSectionProps> = ({
                           />
                         </div>
                         <div className="min-w-0">
-                          <h5 className="text-xs font-semibold text-[#2D1517] truncate">
+                          <h5 className="text-xs font-semibold text-[#2D1517] dark:text-[#F5ECE4] truncate">
                             {acc.name}
                           </h5>
-                          <span className="text-[10px] text-[#4D0E13] font-mono font-bold">
+                          <span className="text-[10px] text-[#4D0E13] dark:text-[#E8C5C0] font-mono font-bold">
                             ₹{Math.round(acc.rentalPrice4Days * durationFactor)}
                           </span>
                         </div>
@@ -550,7 +555,7 @@ export const OutfitBuilderSection: React.FC<OutfitBuilderSectionProps> = ({
 
                       <button
                         onClick={() => handleRemoveAccessory(acc.id)}
-                        className="p-1.5 text-stone-400 hover:text-red-700 hover:bg-red-50 rounded-lg transition-colors cursor-pointer shrink-0"
+                        className="p-1.5 text-stone-400 hover:text-red-700 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors cursor-pointer shrink-0"
                         title="Remove item"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -563,35 +568,35 @@ export const OutfitBuilderSection: React.FC<OutfitBuilderSectionProps> = ({
 
             {/* 4. FINAL SELECTION SUMMARY (Displayed Strictly Per Requirements) */}
             {selectedOutfit ? (
-              <div className="mt-5 pt-4 border-t border-[#C8A49F]/40 bg-white rounded-2xl p-4 shadow-xs">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#4D0E13] block mb-2">
+              <div className="mt-5 pt-4 border-t border-[#C8A49F]/40 bg-white dark:bg-[#1E1215] rounded-2xl p-4 shadow-xs">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#4D0E13] dark:text-[#E8C5C0] block mb-2">
                   4. Final Selection Summary
                 </span>
                 
-                <div className="space-y-1.5 text-xs text-[#2D1517]">
+                <div className="space-y-1.5 text-xs text-[#2D1517] dark:text-[#F5ECE4]">
                   <div className="flex justify-between">
-                    <span className="text-[#5e5460]">Selected Outfit:</span>
+                    <span className="text-[#5e5460] dark:text-[#C8B5B2]">Selected Outfit:</span>
                     <strong className="text-right truncate ml-2 max-w-[180px]">{selectedOutfit.name}</strong>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#5e5460]">Selected Accessories:</span>
+                    <span className="text-[#5e5460] dark:text-[#C8B5B2]">Selected Accessories:</span>
                     <span>{selectedAccessories.length} items</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#5e5460]">Size:</span>
+                    <span className="text-[#5e5460] dark:text-[#C8B5B2]">Size:</span>
                     <strong>{selectedSize || selectedOutfit.sizes[0] || 'M'}</strong>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#5e5460]">Occasion:</span>
+                    <span className="text-[#5e5460] dark:text-[#C8B5B2]">Occasion:</span>
                     <strong>{selectedOccasion || 'Celebration & Festive'}</strong>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#5e5460]">Rental Duration:</span>
-                    <strong>{rentalDuration}</strong>
+                    <span className="text-[#5e5460] dark:text-[#C8B5B2]">Rental Duration:</span>
+                    <strong>{rentalDuration || '4 Days'}</strong>
                   </div>
                   <div className="pt-2 border-t border-[#C8A49F]/30 flex justify-between items-baseline font-bold">
-                    <span className="text-[#4D0E13]">Total Estimated Price:</span>
-                    <span className="font-serif text-lg text-[#4D0E13] font-mono">
+                    <span className="text-[#4D0E13] dark:text-[#E8C5C0]">Total Estimated Price:</span>
+                    <span className="font-serif text-lg text-[#4D0E13] dark:text-[#E8C5C0] font-mono">
                       ₹{totalEstimatedPrice.toLocaleString()}
                     </span>
                   </div>
@@ -601,7 +606,7 @@ export const OutfitBuilderSection: React.FC<OutfitBuilderSectionProps> = ({
                 <div className="mt-4 pt-3 border-t border-[#C8A49F]/20 flex flex-col gap-2">
                   <button
                     onClick={handleAddLookToBag}
-                    className="w-full py-2.5 rounded-xl bg-[#4D0E13] text-white text-xs font-bold hover:bg-[#38090d] transition-all cursor-pointer shadow-md flex items-center justify-center gap-2"
+                    className="w-full py-2.5 rounded-xl bg-[#4D0E13] dark:bg-[#6A1A21] text-white text-xs font-bold hover:bg-[#38090d] dark:hover:bg-[#7D2129] transition-all cursor-pointer shadow-md flex items-center justify-center gap-2"
                   >
                     <ShoppingBag className="w-4 h-4 text-[#C8A49F]" />
                     <span>Rent This Complete Look</span>
@@ -609,23 +614,23 @@ export const OutfitBuilderSection: React.FC<OutfitBuilderSectionProps> = ({
 
                   <button
                     onClick={handleSaveMyLook}
-                    className="w-full py-2.5 rounded-xl border border-[#4D0E13] text-[#4D0E13] bg-white hover:bg-[#EEE4DA] text-xs font-bold transition-all cursor-pointer shadow-2xs flex items-center justify-center gap-2"
+                    className="w-full py-2.5 rounded-xl border border-[#4D0E13] dark:border-[#E8C5C0]/60 text-[#4D0E13] dark:text-[#E8C5C0] bg-white dark:bg-[#241418] hover:bg-[#EEE4DA] dark:hover:bg-[#28171B] text-xs font-bold transition-all cursor-pointer shadow-2xs flex items-center justify-center gap-2"
                   >
                     <Share2 className="w-3.5 h-3.5 text-[#C8A49F]" />
                     <span>Save My Look</span>
                   </button>
                 </div>
 
-                <p className="text-[10px] text-[#5e5460]/70 text-center mt-2.5">
+                <p className="text-[10px] text-[#5e5460]/70 dark:text-[#C8B5B2]/70 text-center mt-2.5">
                   Academic prototype • Demo catalogue prices only.
                 </p>
               </div>
             ) : (
-              <div className="mt-5 pt-4 border-t border-[#C8A49F]/40 bg-white/70 rounded-2xl p-4 text-center border border-dashed border-[#C8A49F]/40">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#4D0E13] block mb-1">
+              <div className="mt-5 pt-4 border-t border-[#C8A49F]/40 bg-white/70 dark:bg-[#1E1215]/70 rounded-2xl p-4 text-center border border-dashed border-[#C8A49F]/40">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#4D0E13] dark:text-[#E8C5C0] block mb-1">
                   4. Final Selection Summary
                 </span>
-                <p className="text-xs text-[#5e5460]">
+                <p className="text-xs text-[#5e5460] dark:text-[#C8B5B2]">
                   Select an outfit from the catalogue to view your complete look summary and estimated rental price.
                 </p>
               </div>
@@ -637,12 +642,12 @@ export const OutfitBuilderSection: React.FC<OutfitBuilderSectionProps> = ({
           <div className="lg:col-span-7 space-y-6">
             
             {/* Quick Outfit Selector Carousel */}
-            <div className="bg-[#FAF5F0] rounded-3xl p-5 sm:p-6 border border-[#C8A49F]/40 shadow-xs">
+            <div className="bg-[#FAF5F0] dark:bg-[#1A0F12] rounded-3xl p-5 sm:p-6 border border-[#C8A49F]/40 dark:border-[#C8A49F]/25 shadow-xs">
               <div className="flex items-center justify-between mb-3 pb-2 border-b border-[#C8A49F]/30">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#4D0E13]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#4D0E13] dark:text-[#E8C5C0]">
                   Select & Change Outfit ({availableOutfits.length} Options)
                 </span>
-                <span className="text-[10px] text-[#5e5460]">Tap to preview</span>
+                <span className="text-[10px] text-[#5e5460] dark:text-[#C8B5B2]">Tap to preview</span>
               </div>
 
               <div
@@ -656,28 +661,28 @@ export const OutfitBuilderSection: React.FC<OutfitBuilderSectionProps> = ({
                     <div
                       key={outfit.id}
                       onClick={() => handleSelectOutfit(outfit)}
-                      className={`w-28 sm:w-32 shrink-0 rounded-2xl overflow-hidden border p-2 bg-white cursor-pointer transition-all ${
+                      className={`w-28 sm:w-32 shrink-0 rounded-2xl overflow-hidden border p-2 bg-white dark:bg-[#1E1215] cursor-pointer transition-all ${
                         isCurSelected
-                          ? 'border-[#4D0E13] ring-2 ring-[#4D0E13] shadow-md scale-105'
-                          : 'border-[#C8A49F]/40 hover:border-[#4D0E13]/50'
+                          ? 'border-[#4D0E13] dark:border-[#E8C5C0] ring-2 ring-[#4D0E13] dark:ring-[#E8C5C0] shadow-md scale-105'
+                          : 'border-[#C8A49F]/40 dark:border-[#C8A49F]/25 hover:border-[#4D0E13]/50'
                       }`}
                     >
-                      <div className="relative aspect-[3/4] w-full rounded-xl overflow-hidden bg-neutral-100 flex items-center justify-center mb-1.5 p-1">
+                      <div className="relative aspect-[3/4] w-full rounded-xl overflow-hidden bg-neutral-100 dark:bg-[#28171B] flex items-center justify-center mb-1.5 p-1">
                         <img
                           src={displayImg}
                           alt={outfit.name}
                           className="w-full h-full object-contain"
                         />
                         {isCurSelected && (
-                          <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-[#4D0E13] text-white flex items-center justify-center text-[9px] font-bold">
+                          <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-[#4D0E13] dark:bg-[#6A1A21] text-white flex items-center justify-center text-[9px] font-bold">
                             ✓
                           </span>
                         )}
                       </div>
-                      <h5 className="font-serif text-[11px] font-bold text-[#2D1517] truncate">
+                      <h5 className="font-serif text-[11px] font-bold text-[#2D1517] dark:text-[#F5ECE4] truncate">
                         {outfit.name}
                       </h5>
-                      <span className="text-[10px] font-mono text-[#4D0E13] font-bold">
+                      <span className="text-[10px] font-mono text-[#4D0E13] dark:text-[#E8C5C0] font-bold">
                         ₹{Math.round(outfit.rentalPrice4Days * durationFactor)}
                       </span>
                     </div>
@@ -688,17 +693,17 @@ export const OutfitBuilderSection: React.FC<OutfitBuilderSectionProps> = ({
 
             {/* 2. MATCHING RECOMMENDATIONS */}
             {selectedOutfit ? (
-              <div className="bg-[#FAF5F0] rounded-3xl p-5 sm:p-6 border border-[#C8A49F]/40 shadow-xs animate-fadeIn">
+              <div className="bg-[#FAF5F0] dark:bg-[#1A0F12] rounded-3xl p-5 sm:p-6 border border-[#C8A49F]/40 dark:border-[#C8A49F]/25 shadow-xs animate-fadeIn">
                 <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#C8A49F]/30">
                   <div>
-                    <h3 className="font-serif text-lg sm:text-xl font-bold text-[#2D1517]">
+                    <h3 className="font-serif text-lg sm:text-xl font-bold text-[#2D1517] dark:text-[#F5ECE4]">
                       2. Matching Recommendations
                     </h3>
-                    <p className="text-xs text-[#5e5460] mt-0.5">
+                    <p className="text-xs text-[#5e5460] dark:text-[#C8B5B2] mt-0.5">
                       Curated to match "{selectedOutfit.name}".
                     </p>
                   </div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#4D0E13] bg-white px-2.5 py-1 rounded-full border border-[#C8A49F]/40">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#4D0E13] dark:text-[#E8C5C0] bg-white dark:bg-[#241418] px-2.5 py-1 rounded-full border border-[#C8A49F]/40">
                     RÉNÉ Stylist Match
                   </span>
                 </div>
@@ -706,11 +711,11 @@ export const OutfitBuilderSection: React.FC<OutfitBuilderSectionProps> = ({
                 {/* Subcategory 1: Earrings (if not Men only) */}
                 {selectedFor !== 'him' && (
                   <div className="mb-6">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#4D0E13] mb-3 flex items-center gap-1.5">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#4D0E13] dark:text-[#E8C5C0] mb-3 flex items-center gap-1.5">
                       <span>✨ Matching Earrings</span>
                     </h4>
                     {recommendationsByCategory.earrings.length === 0 ? (
-                      <p className="text-xs text-[#5e5460] italic py-2">No matching items found.</p>
+                      <p className="text-xs text-[#5e5460] dark:text-[#C8B5B2] italic py-2">No matching items found.</p>
                     ) : (
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         {recommendationsByCategory.earrings.map((item) => (
@@ -729,11 +734,11 @@ export const OutfitBuilderSection: React.FC<OutfitBuilderSectionProps> = ({
 
                 {/* Subcategory 2: Footwear */}
                 <div className="mb-6">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#4D0E13] mb-3 flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#4D0E13] dark:text-[#E8C5C0] mb-3 flex items-center gap-1.5">
                     <span>👞 Matching Footwear</span>
                   </h4>
                   {recommendationsByCategory.footwear.length === 0 ? (
-                    <p className="text-xs text-[#5e5460] italic py-2">No matching items found.</p>
+                    <p className="text-xs text-[#5e5460] dark:text-[#C8B5B2] italic py-2">No matching items found.</p>
                   ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       {recommendationsByCategory.footwear.map((item) => (
@@ -751,11 +756,11 @@ export const OutfitBuilderSection: React.FC<OutfitBuilderSectionProps> = ({
 
                 {/* Subcategory 3: Bags */}
                 <div className="mb-6">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#4D0E13] mb-3 flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#4D0E13] dark:text-[#E8C5C0] mb-3 flex items-center gap-1.5">
                     <span>👜 Matching Bags</span>
                   </h4>
                   {recommendationsByCategory.bags.length === 0 ? (
-                    <p className="text-xs text-[#5e5460] italic py-2">No matching items found.</p>
+                    <p className="text-xs text-[#5e5460] dark:text-[#C8B5B2] italic py-2">No matching items found.</p>
                   ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       {recommendationsByCategory.bags.map((item) => (
@@ -773,11 +778,11 @@ export const OutfitBuilderSection: React.FC<OutfitBuilderSectionProps> = ({
 
                 {/* Subcategory 4: Watches */}
                 <div className="mb-6">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#4D0E13] mb-3 flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#4D0E13] dark:text-[#E8C5C0] mb-3 flex items-center gap-1.5">
                     <span>⌚ Matching Watches</span>
                   </h4>
                   {recommendationsByCategory.watches.length === 0 ? (
-                    <p className="text-xs text-[#5e5460] italic py-2">No matching items found.</p>
+                    <p className="text-xs text-[#5e5460] dark:text-[#C8B5B2] italic py-2">No matching items found.</p>
                   ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       {recommendationsByCategory.watches.map((item) => (
@@ -795,11 +800,11 @@ export const OutfitBuilderSection: React.FC<OutfitBuilderSectionProps> = ({
 
                 {/* Subcategory 5: Other Relevant Accessories */}
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#4D0E13] mb-3 flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#4D0E13] dark:text-[#E8C5C0] mb-3 flex items-center gap-1.5">
                     <span>🎀 Other Relevant Accessories</span>
                   </h4>
                   {recommendationsByCategory.other.length === 0 ? (
-                    <p className="text-xs text-[#5e5460] italic py-2">No matching items found.</p>
+                    <p className="text-xs text-[#5e5460] dark:text-[#C8B5B2] italic py-2">No matching items found.</p>
                   ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       {recommendationsByCategory.other.map((item) => (
@@ -817,14 +822,14 @@ export const OutfitBuilderSection: React.FC<OutfitBuilderSectionProps> = ({
 
               </div>
             ) : (
-              <div className="bg-[#FAF5F0] rounded-3xl p-8 sm:p-10 border border-[#C8A49F]/40 shadow-xs text-center">
-                <div className="w-14 h-14 rounded-full bg-white flex items-center justify-center mx-auto mb-3.5 border border-[#C8A49F]/30 shadow-xs">
+              <div className="bg-[#FAF5F0] dark:bg-[#1A0F12] rounded-3xl p-8 sm:p-10 border border-[#C8A49F]/40 dark:border-[#C8A49F]/25 shadow-xs text-center">
+                <div className="w-14 h-14 rounded-full bg-white dark:bg-[#241418] flex items-center justify-center mx-auto mb-3.5 border border-[#C8A49F]/30 shadow-xs">
                   <Sparkles className="w-6 h-6 text-[#C8A49F]" />
                 </div>
-                <h3 className="font-serif text-lg sm:text-xl font-bold text-[#2D1517] mb-1.5">
+                <h3 className="font-serif text-lg sm:text-xl font-bold text-[#2D1517] dark:text-[#F5ECE4] mb-1.5">
                   2. Matching Recommendations
                 </h3>
-                <p className="text-xs sm:text-sm text-[#5e5460] max-w-md mx-auto leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#5e5460] dark:text-[#C8B5B2] max-w-md mx-auto leading-relaxed">
                   {selectedFor 
                     ? 'Select an outfit above to unlock matching accessories.'
                     : 'Choose your preference and select an outfit to unlock matching accessories.'}
@@ -846,8 +851,8 @@ export const OutfitBuilderSection: React.FC<OutfitBuilderSectionProps> = ({
               occasion: selectedOccasion || 'Celebration & Festive',
               product: selectedOutfit,
               accessories: selectedAccessories,
-              size: selectedSize,
-              rentalDuration,
+              size: selectedSize || selectedOutfit.sizes[0] || 'M',
+              rentalDuration: rentalDuration || '4 Days',
               totalPrice: totalEstimatedPrice,
             }}
           />
@@ -878,30 +883,30 @@ const AccessoryCard: React.FC<AccessoryCardProps> = ({ item, durationFactor, onA
   const price = Math.round(item.rentalPrice4Days * durationFactor);
 
   return (
-    <div className="bg-white rounded-2xl p-3 border border-[#C8A49F]/35 shadow-2xs hover:shadow-md hover:border-[#4D0E13]/50 transition-all flex flex-col justify-between">
+    <div className="bg-white dark:bg-[#1E1215] rounded-2xl p-3 border border-[#C8A49F]/35 dark:border-[#C8A49F]/25 shadow-2xs hover:shadow-md hover:border-[#4D0E13]/50 dark:hover:border-[#E8C5C0]/50 transition-all flex flex-col justify-between">
       <div>
-        <div className="relative aspect-square w-full rounded-xl overflow-hidden bg-neutral-100 mb-2 flex items-center justify-center p-1.5">
+        <div className="relative aspect-square w-full rounded-xl overflow-hidden bg-neutral-100 dark:bg-[#28171B] mb-2 flex items-center justify-center p-1.5">
           <img
             src={displayImg}
             alt={item.name}
             className="w-full h-full object-contain"
           />
         </div>
-        <h5 className="font-serif text-xs font-bold text-[#2D1517] line-clamp-1">
+        <h5 className="font-serif text-xs font-bold text-[#2D1517] dark:text-[#F5ECE4] line-clamp-1">
           {item.name}
         </h5>
-        <span className="text-[10px] text-[#5e5460] block truncate">
+        <span className="text-[10px] text-[#5e5460] dark:text-[#C8B5B2] block truncate">
           {item.subCategory}
         </span>
       </div>
 
       <div className="pt-2 mt-2 border-t border-[#C8A49F]/20 flex items-center justify-between">
-        <span className="font-mono text-xs font-bold text-[#4D0E13]">
+        <span className="font-mono text-xs font-bold text-[#4D0E13] dark:text-[#E8C5C0]">
           ₹{price}
         </span>
         <button
           onClick={onAdd}
-          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#4D0E13] text-white text-[10px] font-bold hover:bg-[#38090d] transition-all cursor-pointer shadow-xs"
+          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#4D0E13] dark:bg-[#6A1A21] text-white text-[10px] font-bold hover:bg-[#38090d] dark:hover:bg-[#7D2129] transition-all cursor-pointer shadow-xs"
         >
           <Plus className="w-3 h-3 text-[#C8A49F]" />
           <span>Add</span>

@@ -40,6 +40,8 @@ export const ImageManagerModal: React.FC<ImageManagerModalProps> = ({ isOpen, on
   const [statusMap, setStatusMap] = useState<Record<string, { type: 'success' | 'error'; message: string }>>({});
   const [globalMessage, setGlobalMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [isSavingMap, setIsSavingMap] = useState<Record<string, boolean>>({});
+  const [confirmRestoreId, setConfirmRestoreId] = useState<string | null>(null);
+  const [confirmResetAll, setConfirmResetAll] = useState(false);
 
   if (!isOpen) return null;
 
@@ -178,35 +180,43 @@ export const ImageManagerModal: React.FC<ImageManagerModalProps> = ({ isOpen, on
 
   // Restore Previous / Default Image
   const handleRestoreDefault = async (asset: ImageAssetInfo) => {
-    if (window.confirm(`Restore default original image for "${asset.name}"?`)) {
-      await removeCustomImage(asset.id);
-      handleCancelStaged(asset.id);
-      setStatusMap((prev) => ({
-        ...prev,
-        [asset.id]: { type: 'success', message: 'Restored original default image.' },
-      }));
-      setGlobalMessage({ type: 'success', text: `Restored default image for "${asset.name}".` });
-      setTimeout(() => setGlobalMessage(null), 3000);
+    if (confirmRestoreId !== asset.id) {
+      setConfirmRestoreId(asset.id);
+      setTimeout(() => setConfirmRestoreId((prev) => (prev === asset.id ? null : prev)), 4000);
+      return;
     }
+    setConfirmRestoreId(null);
+    await removeCustomImage(asset.id);
+    handleCancelStaged(asset.id);
+    setStatusMap((prev) => ({
+      ...prev,
+      [asset.id]: { type: 'success', message: 'Restored original default image.' },
+    }));
+    setGlobalMessage({ type: 'success', text: `Restored default image for "${asset.name}".` });
+    setTimeout(() => setGlobalMessage(null), 3000);
   };
 
   const handleResetAll = async () => {
-    if (window.confirm('Reset ALL custom images back to original defaults across the entire website?')) {
-      await resetCustomImages();
-      setStagedImages({});
-      setUrlInputs({});
-      setStatusMap({});
-      setGlobalMessage({ type: 'success', text: 'All website images reset to defaults!' });
-      setTimeout(() => setGlobalMessage(null), 3000);
+    if (!confirmResetAll) {
+      setConfirmResetAll(true);
+      setTimeout(() => setConfirmResetAll(false), 4000);
+      return;
     }
+    setConfirmResetAll(false);
+    await resetCustomImages();
+    setStagedImages({});
+    setUrlInputs({});
+    setStatusMap({});
+    setGlobalMessage({ type: 'success', text: 'All website images reset to defaults!' });
+    setTimeout(() => setGlobalMessage(null), 3000);
   };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-3 sm:p-4 animate-fadeIn">
-      <div className="bg-[#FFF6F0] rounded-3xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-[#C6A77D]/40 overflow-hidden">
+      <div className="bg-[#FFF6F0] dark:bg-[#1E1215] rounded-3xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-[#C6A77D]/40 dark:border-[#C8A49F]/30 overflow-hidden transition-colors duration-300">
         
         {/* Modal Header */}
-        <div className="bg-[#6D3546] text-[#F5EFE7] px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between border-b border-[#C6A77D]/30 shrink-0">
+        <div className="bg-[#6D3546] dark:bg-[#2A141D] text-[#F5EFE7] px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between border-b border-[#C6A77D]/30 shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center border border-white/20 text-[#C6A77D]">
               <ImageIcon className="w-5 h-5" />
@@ -224,11 +234,15 @@ export const ImageManagerModal: React.FC<ImageManagerModalProps> = ({ isOpen, on
           <div className="flex items-center gap-2 sm:gap-3">
             <button
               onClick={handleResetAll}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/20 transition-all cursor-pointer"
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-white text-xs font-semibold border transition-all cursor-pointer ${
+                confirmResetAll
+                  ? 'bg-red-600 hover:bg-red-700 border-red-400 animate-pulse'
+                  : 'bg-white/10 hover:bg-white/20 border-white/20'
+              }`}
               title="Reset All Images to Default"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Reset Defaults</span>
+              <span className="hidden sm:inline">{confirmResetAll ? 'Click Again to Confirm' : 'Reset Defaults'}</span>
             </button>
 
             <button
@@ -252,7 +266,7 @@ export const ImageManagerModal: React.FC<ImageManagerModalProps> = ({ isOpen, on
         )}
 
         {/* Filters & Search Bar */}
-        <div className="p-4 bg-white border-b border-[#C6A77D]/20 flex flex-col sm:flex-row items-center justify-between gap-4 shrink-0">
+        <div className="p-4 bg-white dark:bg-[#241418] border-b border-[#C6A77D]/20 dark:border-[#C8A49F]/20 flex flex-col sm:flex-row items-center justify-between gap-4 shrink-0">
           {/* Categories */}
           <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0 scrollbar-none">
             {categories.map((cat) => (
@@ -261,8 +275,8 @@ export const ImageManagerModal: React.FC<ImageManagerModalProps> = ({ isOpen, on
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
                   selectedCategory === cat
-                    ? 'bg-[#6D3546] text-white shadow-xs'
-                    : 'bg-[#F5EFE7] text-[#292727] hover:bg-[#EAE0D0]'
+                    ? 'bg-[#6D3546] dark:bg-[#6A1A21] text-white shadow-xs'
+                    : 'bg-[#F5EFE7] dark:bg-[#2E1A20] text-[#292727] dark:text-[#E8C5C0] hover:bg-[#EAE0D0] dark:hover:bg-[#3A2229]'
                 }`}
               >
                 {cat}
@@ -272,13 +286,13 @@ export const ImageManagerModal: React.FC<ImageManagerModalProps> = ({ isOpen, on
 
           {/* Search Input */}
           <div className="relative w-full sm:w-72">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-[#C8B5B2]" />
             <input
               type="text"
               placeholder="Search assets by product name or ID..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 rounded-xl bg-[#FFF6F0] border border-[#C6A77D]/30 text-xs text-[#292727] focus:outline-none focus:ring-2 focus:ring-[#6D3546]"
+              className="w-full pl-9 pr-4 py-2 rounded-xl bg-[#FFF6F0] dark:bg-[#140B0D] border border-[#C6A77D]/30 dark:border-[#C8A49F]/30 text-xs text-[#292727] dark:text-[#F5ECE4] placeholder:text-gray-400 dark:placeholder:text-[#C8B5B2]/60 focus:outline-none focus:ring-2 focus:ring-[#6D3546] dark:focus:ring-[#E8C5C0]"
             />
           </div>
         </div>
@@ -297,23 +311,23 @@ export const ImageManagerModal: React.FC<ImageManagerModalProps> = ({ isOpen, on
               return (
                 <div
                   key={asset.id}
-                  className={`bg-white rounded-2xl p-4 border transition-all shadow-xs flex flex-col justify-between ${
-                    isStaged ? 'border-[#6D3546] ring-1 ring-[#6D3546]/30 bg-[#FFFBF8]' : 'border-[#C6A77D]/30'
+                  className={`bg-white dark:bg-[#241418] rounded-2xl p-4 border transition-all shadow-xs flex flex-col justify-between ${
+                    isStaged ? 'border-[#6D3546] dark:border-[#E8C5C0] ring-1 ring-[#6D3546]/30 dark:ring-[#E8C5C0]/30 bg-[#FFFBF8] dark:bg-[#2C181E]' : 'border-[#C6A77D]/30 dark:border-[#C8A49F]/25'
                   }`}
                 >
                   <div>
                     {/* Header: Title & Category */}
-                    <div className="flex items-center justify-between gap-2 mb-3 border-b border-gray-100 pb-2">
+                    <div className="flex items-center justify-between gap-2 mb-3 border-b border-gray-100 dark:border-[#C8A49F]/15 pb-2">
                       <div className="min-w-0">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#6D3546] bg-[#6D3546]/10 px-2 py-0.5 rounded-full inline-block mb-1">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#6D3546] dark:text-[#E8C5C0] bg-[#6D3546]/10 dark:bg-[#6A1A21]/40 px-2 py-0.5 rounded-full inline-block mb-1">
                           {asset.category}
                         </span>
-                        <h4 className="font-serif text-sm font-bold text-[#292727] truncate" title={asset.name}>
+                        <h4 className="font-serif text-sm font-bold text-[#292727] dark:text-[#F5ECE4] truncate" title={asset.name}>
                           {asset.name}
                         </h4>
                       </div>
 
-                      <span className="text-[10px] text-gray-400 font-mono shrink-0">
+                      <span className="text-[10px] text-gray-400 dark:text-[#C8B5B2] font-mono shrink-0">
                         ID: {asset.id}
                       </span>
                     </div>
@@ -323,14 +337,14 @@ export const ImageManagerModal: React.FC<ImageManagerModalProps> = ({ isOpen, on
                       
                       {/* Current Saved Image Preview */}
                       <div className="space-y-1">
-                        <span className="text-[10px] font-semibold text-gray-500 block">
+                        <span className="text-[10px] font-semibold text-gray-500 dark:text-[#C8B5B2] block">
                           Current Saved Image
                         </span>
-                        <div className="w-full aspect-[4/3] rounded-xl overflow-hidden bg-gray-100 border border-gray-200 relative group">
+                        <div className={`w-full aspect-[4/3] rounded-xl overflow-hidden border border-gray-200 dark:border-[#C8A49F]/20 relative ${asset.id === 'logo-brand' ? 'bg-[#EEE4DA] dark:bg-[#140B0D] p-2' : 'bg-gray-100 dark:bg-[#140B0D] group'}`}>
                           <img
                             src={currentSavedImg}
                             alt={`${asset.name} current`}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            className={`w-full h-full ${asset.id === 'logo-brand' ? 'object-contain object-center select-none' : 'object-cover group-hover:scale-105 transition-transform duration-300'}`}
                           />
                           <span className="absolute bottom-1 right-1 text-[9px] bg-black/60 text-white px-1.5 py-0.5 rounded backdrop-blur-xs">
                             Active Live
@@ -340,21 +354,23 @@ export const ImageManagerModal: React.FC<ImageManagerModalProps> = ({ isOpen, on
 
                       {/* New Staged Preview Box */}
                       <div className="space-y-1">
-                        <span className="text-[10px] font-semibold text-[#6D3546] flex items-center justify-between">
+                        <span className="text-[10px] font-semibold text-[#6D3546] dark:text-[#E8C5C0] flex items-center justify-between">
                           <span>New Staged Preview</span>
-                          {isStaged && <span className="text-[9px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.2 rounded">Pending Save</span>}
+                          {isStaged && <span className="text-[9px] font-bold text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/70 px-1.5 py-0.2 rounded">Pending Save</span>}
                         </span>
-                        <div className={`w-full aspect-[4/3] rounded-xl overflow-hidden bg-gray-50 border flex items-center justify-center relative ${
-                          isStaged ? 'border-[#6D3546] ring-2 ring-[#6D3546]/20' : 'border-dashed border-gray-300'
+                        <div className={`w-full aspect-[4/3] rounded-xl overflow-hidden border flex items-center justify-center relative ${
+                          asset.id === 'logo-brand' ? 'bg-[#EEE4DA] dark:bg-[#140B0D] p-2' : 'bg-gray-50 dark:bg-[#140B0D]'
+                        } ${
+                          isStaged ? 'border-[#6D3546] dark:border-[#E8C5C0] ring-2 ring-[#6D3546]/20' : 'border-dashed border-gray-300 dark:border-[#C8A49F]/25'
                         }`}>
                           {isStaged ? (
                             <img
                               src={stagedImg}
                               alt={`${asset.name} staged`}
-                              className="w-full h-full object-cover"
+                              className={`w-full h-full ${asset.id === 'logo-brand' ? 'object-contain object-center' : 'object-cover'}`}
                             />
                           ) : (
-                            <div className="text-center p-2 text-gray-400">
+                            <div className="text-center p-2 text-gray-400 dark:text-[#C8B5B2]/70">
                               <ImageIcon className="w-6 h-6 mx-auto mb-1 opacity-50" />
                               <span className="text-[10px] block leading-tight">No new image staged</span>
                             </div>
@@ -369,7 +385,7 @@ export const ImageManagerModal: React.FC<ImageManagerModalProps> = ({ isOpen, on
                       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                         
                         {/* File Upload Option */}
-                        <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#F5EFE7] hover:bg-[#EAE0D0] text-[#6D3546] text-xs font-semibold border border-[#C6A77D]/40 transition-all cursor-pointer">
+                        <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#F5EFE7] dark:bg-[#2E1A20] hover:bg-[#EAE0D0] dark:hover:bg-[#3A2229] text-[#6D3546] dark:text-[#E8C5C0] text-xs font-semibold border border-[#C6A77D]/40 dark:border-[#C8A49F]/30 transition-all cursor-pointer">
                           <Upload className="w-3.5 h-3.5" />
                           <span>Upload File (JPG/PNG/WebP)</span>
                           <input
@@ -384,30 +400,34 @@ export const ImageManagerModal: React.FC<ImageManagerModalProps> = ({ isOpen, on
                         <button
                           type="button"
                           onClick={() => handleRestoreDefault(asset)}
-                          className="px-3 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-medium border border-gray-300 transition-all cursor-pointer inline-flex items-center justify-center gap-1.5"
+                          className={`px-3 py-2 rounded-xl text-xs font-medium border transition-all cursor-pointer inline-flex items-center justify-center gap-1.5 ${
+                            confirmRestoreId === asset.id
+                              ? 'bg-red-600 hover:bg-red-700 text-white border-red-500'
+                              : 'bg-gray-100 dark:bg-[#28171B] hover:bg-gray-200 dark:hover:bg-[#351F24] text-gray-700 dark:text-[#F5ECE4] border-gray-300 dark:border-[#C8A49F]/30'
+                          }`}
                           title="Restore original default image"
                         >
                           <Undo2 className="w-3.5 h-3.5" />
-                          <span>Restore Original</span>
+                          <span>{confirmRestoreId === asset.id ? 'Confirm Restore' : 'Restore Original'}</span>
                         </button>
                       </div>
 
                       {/* Image URL Input Option */}
                       <div className="flex items-center gap-1.5">
                         <div className="relative flex-1">
-                          <Link className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400" />
+                          <Link className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400 dark:text-[#C8B5B2]" />
                           <input
                             type="url"
                             placeholder="Or paste image URL (https://...)"
                             value={inputUrlVal}
                             onChange={(e) => handleUrlInputChange(asset.id, e.target.value)}
-                            className="w-full pl-8 pr-2 py-1.5 rounded-xl bg-[#FFF6F0] border border-[#C6A77D]/30 text-xs text-[#292727] focus:outline-none focus:ring-1 focus:ring-[#6D3546]"
+                            className="w-full pl-8 pr-2 py-1.5 rounded-xl bg-[#FFF6F0] dark:bg-[#140B0D] border border-[#C6A77D]/30 dark:border-[#C8A49F]/30 text-xs text-[#292727] dark:text-[#F5ECE4] placeholder:text-gray-400 dark:placeholder:text-[#C8B5B2]/60 focus:outline-none focus:ring-1 focus:ring-[#6D3546] dark:focus:ring-[#E8C5C0]"
                           />
                         </div>
                         <button
                           type="button"
                           onClick={() => handleStageUrl(asset.id)}
-                          className="px-3 py-1.5 rounded-xl bg-[#6D3546] hover:bg-[#522533] text-white text-xs font-semibold transition-all cursor-pointer shrink-0"
+                          className="px-3 py-1.5 rounded-xl bg-[#6D3546] dark:bg-[#6A1A21] hover:bg-[#522533] dark:hover:bg-[#7D2129] text-white text-xs font-semibold transition-all cursor-pointer shrink-0"
                         >
                           Stage URL
                         </button>
@@ -417,22 +437,24 @@ export const ImageManagerModal: React.FC<ImageManagerModalProps> = ({ isOpen, on
                     {/* Status Feedback Banner */}
                     {status && (
                       <div className={`p-2 rounded-xl text-xs flex items-center gap-2 mb-3 ${
-                        status.type === 'success' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-red-50 text-red-800 border border-red-200'
+                        status.type === 'success'
+                          ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-700/50'
+                          : 'bg-red-50 dark:bg-red-950/50 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-700/50'
                       }`}>
-                        {status.type === 'success' ? <Check className="w-3.5 h-3.5 shrink-0 text-emerald-600" /> : <AlertCircle className="w-3.5 h-3.5 shrink-0 text-red-600" />}
+                        {status.type === 'success' ? <Check className="w-3.5 h-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" /> : <AlertCircle className="w-3.5 h-3.5 shrink-0 text-red-600 dark:text-red-400" />}
                         <span className="leading-tight">{status.message}</span>
                       </div>
                     )}
                   </div>
 
                   {/* Save Changes & Cancel Buttons */}
-                  <div className="pt-3 border-t border-gray-100 flex items-center justify-end gap-2">
+                  <div className="pt-3 border-t border-gray-100 dark:border-[#C8A49F]/15 flex items-center justify-end gap-2">
                     {isStaged && (
                       <button
                         type="button"
                         onClick={() => handleCancelStaged(asset.id)}
                         disabled={isSaving}
-                        className="px-3 py-2 rounded-xl bg-gray-200 hover:bg-gray-300 text-gray-700 text-xs font-medium transition-all cursor-pointer"
+                        className="px-3 py-2 rounded-xl bg-gray-200 dark:bg-[#2E1A20] hover:bg-gray-300 dark:hover:bg-[#3A2229] text-gray-700 dark:text-[#F5ECE4] text-xs font-medium transition-all cursor-pointer"
                       >
                         Cancel
                       </button>
@@ -444,8 +466,8 @@ export const ImageManagerModal: React.FC<ImageManagerModalProps> = ({ isOpen, on
                       disabled={!isStaged || isSaving}
                       className={`inline-flex items-center justify-center gap-1.5 px-5 py-2 rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer ${
                         isStaged
-                          ? 'bg-[#6D3546] hover:bg-[#522533] text-white'
-                          : 'bg-gray-100 text-gray-400 cursor-not-allowed border border-gray-200'
+                          ? 'bg-[#6D3546] dark:bg-[#6A1A21] hover:bg-[#522533] dark:hover:bg-[#7D2129] text-white'
+                          : 'bg-gray-100 dark:bg-[#1A0F12] text-gray-400 dark:text-[#C8B5B2]/50 cursor-not-allowed border border-gray-200 dark:border-[#C8A49F]/15'
                       }`}
                     >
                       <Save className="w-3.5 h-3.5" />
@@ -460,20 +482,20 @@ export const ImageManagerModal: React.FC<ImageManagerModalProps> = ({ isOpen, on
 
           {filteredAssets.length === 0 && (
             <div className="text-center py-12">
-              <p className="text-sm text-gray-500">No image assets found matching "{searchQuery}".</p>
+              <p className="text-sm text-gray-500 dark:text-[#C8B5B2]">No image assets found matching "{searchQuery}".</p>
             </div>
           )}
         </div>
 
         {/* Modal Footer */}
-        <div className="bg-white px-5 sm:px-6 py-4 border-t border-[#C6A77D]/20 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500 shrink-0">
+        <div className="bg-white dark:bg-[#241418] px-5 sm:px-6 py-4 border-t border-[#C6A77D]/20 dark:border-[#C8A49F]/20 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500 dark:text-[#C8B5B2] shrink-0">
           <p className="flex items-center gap-1.5">
             <Sparkles className="w-4 h-4 text-[#C6A77D]" />
             <span>Saved images persist in browser IndexedDB storage and update live across all RENTORA components.</span>
           </p>
           <button
             onClick={onClose}
-            className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#6D3546] text-white font-bold hover:bg-[#522533] transition-all cursor-pointer shadow-xs"
+            className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#6D3546] dark:bg-[#6A1A21] text-white font-bold hover:bg-[#522533] dark:hover:bg-[#7D2129] transition-all cursor-pointer shadow-xs"
           >
             Done Managing Images
           </button>

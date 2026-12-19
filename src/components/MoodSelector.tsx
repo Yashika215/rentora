@@ -122,7 +122,7 @@ export const MoodSelector: React.FC<MoodSelectorProps> = ({
   };
 
   return (
-    <section id="todays-mood-section" className="bg-[#F5EFE7] border-b border-[#C6A77D]/30 transition-all duration-300">
+    <section id="todays-mood-section" className="bg-[#F5EFE7] dark:bg-[#1A0F12] border-b border-[#C6A77D]/30 dark:border-[#C8A49F]/20 transition-all duration-300">
       
       {/* 1. Header & Mood Selection Options Bar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -130,16 +130,16 @@ export const MoodSelector: React.FC<MoodSelectorProps> = ({
         {/* Section Top Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#6D3546]/10 border border-[#6D3546]/20 text-[#6D3546] text-xs font-bold uppercase tracking-wider mb-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#6D3546]/10 dark:bg-[#6D3546]/30 border border-[#6D3546]/20 dark:border-[#C8A49F]/30 text-[#6D3546] dark:text-[#E8C5C0] text-xs font-bold uppercase tracking-wider mb-2">
               <Sparkles className="w-3.5 h-3.5 text-[#C6A77D]" />
               <span>Today’s Mood · Personalized Styling</span>
             </div>
             
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#292727] tracking-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl text-[#292727] dark:text-[#F5ECE4] tracking-tight">
               {activeMoodObj ? activeMoodObj.headline : 'Dress How You Feel Today'}
             </h2>
             
-            <p className="text-sm text-[#5e5460] mt-1 max-w-2xl">
+            <p className="text-sm text-[#5e5460] dark:text-[#C8B5B2] mt-1 max-w-2xl">
               {activeMoodObj 
                 ? activeMoodObj.tagline
                 : 'Select your mood below to view curated outfits, footwear, and coordinated jewellery.'}
@@ -160,9 +160,9 @@ export const MoodSelector: React.FC<MoodSelectorProps> = ({
 
                 <button
                   onClick={() => onSelectMood(null)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-[#C6A77D]/40 text-[#292727] hover:text-[#6D3546] text-xs font-semibold transition-all shadow-xs cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-[#241418] border border-[#C6A77D]/40 text-[#292727] dark:text-[#F5ECE4] hover:text-[#6D3546] dark:hover:text-[#E8C5C0] text-xs font-semibold transition-all shadow-xs cursor-pointer"
                 >
-                  <RotateCcw className="w-3.5 h-3.5 text-[#6D3546]" />
+                  <RotateCcw className="w-3.5 h-3.5 text-[#6D3546] dark:text-[#E8C5C0]" />
                   <span>Reset Mood</span>
                 </button>
               </>
@@ -187,7 +187,7 @@ export const MoodSelector: React.FC<MoodSelectorProps> = ({
                 className={`relative group p-3.5 rounded-2xl text-left border transition-all duration-300 flex flex-col justify-between cursor-pointer ${
                   isSelected
                     ? 'bg-[#6D3546] text-white border-[#6D3546] shadow-lg ring-2 ring-[#C6A77D]/60 scale-[1.02]'
-                    : 'bg-white text-[#292727] border-[#C6A77D]/35 hover:border-[#6D3546]/60 hover:shadow-md hover:-translate-y-0.5'
+                    : 'bg-white dark:bg-[#241418] text-[#292727] dark:text-[#F5ECE4] border-[#C6A77D]/35 dark:border-[#C8A49F]/25 hover:border-[#6D3546]/60 dark:hover:border-[#E8C5C0]/60 hover:shadow-md hover:-translate-y-0.5'
                 }`}
               >
                 {/* Mood Icon & Active Tag */}
@@ -205,20 +205,20 @@ export const MoodSelector: React.FC<MoodSelectorProps> = ({
 
                 {/* Mood Label */}
                 <h3 className={`font-serif text-sm font-bold leading-snug line-clamp-1 ${
-                  isSelected ? 'text-white' : 'text-[#292727] group-hover:text-[#6D3546]'
+                  isSelected ? 'text-white' : 'text-[#292727] dark:text-[#F5ECE4] group-hover:text-[#6D3546] dark:group-hover:text-[#E8C5C0]'
                 }`}>
                   {mood.label.replace(/ [^\s]+$/, '')}
                 </h3>
 
                 {/* Subtitle / Quote hint */}
                 <p className={`text-[11px] line-clamp-2 mt-1 leading-relaxed ${
-                  isSelected ? 'text-[#F5EFE7]/80' : 'text-[#5e5460]'
+                  isSelected ? 'text-[#F5EFE7]/80' : 'text-[#5e5460] dark:text-[#C8B5B2]'
                 }`}>
                   {mood.quote}
                 </p>
 
                 {/* Palette indicator dots */}
-                <div className="flex items-center gap-1.5 mt-2.5 pt-2 border-t border-black/5">
+                <div className="flex items-center gap-1.5 mt-2.5 pt-2 border-t border-black/5 dark:border-white/10">
                   {mood.palette.map((color, idx) => (
                     <span
                       key={idx}
@@ -227,7 +227,7 @@ export const MoodSelector: React.FC<MoodSelectorProps> = ({
                     />
                   ))}
                   <span className={`text-[9px] ml-auto font-medium ${
-                    isSelected ? 'text-[#C6A77D]' : 'text-[#5e5460]'
+                    isSelected ? 'text-[#C6A77D]' : 'text-[#5e5460] dark:text-[#C8B5B2]'
                   }`}>
                     Curated
                   </span>
@@ -244,23 +244,23 @@ export const MoodSelector: React.FC<MoodSelectorProps> = ({
         <div id="mood-recommendations" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-6">
           
           {/* Dynamic Editorial Headline Bar */}
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#C6A77D]/40 shadow-md mb-8">
+          <div className="bg-white dark:bg-[#1E1215] rounded-3xl p-6 sm:p-8 border border-[#C6A77D]/40 dark:border-[#C8A49F]/30 shadow-md mb-8">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
               
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-2xl">{activeMoodObj.emoji}</span>
-                  <span className="text-xs font-bold uppercase tracking-widest text-[#6D3546]">
+                  <span className="text-xs font-bold uppercase tracking-widest text-[#6D3546] dark:text-[#E8C5C0]">
                     Curated Luxury Capsule
                   </span>
                 </div>
-                <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#292727]">
+                <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#292727] dark:text-[#F5ECE4]">
                   {activeMoodObj.headline}
                 </h3>
-                <p className="text-sm text-[#5e5460] mt-1.5 leading-relaxed">
+                <p className="text-sm text-[#5e5460] dark:text-[#C8B5B2] mt-1.5 leading-relaxed">
                   {activeMoodObj.outfitAdvice}
                 </p>
-                <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-[#6D3546]">
+                <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-[#6D3546] dark:text-[#E8C5C0]">
                   <span className="font-semibold">Style Palette:</span>
                   {activeMoodObj.palette.map((color, i) => (
                     <span
@@ -275,42 +275,42 @@ export const MoodSelector: React.FC<MoodSelectorProps> = ({
               </div>
 
               {/* RÉNÉ AI Stylist Card */}
-              <div className="lg:w-96 bg-[#F5EFE7] rounded-2xl p-4 sm:p-5 border border-[#C6A77D]/40 shrink-0">
+              <div className="lg:w-96 bg-[#F5EFE7] dark:bg-[#241418] rounded-2xl p-4 sm:p-5 border border-[#C6A77D]/40 dark:border-[#C8A49F]/25 shrink-0">
                 <div className="flex items-center gap-3 mb-2.5">
                   <img
                     src={reniAvatar}
                     alt="RÉNÉ Stylist"
-                    className="w-11 h-11 rounded-full object-cover border-2 border-[#6D3546] shadow-xs"
+                    className="w-11 h-11 rounded-full object-cover border-2 border-[#6D3546] dark:border-[#E8C5C0] shadow-xs"
                   />
                   <div>
-                    <h4 className="text-xs font-bold text-[#6D3546] uppercase tracking-wider flex items-center gap-1.5">
+                    <h4 className="text-xs font-bold text-[#6D3546] dark:text-[#E8C5C0] uppercase tracking-wider flex items-center gap-1.5">
                       <Bot className="w-3.5 h-3.5 text-[#C6A77D]" />
                       <span>RÉNÉ’s Mood Verdict</span>
                     </h4>
-                    <p className="text-[11px] text-[#5e5460]">Personalized ensemble curation</p>
+                    <p className="text-[11px] text-[#5e5460] dark:text-[#C8B5B2]">Personalized ensemble curation</p>
                   </div>
                 </div>
 
-                <div className="space-y-1.5 text-xs text-[#292727] mb-3">
+                <div className="space-y-1.5 text-xs text-[#292727] dark:text-[#F5ECE4] mb-3">
                   <div className="line-clamp-1">
-                    <span className="font-semibold text-[#6D3546]">Outfit: </span>
+                    <span className="font-semibold text-[#6D3546] dark:text-[#E8C5C0]">Outfit: </span>
                     <span>{activeMoodObj.reneRecommendation.outfitName} ({activeMoodObj.reneRecommendation.outfitPrice})</span>
                   </div>
                   <div className="line-clamp-1">
-                    <span className="font-semibold text-[#6D3546]">Jewellery: </span>
+                    <span className="font-semibold text-[#6D3546] dark:text-[#E8C5C0]">Jewellery: </span>
                     <span>{activeMoodObj.reneRecommendation.jewellery}</span>
                   </div>
                   <div className="line-clamp-1">
-                    <span className="font-semibold text-[#6D3546]">Footwear: </span>
+                    <span className="font-semibold text-[#6D3546] dark:text-[#E8C5C0]">Footwear: </span>
                     <span>{activeMoodObj.reneRecommendation.footwear}</span>
                   </div>
                   <div className="line-clamp-1">
-                    <span className="font-semibold text-[#6D3546]">Handbag: </span>
+                    <span className="font-semibold text-[#6D3546] dark:text-[#E8C5C0]">Handbag: </span>
                     <span>{activeMoodObj.reneRecommendation.bag}</span>
                   </div>
                 </div>
 
-                <p className="text-[11px] text-[#5e5460] italic border-t border-[#C6A77D]/20 pt-2 mb-3">
+                <p className="text-[11px] text-[#5e5460] dark:text-[#C8B5B2] italic border-t border-[#C6A77D]/20 pt-2 mb-3">
                   "{activeMoodObj.reneRecommendation.explanation}"
                 </p>
 
@@ -330,7 +330,7 @@ export const MoodSelector: React.FC<MoodSelectorProps> = ({
 
           {/* Sub-Category Filter Tabs (All, For Her, For Him, Accessories) */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-            <div className="flex items-center gap-2 p-1 bg-white rounded-2xl border border-[#C6A77D]/40 shadow-xs overflow-x-auto scrollbar-none">
+            <div className="flex items-center gap-2 p-1 bg-white dark:bg-[#1E1215] rounded-2xl border border-[#C6A77D]/40 dark:border-[#C8A49F]/25 shadow-xs overflow-x-auto scrollbar-none">
               {[
                 { id: 'all', label: 'All Mood Looks' },
                 { id: 'her', label: 'For Her 🎀' },
@@ -343,7 +343,7 @@ export const MoodSelector: React.FC<MoodSelectorProps> = ({
                   className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
                     activeTab === tab.id
                       ? 'bg-[#6D3546] text-white shadow-xs'
-                      : 'text-[#5e5460] hover:text-[#6D3546] hover:bg-[#F5EFE7]'
+                      : 'text-[#5e5460] dark:text-[#C8B5B2] hover:text-[#6D3546] dark:hover:text-[#F5ECE4] hover:bg-[#F5EFE7] dark:hover:bg-[#28171B]'
                   }`}
                 >
                   {tab.label}
@@ -351,9 +351,9 @@ export const MoodSelector: React.FC<MoodSelectorProps> = ({
               ))}
             </div>
 
-            <div className="text-xs text-[#5e5460]">
-              Showing <span className="font-bold text-[#6D3546]">{moodProducts.length}</span> pieces for{' '}
-              <span className="font-semibold text-[#292727]">{activeMoodObj.label}</span>
+            <div className="text-xs text-[#5e5460] dark:text-[#C8B5B2]">
+              Showing <span className="font-bold text-[#6D3546] dark:text-[#E8C5C0]">{moodProducts.length}</span> pieces for{' '}
+              <span className="font-semibold text-[#292727] dark:text-[#F5ECE4]">{activeMoodObj.label}</span>
             </div>
           </div>
 
@@ -370,11 +370,11 @@ export const MoodSelector: React.FC<MoodSelectorProps> = ({
                   <div
                     key={product.id}
                     onClick={() => onOpenProductDetail(product)}
-                    className="group relative bg-white rounded-2xl overflow-hidden border border-[#C6A77D]/35 shadow-xs hover:shadow-xl hover:border-[#6D3546]/50 transition-all duration-300 flex flex-col justify-between cursor-pointer"
+                    className="group relative bg-white dark:bg-[#1E1215] rounded-2xl overflow-hidden border border-[#C6A77D]/35 dark:border-[#C8A49F]/25 shadow-xs hover:shadow-xl hover:border-[#6D3546]/50 dark:hover:border-[#E8C5C0]/50 transition-all duration-300 flex flex-col justify-between cursor-pointer"
                   >
                     
                     {/* Top Image Container */}
-                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F5EFE7] flex items-center justify-center p-2">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F5EFE7] dark:bg-[#28171B] flex items-center justify-center p-2">
                       <img
                         src={getImage(`product-${product.id}`, product.images[0])}
                         alt={product.name}
@@ -390,18 +390,18 @@ export const MoodSelector: React.FC<MoodSelectorProps> = ({
                           onToggleWishlist(product);
                         }}
                         aria-label="Save to Wishlist"
-                        className="absolute top-3 right-3 p-2 rounded-full bg-white/90 text-[#6D3546] hover:bg-white hover:scale-110 shadow-sm transition-all z-10 cursor-pointer"
+                        className="absolute top-3 right-3 p-2 rounded-full bg-white/90 dark:bg-[#140B0D]/85 text-[#6D3546] dark:text-[#E8C5C0] hover:bg-white dark:hover:bg-[#140B0D] hover:scale-110 shadow-sm transition-all z-10 cursor-pointer"
                       >
                         <Heart
                           className={`w-4 h-4 transition-colors ${
-                            wish ? 'fill-[#6D3546] text-[#6D3546]' : 'text-[#5e5460]'
+                            wish ? 'fill-[#6D3546] dark:fill-[#E8C5C0] text-[#6D3546] dark:text-[#E8C5C0]' : 'text-[#5e5460] dark:text-[#C8B5B2]'
                           }`}
                         />
                       </button>
 
                       {/* Category Badge & Mood Tag */}
                       <div className="absolute top-3 left-3 flex flex-wrap items-center gap-1.5 z-10">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#292727] bg-white/95 backdrop-blur-xs px-2.5 py-1 rounded-full shadow-xs">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#292727] dark:text-[#F5ECE4] bg-white/95 dark:bg-[#140B0D]/90 backdrop-blur-xs px-2.5 py-1 rounded-full shadow-xs">
                           {product.category === 'her' ? 'For Her' : product.category === 'him' ? 'For Him' : 'Accessory'}
                         </span>
                         <span className="text-[10px] font-semibold text-white bg-[#6D3546]/95 backdrop-blur-xs px-2 py-0.5 rounded-full shadow-xs">
@@ -416,7 +416,7 @@ export const MoodSelector: React.FC<MoodSelectorProps> = ({
                             e.stopPropagation();
                             onOpenProductDetail(product);
                           }}
-                          className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-white/95 text-[#6D3546] text-xs font-semibold shadow-md hover:bg-white transition-colors cursor-pointer"
+                          className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-white/95 dark:bg-[#1E1215]/95 text-[#6D3546] dark:text-[#F5ECE4] text-xs font-semibold shadow-md hover:bg-white dark:hover:bg-[#28171B] transition-colors cursor-pointer"
                         >
                           <Eye className="w-3.5 h-3.5" />
                           <span>View Details</span>
@@ -429,20 +429,20 @@ export const MoodSelector: React.FC<MoodSelectorProps> = ({
                       <div>
                         
                         {/* Occasion / Brand Tag */}
-                        <div className="text-[11px] text-[#5e5460] flex items-center gap-1.5 mb-1">
-                          <span className="font-semibold text-[#6D3546]">{product.brand}</span>
+                        <div className="text-[11px] text-[#5e5460] dark:text-[#C8B5B2] flex items-center gap-1.5 mb-1">
+                          <span className="font-semibold text-[#6D3546] dark:text-[#E8C5C0]">{product.brand}</span>
                           <span aria-hidden="true">·</span>
                           <span className="capitalize">{product.occasions[0]?.replace('-', ' ') || 'Occasion'}</span>
                         </div>
 
                         {/* Product Title */}
-                        <h4 className="font-serif text-base font-bold text-[#292727] group-hover:text-[#6D3546] transition-colors line-clamp-1 mb-1">
+                        <h4 className="font-serif text-base font-bold text-[#292727] dark:text-[#F5ECE4] group-hover:text-[#6D3546] dark:group-hover:text-[#E8C5C0] transition-colors line-clamp-1 mb-1">
                           {product.name}
                         </h4>
 
                         {/* Demo Sizes */}
-                        <div className="flex items-center gap-1 mb-3 text-[11px] text-[#5e5460]">
-                          <span className="font-semibold text-[#292727]">Demo Sizes:</span>
+                        <div className="flex items-center gap-1 mb-3 text-[11px] text-[#5e5460] dark:text-[#C8B5B2]">
+                          <span className="font-semibold text-[#292727] dark:text-[#F5ECE4]">Demo Sizes:</span>
                           <span className="line-clamp-1">
                             {product.sizes.length > 0 ? product.sizes.slice(0, 3).join(', ') : 'Free Size'}
                           </span>
@@ -450,10 +450,10 @@ export const MoodSelector: React.FC<MoodSelectorProps> = ({
 
                         {/* Rental Duration Selector: 2 days, 4 days, or 7 days */}
                         <div className="mb-3" onClick={(e) => e.stopPropagation()}>
-                          <div className="text-[10px] text-[#5e5460] font-semibold uppercase tracking-wider mb-1.5">
+                          <div className="text-[10px] text-[#5e5460] dark:text-[#C8B5B2] font-semibold uppercase tracking-wider mb-1.5">
                             Rental Duration:
                           </div>
-                          <div className="grid grid-cols-3 gap-1 bg-[#F5EFE7] p-1 rounded-xl border border-[#C6A77D]/30">
+                          <div className="grid grid-cols-3 gap-1 bg-[#F5EFE7] dark:bg-[#241418] p-1 rounded-xl border border-[#C6A77D]/30 dark:border-[#C8A49F]/20">
                             {[2, 4, 7].map((days) => (
                               <button
                                 key={days}
@@ -461,7 +461,7 @@ export const MoodSelector: React.FC<MoodSelectorProps> = ({
                                 className={`py-1 text-[11px] font-semibold rounded-lg transition-all cursor-pointer ${
                                   currentDuration === days
                                     ? 'bg-[#6D3546] text-white shadow-xs'
-                                    : 'text-[#5e5460] hover:text-[#292727] hover:bg-white/60'
+                                    : 'text-[#5e5460] dark:text-[#C8B5B2] hover:text-[#292727] dark:hover:text-[#F5ECE4] hover:bg-white/60 dark:hover:bg-[#321B21]'
                                 }`}
                               >
                                 {days} Days
@@ -474,25 +474,25 @@ export const MoodSelector: React.FC<MoodSelectorProps> = ({
                         <div className="flex items-baseline justify-between mb-2">
                           <div>
                             <div className="flex items-baseline gap-1">
-                              <span className="font-serif text-lg font-bold text-[#6D3546] font-mono tabular-nums">
+                              <span className="font-serif text-lg font-bold text-[#6D3546] dark:text-[#E8C5C0] font-mono tabular-nums">
                                 ₹{dynamicPrice.toLocaleString()}
                               </span>
-                              <span className="text-[11px] text-[#5e5460]">
+                              <span className="text-[11px] text-[#5e5460] dark:text-[#C8B5B2]">
                                 / {currentDuration} days
                               </span>
                             </div>
-                            <span className="text-[10px] text-[#5e5460] line-through block">
+                            <span className="text-[10px] text-[#5e5460] dark:text-[#C8B5B2] line-through block">
                               Retail ₹{product.retailPrice.toLocaleString()}
                             </span>
                           </div>
 
-                          <span className="text-[10px] font-medium text-[#292727] bg-[#F5EFE7] px-2 py-0.5 rounded-md border border-[#C6A77D]/30">
+                          <span className="text-[10px] font-medium text-[#292727] dark:text-[#F5ECE4] bg-[#F5EFE7] dark:bg-[#28171B] px-2 py-0.5 rounded-md border border-[#C6A77D]/30 dark:border-[#C8A49F]/20">
                             Deposit: ₹{product.deposit}
                           </span>
                         </div>
 
                         {/* College Project Disclaimer */}
-                        <p className="text-[9px] text-[#8c828d] italic mb-3">
+                        <p className="text-[9px] text-[#8c828d] dark:text-[#A99390] italic mb-3">
                           College project demo · Sample prices only
                         </p>
 
@@ -505,7 +505,7 @@ export const MoodSelector: React.FC<MoodSelectorProps> = ({
                             e.stopPropagation();
                             onOpenProductDetail(product);
                           }}
-                          className="px-3 py-2 rounded-xl border border-[#C6A77D]/50 text-[#6D3546] hover:bg-[#F5EFE7] text-xs font-semibold transition-colors cursor-pointer"
+                          className="px-3 py-2 rounded-xl border border-[#C6A77D]/50 dark:border-[#C8A49F]/30 text-[#6D3546] dark:text-[#E8C5C0] hover:bg-[#F5EFE7] dark:hover:bg-[#28171B] text-xs font-semibold transition-colors cursor-pointer"
                         >
                           Details
                         </button>
@@ -540,12 +540,12 @@ export const MoodSelector: React.FC<MoodSelectorProps> = ({
             </div>
           ) : (
             /* Clear Empty State */
-            <div className="bg-white rounded-3xl p-12 text-center border border-[#C6A77D]/40 shadow-xs max-w-xl mx-auto">
+            <div className="bg-white dark:bg-[#1E1215] rounded-3xl p-12 text-center border border-[#C6A77D]/40 dark:border-[#C8A49F]/25 shadow-xs max-w-xl mx-auto">
               <span className="text-4xl block mb-3">✨</span>
-              <h4 className="font-serif text-xl font-bold text-[#292727] mb-2">
+              <h4 className="font-serif text-xl font-bold text-[#292727] dark:text-[#F5ECE4] mb-2">
                 No matching pieces in this sub-category
               </h4>
-              <p className="text-sm text-[#5e5460] mb-5">
+              <p className="text-sm text-[#5e5460] dark:text-[#C8B5B2] mb-5">
                 We couldn't find pieces under "{activeTab === 'her' ? 'For Her' : activeTab === 'him' ? 'For Him' : 'Accessories'}" for the {activeMoodObj.label} mood.
               </p>
               <button
@@ -558,17 +558,17 @@ export const MoodSelector: React.FC<MoodSelectorProps> = ({
           )}
 
           {/* 4. Curated Coordinated Accessories Showcase */}
-          <div className="mt-14 pt-10 border-t border-[#C6A77D]/30">
+          <div className="mt-14 pt-10 border-t border-[#C6A77D]/30 dark:border-[#C8A49F]/20">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
               <div>
-                <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#6D3546] mb-1">
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#6D3546] dark:text-[#E8C5C0] mb-1">
                   <Gem className="w-3.5 h-3.5 text-[#C6A77D]" />
                   <span>Coordinated Accessories for {activeMoodObj.label}</span>
                 </div>
-                <h3 className="font-serif text-2xl font-bold text-[#292727]">
+                <h3 className="font-serif text-2xl font-bold text-[#292727] dark:text-[#F5ECE4]">
                   Complete Your Look With Matching Pieces
                 </h3>
-                <p className="text-xs text-[#5e5460] mt-1">
+                <p className="text-xs text-[#5e5460] dark:text-[#C8B5B2] mt-1">
                   {activeMoodObj.accessoryAdvice}
                 </p>
               </div>
@@ -578,10 +578,10 @@ export const MoodSelector: React.FC<MoodSelectorProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               
               {/* Category 1: Earrings & Jewellery */}
-              <div className="bg-white rounded-2xl p-4 border border-[#C6A77D]/35 shadow-xs">
+              <div className="bg-white dark:bg-[#1E1215] rounded-2xl p-4 border border-[#C6A77D]/35 dark:border-[#C8A49F]/25 shadow-xs">
                 <div className="flex items-center gap-2 pb-3 mb-3 border-b border-[#C6A77D]/20">
-                  <Gem className="w-4 h-4 text-[#6D3546]" />
-                  <h4 className="font-serif text-sm font-bold text-[#292727]">
+                  <Gem className="w-4 h-4 text-[#6D3546] dark:text-[#E8C5C0]" />
+                  <h4 className="font-serif text-sm font-bold text-[#292727] dark:text-[#F5ECE4]">
                     Matching Jewellery & Earrings
                   </h4>
                 </div>
@@ -592,23 +592,23 @@ export const MoodSelector: React.FC<MoodSelectorProps> = ({
                       <div
                         key={item.id}
                         onClick={() => onOpenProductDetail(item)}
-                        className="flex items-center gap-3 p-2 rounded-xl hover:bg-[#F5EFE7] transition-colors cursor-pointer group"
+                        className="flex items-center gap-3 p-2 rounded-xl hover:bg-[#F5EFE7] dark:hover:bg-[#28171B] transition-colors cursor-pointer group"
                       >
                         <img
                           src={getImage(`product-${item.id}`, item.images[0])}
                           alt={item.name}
-                          className="w-14 h-14 rounded-lg object-contain p-1 bg-white border border-[#C6A77D]/30 shrink-0"
+                          className="w-14 h-14 rounded-lg object-contain p-1 bg-white dark:bg-[#140B0D] border border-[#C6A77D]/30 shrink-0"
                         />
                         <div className="flex-1 min-w-0">
-                          <h5 className="text-xs font-bold text-[#292727] group-hover:text-[#6D3546] line-clamp-1">
+                          <h5 className="text-xs font-bold text-[#292727] dark:text-[#F5ECE4] group-hover:text-[#6D3546] dark:group-hover:text-[#E8C5C0] line-clamp-1">
                             {item.name}
                           </h5>
-                          <p className="text-[11px] text-[#5e5460] line-clamp-1">{item.subCategory}</p>
+                          <p className="text-[11px] text-[#5e5460] dark:text-[#C8B5B2] line-clamp-1">{item.subCategory}</p>
                           <div className="flex items-center justify-between mt-1">
-                            <span className="text-xs font-mono font-bold text-[#6D3546]">
+                            <span className="text-xs font-mono font-bold text-[#6D3546] dark:text-[#E8C5C0]">
                               ₹{item.rentalPrice4Days} / 4 days
                             </span>
-                            <span className="text-[10px] text-[#6D3546] font-semibold group-hover:underline">
+                            <span className="text-[10px] text-[#6D3546] dark:text-[#E8C5C0] font-semibold group-hover:underline">
                               View →
                             </span>
                           </div>
@@ -616,16 +616,16 @@ export const MoodSelector: React.FC<MoodSelectorProps> = ({
                       </div>
                     ))
                   ) : (
-                    <p className="text-xs text-[#5e5460] py-4 text-center">No matching jewellery</p>
+                    <p className="text-xs text-[#5e5460] dark:text-[#C8B5B2] py-4 text-center">No matching jewellery</p>
                   )}
                 </div>
               </div>
 
               {/* Category 2: Designer Footwear */}
-              <div className="bg-white rounded-2xl p-4 border border-[#C6A77D]/35 shadow-xs">
+              <div className="bg-white dark:bg-[#1E1215] rounded-2xl p-4 border border-[#C6A77D]/35 dark:border-[#C8A49F]/25 shadow-xs">
                 <div className="flex items-center gap-2 pb-3 mb-3 border-b border-[#C6A77D]/20">
-                  <Footprints className="w-4 h-4 text-[#6D3546]" />
-                  <h4 className="font-serif text-sm font-bold text-[#292727]">
+                  <Footprints className="w-4 h-4 text-[#6D3546] dark:text-[#E8C5C0]" />
+                  <h4 className="font-serif text-sm font-bold text-[#292727] dark:text-[#F5ECE4]">
                     Suitable Footwear
                   </h4>
                 </div>
@@ -636,23 +636,23 @@ export const MoodSelector: React.FC<MoodSelectorProps> = ({
                       <div
                         key={item.id}
                         onClick={() => onOpenProductDetail(item)}
-                        className="flex items-center gap-3 p-2 rounded-xl hover:bg-[#F5EFE7] transition-colors cursor-pointer group"
+                        className="flex items-center gap-3 p-2 rounded-xl hover:bg-[#F5EFE7] dark:hover:bg-[#28171B] transition-colors cursor-pointer group"
                       >
                         <img
                           src={getImage(`product-${item.id}`, item.images[0])}
                           alt={item.name}
-                          className="w-14 h-14 rounded-lg object-contain p-1 bg-white border border-[#C6A77D]/30 shrink-0"
+                          className="w-14 h-14 rounded-lg object-contain p-1 bg-white dark:bg-[#140B0D] border border-[#C6A77D]/30 shrink-0"
                         />
                         <div className="flex-1 min-w-0">
-                          <h5 className="text-xs font-bold text-[#292727] group-hover:text-[#6D3546] line-clamp-1">
+                          <h5 className="text-xs font-bold text-[#292727] dark:text-[#F5ECE4] group-hover:text-[#6D3546] dark:group-hover:text-[#E8C5C0] line-clamp-1">
                             {item.name}
                           </h5>
-                          <p className="text-[11px] text-[#5e5460] line-clamp-1">{item.subCategory}</p>
+                          <p className="text-[11px] text-[#5e5460] dark:text-[#C8B5B2] line-clamp-1">{item.subCategory}</p>
                           <div className="flex items-center justify-between mt-1">
-                            <span className="text-xs font-mono font-bold text-[#6D3546]">
+                            <span className="text-xs font-mono font-bold text-[#6D3546] dark:text-[#E8C5C0]">
                               ₹{item.rentalPrice4Days} / 4 days
                             </span>
-                            <span className="text-[10px] text-[#6D3546] font-semibold group-hover:underline">
+                            <span className="text-[10px] text-[#6D3546] dark:text-[#E8C5C0] font-semibold group-hover:underline">
                               View →
                             </span>
                           </div>
@@ -660,16 +660,16 @@ export const MoodSelector: React.FC<MoodSelectorProps> = ({
                       </div>
                     ))
                   ) : (
-                    <p className="text-xs text-[#5e5460] py-4 text-center">No matching footwear</p>
+                    <p className="text-xs text-[#5e5460] dark:text-[#C8B5B2] py-4 text-center">No matching footwear</p>
                   )}
                 </div>
               </div>
 
               {/* Category 3: Handbags & Clutches */}
-              <div className="bg-white rounded-2xl p-4 border border-[#C6A77D]/35 shadow-xs">
+              <div className="bg-white dark:bg-[#1E1215] rounded-2xl p-4 border border-[#C6A77D]/35 dark:border-[#C8A49F]/25 shadow-xs">
                 <div className="flex items-center gap-2 pb-3 mb-3 border-b border-[#C6A77D]/20">
-                  <Briefcase className="w-4 h-4 text-[#6D3546]" />
-                  <h4 className="font-serif text-sm font-bold text-[#292727]">
+                  <Briefcase className="w-4 h-4 text-[#6D3546] dark:text-[#E8C5C0]" />
+                  <h4 className="font-serif text-sm font-bold text-[#292727] dark:text-[#F5ECE4]">
                     Coordinating Handbags & Clutches
                   </h4>
                 </div>
@@ -680,23 +680,23 @@ export const MoodSelector: React.FC<MoodSelectorProps> = ({
                       <div
                         key={item.id}
                         onClick={() => onOpenProductDetail(item)}
-                        className="flex items-center gap-3 p-2 rounded-xl hover:bg-[#F5EFE7] transition-colors cursor-pointer group"
+                        className="flex items-center gap-3 p-2 rounded-xl hover:bg-[#F5EFE7] dark:hover:bg-[#28171B] transition-colors cursor-pointer group"
                       >
                         <img
                           src={getImage(`product-${item.id}`, item.images[0])}
                           alt={item.name}
-                          className="w-14 h-14 rounded-lg object-contain p-1 bg-white border border-[#C6A77D]/30 shrink-0"
+                          className="w-14 h-14 rounded-lg object-contain p-1 bg-white dark:bg-[#140B0D] border border-[#C6A77D]/30 shrink-0"
                         />
                         <div className="flex-1 min-w-0">
-                          <h5 className="text-xs font-bold text-[#292727] group-hover:text-[#6D3546] line-clamp-1">
+                          <h5 className="text-xs font-bold text-[#292727] dark:text-[#F5ECE4] group-hover:text-[#6D3546] dark:group-hover:text-[#E8C5C0] line-clamp-1">
                             {item.name}
                           </h5>
-                          <p className="text-[11px] text-[#5e5460] line-clamp-1">{item.subCategory}</p>
+                          <p className="text-[11px] text-[#5e5460] dark:text-[#C8B5B2] line-clamp-1">{item.subCategory}</p>
                           <div className="flex items-center justify-between mt-1">
-                            <span className="text-xs font-mono font-bold text-[#6D3546]">
+                            <span className="text-xs font-mono font-bold text-[#6D3546] dark:text-[#E8C5C0]">
                               ₹{item.rentalPrice4Days} / 4 days
                             </span>
-                            <span className="text-[10px] text-[#6D3546] font-semibold group-hover:underline">
+                            <span className="text-[10px] text-[#6D3546] dark:text-[#E8C5C0] font-semibold group-hover:underline">
                               View →
                             </span>
                           </div>
@@ -704,7 +704,7 @@ export const MoodSelector: React.FC<MoodSelectorProps> = ({
                       </div>
                     ))
                   ) : (
-                    <p className="text-xs text-[#5e5460] py-4 text-center">No matching handbags</p>
+                    <p className="text-xs text-[#5e5460] dark:text-[#C8B5B2] py-4 text-center">No matching handbags</p>
                   )}
                 </div>
               </div>

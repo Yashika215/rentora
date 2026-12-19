@@ -96,20 +96,20 @@ export const TheRentoraEdit: React.FC<TheRentoraEditProps> = ({ onExploreProduct
   const fullStory = selectedArticle ? ARTICLE_FULL_STORIES[selectedArticle.id] : null;
 
   return (
-    <section id="edit" className="py-16 bg-[#EEE4DA] border-b border-[#C8A49F]/30">
+    <section id="edit" className="py-16 bg-[#EEE4DA] dark:bg-[#140B0D] border-b border-[#C8A49F]/30 dark:border-[#C8A49F]/15 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-[#4D0E13] mb-2">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-[#4D0E13] dark:text-[#E8C5C0] mb-2">
               <BookOpen className="w-3.5 h-3.5 text-[#C8A49F]" />
               <span>Editorial Journal</span>
             </div>
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-[#2D1517] tracking-tight">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-[#2D1517] dark:text-[#F5ECE4] tracking-tight">
               The RENTORA Edit 🎀
             </h2>
-            <p className="text-sm text-[#5e5460] mt-1 max-w-xl">
+            <p className="text-sm text-[#5e5460] dark:text-[#C8B5B2] mt-1 max-w-xl">
               Curated styling essays, body-positive fit guides, seasonal edits, and bestie fashion hacks from RÉNÉ.
             </p>
           </div>
@@ -121,10 +121,10 @@ export const TheRentoraEdit: React.FC<TheRentoraEditProps> = ({ onExploreProduct
             <div
               key={article.id}
               onClick={() => setSelectedArticle(article)}
-              className="group bg-white rounded-2xl overflow-hidden border border-[#C8A49F]/30 shadow-xs hover:shadow-lg hover:border-[#4D0E13]/40 transition-all duration-300 flex flex-col justify-between cursor-pointer"
+              className="group bg-white dark:bg-[#1E1215] rounded-2xl overflow-hidden border border-[#C8A49F]/30 dark:border-[#C8A49F]/25 shadow-xs hover:shadow-lg hover:border-[#4D0E13]/40 dark:hover:border-[#C8A49F]/50 transition-all duration-300 flex flex-col justify-between cursor-pointer"
             >
               <div>
-                <div className="relative aspect-[16/10] overflow-hidden bg-[#FAF5F0] flex items-center justify-center p-2">
+                <div className="relative aspect-[16/10] overflow-hidden bg-[#FAF5F0] dark:bg-[#28171B] flex items-center justify-center p-2">
                   <img
                     src={article.image}
                     alt={article.title}
@@ -132,30 +132,30 @@ export const TheRentoraEdit: React.FC<TheRentoraEditProps> = ({ onExploreProduct
                     loading="lazy"
                     referrerPolicy="no-referrer"
                   />
-                  <span className="absolute top-3 left-3 text-[10px] uppercase font-bold tracking-wider text-[#4D0E13] bg-[#EEE4DA]/90 backdrop-blur-xs px-2.5 py-0.5 rounded-full border border-[#C8A49F]/40">
+                  <span className="absolute top-3 left-3 text-[10px] uppercase font-bold tracking-wider text-[#4D0E13] dark:text-[#E8C5C0] bg-[#EEE4DA]/90 dark:bg-[#1E1215]/90 backdrop-blur-xs px-2.5 py-0.5 rounded-full border border-[#C8A49F]/40 dark:border-[#C8A49F]/30">
                     {article.category}
                   </span>
                 </div>
 
                 <div className="p-5">
-                  <div className="flex items-center gap-2 text-[11px] text-[#5e5460] mb-2">
+                  <div className="flex items-center gap-2 text-[11px] text-[#5e5460] dark:text-[#C8B5B2] mb-2">
                     <Clock className="w-3 h-3 text-[#C8A49F]" />
                     <span>{article.readTime}</span>
                     <span>·</span>
-                    <span className="font-semibold text-[#4D0E13]">{article.tag}</span>
+                    <span className="font-semibold text-[#4D0E13] dark:text-[#E8C5C0]">{article.tag}</span>
                   </div>
 
-                  <h3 className="font-serif text-base font-bold text-[#2D1517] group-hover:text-[#4D0E13] transition-colors leading-snug mb-2">
+                  <h3 className="font-serif text-base font-bold text-[#2D1517] dark:text-[#F5ECE4] group-hover:text-[#4D0E13] dark:group-hover:text-[#E8C5C0] transition-colors leading-snug mb-2">
                     {article.title}
                   </h3>
 
-                  <p className="text-xs text-[#5e5460] line-clamp-3 leading-relaxed">
+                  <p className="text-xs text-[#5e5460] dark:text-[#C8B5B2] line-clamp-3 leading-relaxed">
                     {article.excerpt}
                   </p>
                 </div>
               </div>
 
-              <div className="p-5 pt-0 border-t border-[#C8A49F]/15 flex items-center justify-between text-xs font-semibold text-[#4D0E13] group-hover:underline">
+              <div className="p-5 pt-0 border-t border-[#C8A49F]/15 flex items-center justify-between text-xs font-semibold text-[#4D0E13] dark:text-[#E8C5C0] group-hover:underline">
                 <span>Read Story</span>
                 <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" />
               </div>
@@ -167,16 +167,16 @@ export const TheRentoraEdit: React.FC<TheRentoraEditProps> = ({ onExploreProduct
 
       {/* Article Reader Modal */}
       {selectedArticle && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 dark:bg-black/75 backdrop-blur-xs animate-fadeIn">
           <div 
-            className="relative w-full max-w-2xl bg-white rounded-3xl overflow-hidden shadow-2xl border border-[#C8A49F]/40 max-h-[88vh] flex flex-col p-6 sm:p-8"
+            className="relative w-full max-w-2xl bg-white dark:bg-[#1E1215] rounded-3xl overflow-hidden shadow-2xl border border-[#C8A49F]/40 dark:border-[#C8A49F]/30 max-h-[88vh] flex flex-col p-6 sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top Navigation Bar with Back Button */}
-            <div className="flex items-center justify-between pb-4 mb-4 border-b border-[#C8A49F]/20">
+            <div className="flex items-center justify-between pb-4 mb-4 border-b border-[#C8A49F]/20 dark:border-[#C8A49F]/15">
               <button
                 onClick={() => setSelectedArticle(null)}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4D0E13] hover:text-[#3b172b] bg-[#EEE4DA] hover:bg-[#C8A49F]/30 px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4D0E13] dark:text-[#E8C5C0] hover:text-[#3b172b] dark:hover:text-white bg-[#EEE4DA] dark:bg-[#28171B] hover:bg-[#C8A49F]/30 dark:hover:bg-[#351D22] px-3 py-1.5 rounded-full transition-colors cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>← Back to Journal</span>
@@ -184,7 +184,7 @@ export const TheRentoraEdit: React.FC<TheRentoraEditProps> = ({ onExploreProduct
 
               <button
                 onClick={() => setSelectedArticle(null)}
-                className="p-1.5 rounded-full hover:bg-gray-100 text-[#2D1517] transition-colors cursor-pointer"
+                className="p-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-[#28171B] text-[#2D1517] dark:text-[#F5ECE4] transition-colors cursor-pointer"
                 title="Close"
               >
                 <X className="w-5 h-5" />
@@ -196,12 +196,12 @@ export const TheRentoraEdit: React.FC<TheRentoraEditProps> = ({ onExploreProduct
                 <span className="text-xs uppercase font-bold text-[#C8A49F] tracking-wider block mb-1">
                   {selectedArticle.category} · {selectedArticle.readTime} · {fullStory?.recommendedTag || selectedArticle.tag}
                 </span>
-                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#2D1517] leading-tight">
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#2D1517] dark:text-[#F5ECE4] leading-tight">
                   {selectedArticle.title}
                 </h2>
               </div>
 
-              <div className="aspect-[16/9] rounded-2xl overflow-hidden border border-[#C8A49F]/30 shadow-xs bg-[#FAF5F0] flex items-center justify-center p-2">
+              <div className="aspect-[16/9] rounded-2xl overflow-hidden border border-[#C8A49F]/30 dark:border-[#C8A49F]/25 shadow-xs bg-[#FAF5F0] dark:bg-[#28171B] flex items-center justify-center p-2">
                 <img
                   src={selectedArticle.image}
                   alt={selectedArticle.title}
@@ -209,24 +209,24 @@ export const TheRentoraEdit: React.FC<TheRentoraEditProps> = ({ onExploreProduct
                 />
               </div>
 
-              <div className="prose text-sm text-[#5e5460] space-y-4 leading-relaxed">
-                <p className="font-medium text-[#2D1517] text-base leading-snug">
+              <div className="prose text-sm text-[#5e5460] dark:text-[#C8B5B2] space-y-4 leading-relaxed">
+                <p className="font-medium text-[#2D1517] dark:text-[#F5ECE4] text-base leading-snug">
                   {fullStory?.intro || selectedArticle.excerpt}
                 </p>
 
                 {fullStory?.sections.map((sec, idx) => (
-                  <div key={idx} className="p-4 bg-[#fbf3ec] rounded-2xl border border-[#C8A49F]/20">
-                    <h4 className="font-serif text-base font-bold text-[#4D0E13] mb-1.5">
+                  <div key={idx} className="p-4 bg-[#fbf3ec] dark:bg-[#241418] rounded-2xl border border-[#C8A49F]/20 dark:border-[#C8A49F]/20">
+                    <h4 className="font-serif text-base font-bold text-[#4D0E13] dark:text-[#E8C5C0] mb-1.5">
                       {sec.title}
                     </h4>
-                    <p className="text-xs text-[#5e5460] leading-relaxed">
+                    <p className="text-xs text-[#5e5460] dark:text-[#C8B5B2] leading-relaxed">
                       {sec.body}
                     </p>
                   </div>
                 ))}
 
                 {fullStory?.quote && (
-                  <div className="p-4 bg-[#EEE4DA] rounded-2xl border border-[#C8A49F]/30 text-xs text-[#4D0E13]">
+                  <div className="p-4 bg-[#EEE4DA] dark:bg-[#28171B] rounded-2xl border border-[#C8A49F]/30 dark:border-[#C8A49F]/25 text-xs text-[#4D0E13] dark:text-[#E8C5C0]">
                     <strong className="block mb-1 font-serif text-sm">RÉNÉ's Top Golden Rule:</strong>
                     <p className="italic">{fullStory.quote}</p>
                   </div>
@@ -235,10 +235,10 @@ export const TheRentoraEdit: React.FC<TheRentoraEditProps> = ({ onExploreProduct
             </div>
 
             {/* Bottom Action Row */}
-            <div className="mt-6 pt-4 border-t border-[#C8A49F]/30 flex items-center justify-between">
+            <div className="mt-6 pt-4 border-t border-[#C8A49F]/30 dark:border-[#C8A49F]/20 flex items-center justify-between">
               <button
                 onClick={() => setSelectedArticle(null)}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4D0E13] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4D0E13] dark:text-[#E8C5C0] hover:underline cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>← Back to Journal</span>
@@ -246,7 +246,7 @@ export const TheRentoraEdit: React.FC<TheRentoraEditProps> = ({ onExploreProduct
 
               <button
                 onClick={() => setSelectedArticle(null)}
-                className="px-6 py-2.5 rounded-full bg-[#4D0E13] text-white text-xs font-semibold hover:bg-[#3b172b] transition-all cursor-pointer shadow-sm"
+                className="px-6 py-2.5 rounded-full bg-[#4D0E13] dark:bg-[#6A1A21] text-white text-xs font-semibold hover:bg-[#3b172b] dark:hover:bg-[#7D2129] transition-all cursor-pointer shadow-sm"
               >
                 Close & Explore Wardrobe 🎀
               </button>

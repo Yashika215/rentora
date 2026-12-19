@@ -30,6 +30,7 @@ import { NotificationProvider, useNotifications } from './context/NotificationCo
 import { LocationProvider, useLocation } from './context/LocationContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ImageManagerProvider, useImageManager } from './context/ImageManagerContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { ImageManagerModal } from './components/ImageManagerModal';
 import { NotificationCenter } from './components/NotificationCenter';
 import { NotificationToastContainer } from './components/NotificationToastContainer';
@@ -184,6 +185,7 @@ function RentoraApp() {
       setIsReniChatOpen(false);
       setDetailProduct(null);
       setCompleteLookProduct(null);
+      setPersonaToast(null);
       setActiveTab('home');
       setSignOutNotice("You've signed out successfully! 💗 Sign in again to continue with RENTORA.");
     } catch (err) {
@@ -251,29 +253,42 @@ function RentoraApp() {
       setIsAccountOpen(true);
       return;
     }
+    if (url === '#account' || url === '#profile') {
+      setAccountModalTab('profile');
+      setIsAccountOpen(true);
+      return;
+    }
+    if (url === '#sizing') {
+      setAccountModalTab('sizing');
+      setIsAccountOpen(true);
+      return;
+    }
+    if (url === '#cart') {
+      setIsCartOpen(true);
+      return;
+    }
+    if (url === '#wishlist') {
+      setIsWishlistOpen(true);
+      return;
+    }
+    if (url === '#auth') {
+      handleOpenAuth('signin');
+      return;
+    }
     if (url === '#reni') {
       setIsReniChatOpen(true);
       return;
     }
     if (url === '#her') {
-      setActiveTab('her');
-      setTimeout(() => {
-        document.getElementById('collections')?.scrollIntoView({ behavior: 'smooth' });
-      }, 150);
+      handleSelectCategory('her');
       return;
     }
     if (url === '#him') {
-      setActiveTab('him');
-      setTimeout(() => {
-        document.getElementById('collections')?.scrollIntoView({ behavior: 'smooth' });
-      }, 150);
+      handleSelectCategory('him');
       return;
     }
     if (url === '#accessories') {
-      setActiveTab('accessories');
-      setTimeout(() => {
-        document.getElementById('collections')?.scrollIntoView({ behavior: 'smooth' });
-      }, 150);
+      handleSelectCategory('accessory');
       return;
     }
     if (url === '#builder') {
@@ -390,7 +405,7 @@ function RentoraApp() {
           category: 'stylist',
           title: 'Saved to Wishlist ✨',
           message: `"${product.name}" saved to your personal luxury wishlist.`,
-          actionUrl: '#collections',
+          actionUrl: '#wishlist',
           actionLabel: 'View Wishlist',
         });
       }
@@ -445,14 +460,20 @@ function RentoraApp() {
   // Requirement: Session check on page load with elegant branded splash screen
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#FFF6F0] flex flex-col items-center justify-center p-4">
-        <img
-          src="/assets/aistudio/rentora-logo_359e5dd0.png"
-          alt="RENTORA"
-          className="h-14 sm:h-16 w-auto object-contain mb-4 animate-pulse filter brightness-105"
-        />
-        <div className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-[#D99BAE]/60 shadow-xs text-xs font-semibold text-[#54243E]">
-          <div className="w-3.5 h-3.5 border-2 border-[#54243E] border-t-transparent rounded-full animate-spin" />
+      <div className="min-h-screen bg-[#FFF6F0] dark:bg-[#140B0D] flex flex-col items-center justify-center p-4 transition-colors duration-200">
+        <div className="mb-4 inline-flex items-center justify-center bg-transparent">
+          <img
+            src="/assets/aistudio/rentora-logo_359e5dd0.png"
+            alt="RENTORA"
+            width={1087}
+            height={1085}
+            draggable={false}
+            decoding="async"
+            className="block h-14 sm:h-16 w-auto aspect-[1087/1085] max-w-full object-contain object-center bg-transparent select-none pointer-events-none"
+          />
+        </div>
+        <div className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-white dark:bg-[#1E1215] border border-[#D99BAE]/60 dark:border-[#C8A49F]/30 shadow-xs text-xs font-semibold text-[#54243E] dark:text-[#E8C5C0]">
+          <div className="w-3.5 h-3.5 border-2 border-[#54243E] dark:border-[#E8C5C0] border-t-transparent rounded-full animate-spin" />
           <span>Authenticating your luxury closet...</span>
         </div>
       </div>
@@ -461,68 +482,75 @@ function RentoraApp() {
 
 
   return (
-    <div className="min-h-screen bg-[#EEE4DA] text-[#2D1517] flex flex-col font-sans selection:bg-[#C8A49F]/30 selection:text-[#4D0E13]">
+    <div className="min-h-screen bg-[#EEE4DA] dark:bg-[#140B0D] text-[#2D1517] dark:text-[#F5ECE4] flex flex-col font-sans transition-colors duration-200 selection:bg-[#C8A49F]/30 selection:text-[#4D0E13] dark:selection:text-[#F5ECE4]">
       
       {/* 1. Announcement Bar */}
-      <AnnouncementBar onOpenGiftPromo={() => {
-        const elem = document.getElementById('free-gift-promo');
-        if (elem) elem.scrollIntoView({ behavior: 'smooth' });
-      }} />
+      {activeTab !== 'auth' && (
+        <AnnouncementBar onOpenGiftPromo={() => {
+          const elem = document.getElementById('free-gift-promo');
+          if (elem) elem.scrollIntoView({ behavior: 'smooth' });
+        }} />
+      )}
 
       {/* 2. Top Navigation Bar */}
-      <Navbar
-        activeTab={activeTab}
-        setActiveTab={(tab) => {
-          if (tab === 'her') {
-            handleSelectCategory('her');
-          } else if (tab === 'him') {
-            handleSelectCategory('him');
-          } else if (tab === 'accessories' || tab === 'accessory') {
-            handleSelectCategory('accessory');
-          } else if (tab === 'collections' || tab === 'all') {
-            handleSelectCategory('all');
-          } else {
-            setActiveTab(tab);
-            const elem = document.getElementById(tab);
-            if (elem) elem.scrollIntoView({ behavior: 'smooth' });
-            else if (tab === 'home') window.scrollTo({ top: 0, behavior: 'smooth' });
-          }
-        }}
-        cartCount={cartItems.length}
-        cartTotal={cartMerchandiseSubtotal}
-        wishlistCount={wishlist.length}
-        onOpenCart={() => setIsCartOpen(true)}
-        onOpenWishlist={() => setIsWishlistOpen(true)}
-        onOpenAccount={() => setIsAccountOpen(true)}
-        onOpenReniChat={() => setIsReniChatOpen(true)}
-        onOpenQuiz={() => setIsQuizOpen(true)}
-        onOpenNotifications={() => setIsNotificationOpen(true)}
-        currentUser={currentUser}
-        onOpenAuth={(mode) => handleOpenAuth(mode || 'signin')}
-        onLogout={handleLogout}
-        onOpenLocation={() => setIsSelectorOpen(true)}
-        onOpenImageManager={() => setIsManagerOpen(true)}
-      />
+      {activeTab !== 'auth' && (
+        <Navbar
+          activeTab={activeTab}
+          setActiveTab={(tab) => {
+            if (tab === 'her') {
+              handleSelectCategory('her');
+            } else if (tab === 'him') {
+              handleSelectCategory('him');
+            } else if (tab === 'accessories' || tab === 'accessory') {
+              handleSelectCategory('accessory');
+            } else if (tab === 'collections' || tab === 'all') {
+              handleSelectCategory('all');
+            } else {
+              setActiveTab(tab);
+              const elem = document.getElementById(tab);
+              if (elem) elem.scrollIntoView({ behavior: 'smooth' });
+              else if (tab === 'home') window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          }}
+          cartCount={cartItems.length}
+          cartTotal={cartMerchandiseSubtotal}
+          wishlistCount={wishlist.length}
+          onOpenCart={() => setIsCartOpen(true)}
+          onOpenWishlist={() => setIsWishlistOpen(true)}
+          onOpenAccount={() => {
+            setAccountModalTab('profile');
+            setIsAccountOpen(true);
+          }}
+          onOpenReniChat={() => setIsReniChatOpen(true)}
+          onOpenQuiz={() => setIsQuizOpen(true)}
+          onOpenNotifications={() => setIsNotificationOpen(true)}
+          currentUser={currentUser}
+          onOpenAuth={(mode) => handleOpenAuth(mode || 'signin')}
+          onLogout={handleLogout}
+          onOpenLocation={() => setIsSelectorOpen(true)}
+          onOpenImageManager={() => setIsManagerOpen(true)}
+        />
+      )}
 
       {/* Conditional Full-Page View for Auth or Normal Landing Experience */}
       {activeTab === 'auth' ? (
-        <div className="min-h-screen bg-gradient-to-br from-[#EEE4DA] via-[#EEE4DA] to-[#D8C4AC] flex flex-col">
-          <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 py-4 flex items-center justify-between border-b border-[#C8A49F]/30">
+        <div className="h-screen h-[100dvh] max-h-[100dvh] bg-gradient-to-br from-[#EEE4DA] via-[#EEE4DA] to-[#D8C4AC] dark:from-[#140B0D] dark:via-[#1A0F12] dark:to-[#241418] flex flex-col overflow-hidden">
+          <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between border-b border-[#C8A49F]/30 shrink-0">
             <button
               onClick={() => setActiveTab('home')}
-              className="inline-flex items-center gap-2 text-xs font-semibold text-[#4D0E13] hover:underline cursor-pointer bg-white px-4 py-2 rounded-full border border-[#C8A49F]/40 shadow-xs"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-[#4D0E13] dark:text-[#E8C5C0] hover:underline cursor-pointer bg-white dark:bg-[#1E1215] px-3.5 py-1.5 rounded-full border border-[#C8A49F]/40 shadow-xs"
             >
               <span>← Back to RENTORA Store</span>
             </button>
-            <div className="inline-flex items-center gap-1.5 text-xs text-[#4D0E13] font-medium">
+            <div className="inline-flex items-center gap-1.5 text-xs text-[#4D0E13] dark:text-[#E8C5C0] font-medium">
               <span>🎀</span>
               <span>Exclusive Member Privileges</span>
             </div>
           </div>
-          <div className="flex-1 flex items-center justify-center p-4 sm:p-8">
+          <div className="flex-1 min-h-0 flex items-center justify-center p-2 sm:p-3 overflow-hidden">
             <AuthPage
               isModal={false}
-              initialMode="signin"
+              initialMode={authModalMode}
               onSuccess={handleAuthSuccess}
             />
           </div>
@@ -632,6 +660,7 @@ function RentoraApp() {
           selectedOccasionFilter={selectedOccasion}
           selectedAestheticFilter={selectedAesthetics}
           searchQuery={searchQuery}
+          onSearchQueryChange={setSearchQuery}
           onAddToCart={handleAddToCart}
           onOpenDetail={(prod) => setDetailProduct(prod)}
           onCompleteMyLook={(prod) => setCompleteLookProduct(prod)}
@@ -674,7 +703,7 @@ function RentoraApp() {
           }
         }}
         onOpenReniChat={() => setIsReniChatOpen(true)}
-        onOpenAuth={() => setIsAuthModalOpen(true)}
+        onOpenAuth={() => handleOpenAuth('signin')}
       />
         </main>
       )}
@@ -801,27 +830,27 @@ function RentoraApp() {
 
       {/* Floating Style Persona Toast Notification */}
       {personaToast?.visible && (
-        <div className="fixed bottom-6 right-6 z-50 max-w-sm w-full bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-2xl border border-[#C8A49F] animate-bounceIn flex items-start gap-3">
-          <div className="w-10 h-10 rounded-full bg-[#4D0E13] text-white flex items-center justify-center shrink-0 shadow-sm text-lg">
+        <div className="fixed bottom-6 right-6 z-50 max-w-sm w-full bg-white/95 dark:bg-[#1E1215]/95 backdrop-blur-md rounded-2xl p-4 shadow-2xl border border-[#C8A49F] dark:border-[#C8A49F]/40 animate-bounceIn flex items-start gap-3">
+          <div className="w-10 h-10 rounded-full bg-[#4D0E13] dark:bg-[#6A1A21] text-white flex items-center justify-center shrink-0 shadow-sm text-lg">
             🎀
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] uppercase font-bold text-[#4D0E13] tracking-wider">
+              <span className="text-[10px] uppercase font-bold text-[#4D0E13] dark:text-[#E8C5C0] tracking-wider">
                 Style Persona Calibrated ✨
               </span>
               <button
                 onClick={() => setPersonaToast((prev) => (prev ? { ...prev, visible: false } : null))}
-                className="text-gray-400 hover:text-gray-600 cursor-pointer p-0.5"
+                className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 cursor-pointer p-0.5"
                 aria-label="Dismiss Notification"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
             </div>
-            <h4 className="font-serif text-sm font-bold text-[#2D1517] mt-0.5">
+            <h4 className="font-serif text-sm font-bold text-[#2D1517] dark:text-[#F5ECE4] mt-0.5">
               {personaToast.title}
             </h4>
-            <p className="text-[11px] text-[#5e5460] mt-1 leading-tight">
+            <p className="text-[11px] text-[#5e5460] dark:text-[#C8B5B2] mt-1 leading-tight">
               Rental catalog, outfit builder, and RÉNÉ's recommendations are now tailored to your aesthetic!
             </p>
           </div>
@@ -852,14 +881,16 @@ function RentoraApp() {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <LocationProvider>
-        <NotificationProvider>
-          <ImageManagerProvider>
-            <RentoraApp />
-          </ImageManagerProvider>
-        </NotificationProvider>
-      </LocationProvider>
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <LocationProvider>
+          <NotificationProvider>
+            <ImageManagerProvider>
+              <RentoraApp />
+            </ImageManagerProvider>
+          </NotificationProvider>
+        </LocationProvider>
+      </AuthProvider>
+    </ThemeProvider>
   );
 }
