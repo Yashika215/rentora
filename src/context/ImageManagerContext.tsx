@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { PRODUCTS, OCCASIONS, TODAY_MOODS } from '../data/catalog';
 import { saveImageToDB, deleteImageFromDB, getAllImagesFromDB, clearAllImagesFromDB } from '../utils/imageStorage';
+import { DEPLOYED_IMAGE_OVERRIDES } from '../data/imageOverrides';
 
 export interface ImageAssetInfo {
   id: string;
@@ -16,6 +17,8 @@ interface ImageManagerContextType {
   saveCustomImage: (id: string, urlOrBase64: string) => Promise<boolean>;
   removeCustomImage: (id: string) => Promise<boolean>;
   resetCustomImages: () => Promise<boolean>;
+  exportCustomImages: () => Promise<Record<string, string>>;
+  importCustomImages: (overrides: Record<string, string>) => Promise<number>;
   isManagerOpen: boolean;
   setIsManagerOpen: (open: boolean) => void;
   getAllImageAssets: () => ImageAssetInfo[];
@@ -27,12 +30,13 @@ const LOCAL_STORAGE_KEY = 'rentora_custom_image_overrides_v1';
 
 export const ImageManagerProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [customImages, setCustomImages] = useState<Record<string, string>>(() => {
-    // Synchronous initial load from localStorage for fast render
+    // Layer repo-bundled deployed overrides under browser-local overrides
     try {
       const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
-      return saved ? JSON.parse(saved) : {};
+      const localOverrides = saved ? JSON.parse(saved) : {};
+      return { ...DEPLOYED_IMAGE_OVERRIDES, ...localOverrides };
     } catch {
-      return {};
+      return { ...DEPLOYED_IMAGE_OVERRIDES };
     }
   });
 
@@ -44,7 +48,7 @@ export const ImageManagerProvider: React.FC<{ children: React.ReactNode }> = ({ 
     getAllImagesFromDB().then((dbImages) => {
       if (isMounted && Object.keys(dbImages).length > 0) {
         setCustomImages((prev) => {
-          const merged = { ...prev, ...dbImages };
+          const merged = { ...DEPLOYED_IMAGE_OVERRIDES, ...prev, ...dbImages };
           try {
             // Attempt localStorage sync if small enough
             localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(merged));
@@ -61,7 +65,7 @@ export const ImageManagerProvider: React.FC<{ children: React.ReactNode }> = ({ 
   }, []);
 
   const getImage = (id: string, defaultPath: string): string => {
-    return customImages[id] || defaultPath;
+    return customImages[id] || DEPLOYED_IMAGE_OVERRIDES[id] || defaultPath;
   };
 
   const saveCustomImage = async (id: string, urlOrBase64: string): Promise<boolean> => {
@@ -89,6 +93,9 @@ export const ImageManagerProvider: React.FC<{ children: React.ReactNode }> = ({ 
     setCustomImages((prev) => {
       const copy = { ...prev };
       delete copy[id];
+      if (DEPLOYED_IMAGE_OVERRIDES[id]) {
+        copy[id] = DEPLOYED_IMAGE_OVERRIDES[id];
+      }
       try {
         localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(copy));
       } catch {}
@@ -99,11 +106,41 @@ export const ImageManagerProvider: React.FC<{ children: React.ReactNode }> = ({ 
 
   const resetCustomImages = async (): Promise<boolean> => {
     await clearAllImagesFromDB();
-    setCustomImages({});
+    setCustomImages({ ...DEPLOYED_IMAGE_OVERRIDES });
     try {
       localStorage.removeItem(LOCAL_STORAGE_KEY);
     } catch {}
     return true;
+  };
+
+  const exportCustomImages = async (): Promise<Record<string, string>> => {
+    const dbImages = await getAllImagesFromDB();
+    let localOverrides: Record<string, string> = {};
+    try {
+      const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
+      if (saved) localOverrides = JSON.parse(saved);
+    } catch {}
+    return { ...DEPLOYED_IMAGE_OVERRIDES, ...localOverrides, ...customImages, ...dbImages };
+  };
+
+  const importCustomImages = async (overrides: Record<string, string>): Promise<number> => {
+    const entries = Object.entries(overrides).filter(
+      ([key, value]) => typeof key === 'string' && key.trim().length > 0 && typeof value === 'string' && value.trim().length > 0
+    );
+    for (const [id, urlOrBase64] of entries) {
+      await saveImageToDB(id, urlOrBase64);
+    }
+    const sanitized = Object.fromEntries(entries);
+    setCustomImages((prev) => {
+      const updated = { ...DEPLOYED_IMAGE_OVERRIDES, ...prev, ...sanitized };
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(updated));
+      } catch {
+        // Safe fallback to IndexedDB if payload exceeds localStorage 5MB quota
+      }
+      return updated;
+    });
+    return entries.length;
   };
 
   const getAllImageAssets = (): ImageAssetInfo[] => {
@@ -181,6 +218,8 @@ export const ImageManagerProvider: React.FC<{ children: React.ReactNode }> = ({ 
         saveCustomImage,
         removeCustomImage,
         resetCustomImages,
+        exportCustomImages,
+        importCustomImages,
         isManagerOpen,
         setIsManagerOpen,
         getAllImageAssets,

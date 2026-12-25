@@ -12,7 +12,8 @@ import {
   Trash2, 
   AlertCircle, 
   Sparkles,
-  Undo2
+  Undo2,
+  Download
 } from 'lucide-react';
 
 interface ImageManagerModalProps {
@@ -26,7 +27,9 @@ export const ImageManagerModal: React.FC<ImageManagerModalProps> = ({ isOpen, on
     getImage, 
     saveCustomImage, 
     removeCustomImage, 
-    resetCustomImages 
+    resetCustomImages,
+    exportCustomImages,
+    importCustomImages
   } = useImageManager();
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -211,6 +214,54 @@ export const ImageManagerModal: React.FC<ImageManagerModalProps> = ({ isOpen, on
     setTimeout(() => setGlobalMessage(null), 3000);
   };
 
+  const handleExportJson = async () => {
+    try {
+      const overrides = await exportCustomImages();
+      const count = Object.keys(overrides).length;
+      if (count === 0) {
+        setGlobalMessage({ type: 'error', text: 'No custom browser images saved yet to export.' });
+        setTimeout(() => setGlobalMessage(null), 3500);
+        return;
+      }
+      const blob = new Blob([JSON.stringify(overrides, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'rentora-image-overrides.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      setGlobalMessage({ type: 'success', text: `Exported ${count} image override(s)! Add them to src/data/imageOverrides.ts to deploy to Render.` });
+      setTimeout(() => setGlobalMessage(null), 4500);
+    } catch {
+      setGlobalMessage({ type: 'error', text: 'Failed to export image overrides.' });
+      setTimeout(() => setGlobalMessage(null), 3000);
+    }
+  };
+
+  const handleImportJson = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async (evt) => {
+      try {
+        const parsed = JSON.parse(String(evt.target?.result || '{}'));
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+          throw new Error('Invalid JSON format');
+        }
+        const count = await importCustomImages(parsed);
+        setGlobalMessage({ type: 'success', text: `Imported ${count} custom image override(s) into this browser.` });
+        setTimeout(() => setGlobalMessage(null), 4000);
+      } catch {
+        setGlobalMessage({ type: 'error', text: 'Invalid JSON file. Please select a valid rentora-image-overrides.json.' });
+        setTimeout(() => setGlobalMessage(null), 3500);
+      }
+    };
+    reader.readAsText(file);
+  };
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-3 sm:p-4 animate-fadeIn">
       <div className="bg-[#FFF6F0] dark:bg-[#1E1215] rounded-3xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-[#C6A77D]/40 dark:border-[#C8A49F]/30 overflow-hidden transition-colors duration-300">
@@ -231,7 +282,30 @@ export const ImageManagerModal: React.FC<ImageManagerModalProps> = ({ isOpen, on
             </div>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-2.5">
+            <button
+              onClick={handleExportJson}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold border border-white/25 transition-all cursor-pointer"
+              title="Export all custom browser images as JSON for deployment"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Export JSON</span>
+            </button>
+
+            <label
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/20 transition-all cursor-pointer"
+              title="Import exported image overrides JSON"
+            >
+              <Upload className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Import</span>
+              <input
+                type="file"
+                accept="application/json,.json"
+                className="hidden"
+                onChange={handleImportJson}
+              />
+            </label>
+
             <button
               onClick={handleResetAll}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-white text-xs font-semibold border transition-all cursor-pointer ${
@@ -491,7 +565,7 @@ export const ImageManagerModal: React.FC<ImageManagerModalProps> = ({ isOpen, on
         <div className="bg-white dark:bg-[#241418] px-5 sm:px-6 py-4 border-t border-[#C6A77D]/20 dark:border-[#C8A49F]/20 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500 dark:text-[#C8B5B2] shrink-0">
           <p className="flex items-center gap-1.5">
             <Sparkles className="w-4 h-4 text-[#C6A77D]" />
-            <span>Saved images persist in browser IndexedDB storage and update live across all RENTORA components.</span>
+            <span>Uploads stay in this browser only. Click <strong>Export JSON</strong> and paste into <code>src/data/imageOverrides.ts</code> to deploy them live on GitHub &amp; Render.</span>
           </p>
           <button
             onClick={onClose}
